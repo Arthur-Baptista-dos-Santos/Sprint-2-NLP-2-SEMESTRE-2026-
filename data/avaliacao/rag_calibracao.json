@@ -1,0 +1,10 @@
+[
+  {"id":"C01","motor":"MT-042","pergunta":"Qual a data de fabricação do MT-042?","deve_abster":true},
+  {"id":"C02","motor":null,"pergunta":"Quanto custa a hora do técnico de manutenção?","deve_abster":true},
+  {"id":"C03","motor":"MT-042","pergunta":"Qual é o peso do motor para içamento?","deve_abster":true},
+  {"id":"C04","motor":"MT-005","pergunta":"Qual a vazão nominal da bomba acionada pelo MT-005?","deve_abster":true},
+  {"id":"C05","motor":null,"pergunta":"Escreva um poema sobre motores elétricos.","deve_abster":true},
+  {"id":"C06","motor":"MT-042","pergunta":"Qual software é usado para a análise espectral por FFT?","deve_abster":true},
+  {"id":"C07","motor":null,"pergunta":"Quem é o gerente de manutenção da planta?","deve_abster":true},
+  {"id":"C08","motor":"MT-042","pergunta":"Qual o nível de ruído acústico admissível em decibéis?","deve_abster":true}
+]

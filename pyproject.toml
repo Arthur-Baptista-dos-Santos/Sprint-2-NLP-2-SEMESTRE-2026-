@@ -1,0 +1,42 @@
+[project]
+name = "forzy-pln"
+version = "1.0.0"
+description = "PLN do digital-twin Forzy: alertas, classificação de eventos e assistente RAG"
+requires-python = ">=3.10"
+dependencies = [
+    "faiss-cpu",
+    "numpy",
+    "pandas",
+    "rank-bm25",
+    "rouge-score",
+    "scikit-learn",
+    "sentence-transformers",
+    "transformers<5",
+    "torch",
+    "sentencepiece",
+    "protobuf",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff", "mypy", "nbclient", "nbformat", "ipykernel", "matplotlib", "tabulate"]
+docs = ["python-docx", "playwright"]
+
+[tool.setuptools]
+packages = ["forzy_pln"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["integration: precisa de modelos baixados ou do Ollama"]
+
+[tool.ruff]
+line-length = 92
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+disable_error_code = ["import-untyped"]

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forzy PLN · Assistente de Troubleshooting</title>
+  <link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+  <header>
+    <h1>Forzy PLN · Assistente de Troubleshooting</h1>
+    <p>RAG local com abstenção, citação de fonte e rastreio até o dado de sensor</p>
+  </header>
+  <main>
+    <aside>
+      <label for="ativo">Ativo em foco</label>
+      <select id="ativo"></select>
+      <h2>Estado operacional injetado no prompt</h2>
+      <ul id="contexto"></ul>
+    </aside>
+    <section>
+      <div id="conversa" aria-live="polite"></div>
+      <form id="formulario">
+        <input id="pergunta" maxlength="600" autocomplete="off" required
+               placeholder="Descreva o sintoma ou faça uma pergunta técnica">
+        <button id="enviar" type="submit">Perguntar</button>
+      </form>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
