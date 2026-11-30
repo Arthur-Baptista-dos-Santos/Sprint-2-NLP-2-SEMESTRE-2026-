@@ -1,0 +1,41 @@
+id,texto,categoria
+E01,"Após o motor parar sozinho, a equipe trocou o rolamento danificado.",manutenção corretiva
+E02,"Isolamento rompido: enviado para rebobinamento e já reinstalado.",manutenção corretiva
+E03,"Eixo empenado substituído depois da quebra de ontem.",manutenção corretiva
+E04,"Contator queimado foi trocado para restabelecer a partida do motor.",manutenção corretiva
+E05,"Consertada a hélice do ventilador que se partiu em operação.",manutenção corretiva
+E06,"Selo e rolamento substituídos em atendimento à falha crítica.",manutenção corretiva
+E07,"OS corretiva encerrada: terminal derretido refeito na caixa de ligação.",manutenção corretiva
+E08,"Motor travado foi desmontado, reparado e testado em bancada.",manutenção corretiva
+E09,"Graxa reposta nos rolamentos durante a parada planejada.",manutenção preventiva
+E10,"Cumprida a revisão anual com rebalanceamento do rotor.",manutenção preventiva
+E11,"Programada limpeza das aletas da carcaça para sexta-feira.",manutenção preventiva
+E12,"Troca antecipada de rolamentos por horas de uso, antes de qualquer defeito.",manutenção preventiva
+E13,"Checagem mensal de vibração registrada no plano de manutenção.",manutenção preventiva
+E14,"Reaperto preventivo das conexões elétricas conforme calendário.",manutenção preventiva
+E15,"Ajuste de alinhamento feito de forma programada, sem falha associada.",manutenção preventiva
+E16,"Verificação trimestral do isolamento agendada no sistema.",manutenção preventiva
+E17,"A fase R está puxando muito mais corrente que as outras duas.",anomalia elétrica
+E18,"Megômetro mostrou valor de isolamento perigosamente baixo.",anomalia elétrica
+E19,"Estator esquentando fora do padrão desde o começo do turno.",anomalia elétrica
+E20,"Oscilação forte de tensão na alimentação do motor.",anomalia elétrica
+E21,"Sensor do enrolamento marca bem mais quente que o baseline.",anomalia elétrica
+E22,"Proteção térmica quase atuando por sobrecorrente persistente.",anomalia elétrica
+E23,"Suspeita de curto entre espiras: aquecimento localizado e corrente irregular.",anomalia elétrica
+E24,"Consumo elétrico subiu sem mudança na carga do processo.",anomalia elétrica
+E25,"O motor está chacoalhando bastante no lado do acoplamento.",anomalia mecânica
+E26,"Estalos no mancal traseiro e temperatura do rolamento em alta.",anomalia mecânica
+E27,"Amplitude de vibração axial dobrou em relação à semana passada.",anomalia mecânica
+E28,"Chiado agudo no rolamento durante a rotação.",anomalia mecânica
+E29,"Desalinhamento aparente entre motor e bomba, com trepidação.",anomalia mecânica
+E30,"Parafuso de ancoragem solto provocando balanço do conjunto.",anomalia mecânica
+E31,"Atrito anormal no eixo e aquecimento do mancal.",anomalia mecânica
+E32,"Rotor aparenta desbalanceado, vibração cresce com a velocidade.",anomalia mecânica
+E33,"Tudo certo na ronda da manhã, sem alertas.",operação normal
+E34,"Parâmetros estáveis e próximos do baseline durante todo o dia.",operação normal
+E35,"Equipamento rodando liso, sem ruído nem aquecimento.",operação normal
+E36,"Variação mínima de temperatura, compatível com o clima, nenhuma ação.",operação normal
+E37,"Corrente nominal e vibração baixa registradas pelo supervisório.",operação normal
+E38,"Sem ocorrências neste motor no período.",operação normal
+E39,"Operação regular após a partida, valores dentro do limite.",operação normal
+E40,"Monitoramento de rotina não identificou desvios.",operação normal

@@ -1,0 +1,26 @@
+texto,categoria
+"Substituído o rolamento traseiro que travou durante o turno da noite.",manutenção corretiva
+"Motor rebobinado após queima de uma das fases.",manutenção corretiva
+"Trocado o ventilador de refrigeração quebrado depois do desarme.",manutenção corretiva
+"Reparo emergencial no acoplamento rompido; equipamento voltou a operar.",manutenção corretiva
+"Cabo de alimentação carbonizado foi refeito após a falha.",manutenção corretiva
+"Lubrificação trimestral dos mancais concluída conforme o plano.",manutenção preventiva
+"Limpeza mensal das grades de ventilação realizada.",manutenção preventiva
+"Agendado alinhamento a laser para a próxima parada programada.",manutenção preventiva
+"Inspeção visual de rotina executada, parafusos de base reapertados.",manutenção preventiva
+"Medição periódica de isolamento prevista no cronograma foi feita.",manutenção preventiva
+"Corrente de uma fase subiu bem acima do nominal e se mantém alta.",anomalia elétrica
+"Resistência de isolamento caiu muito na última leitura do megômetro.",anomalia elétrica
+"Temperatura do enrolamento disparou durante a operação.",anomalia elétrica
+"Disjuntor motor acusou desequilíbrio entre as fases.",anomalia elétrica
+"Cheiro de verniz queimado vindo da caixa de ligação e aquecimento no estator.",anomalia elétrica
+"Vibração radial aumentou de forma acentuada no mancal dianteiro.",anomalia mecânica
+"Operador relata ruído metálico no rolamento e tremor na carcaça.",anomalia mecânica
+"Mancal aquecendo acima do normal com vibração axial crescente.",anomalia mecânica
+"Folga perceptível no acoplamento e batida a cada rotação.",anomalia mecânica
+"Base do motor trepidando mais do que o habitual.",anomalia mecânica
+"Leituras de todos os sensores dentro da faixa esperada.",operação normal
+"Motor operando sem desvios relevantes no turno.",operação normal
+"Temperatura e vibração estáveis, nada a registrar.",operação normal
+"Pequena oscilação de corrente dentro da tolerância, equipamento normal.",operação normal
+"Ronda concluída: equipamento funcionando normalmente.",operação normal
