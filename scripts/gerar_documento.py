@@ -9,21 +9,26 @@ Uso:
 from __future__ import annotations
 
 import json
+import os
 from typing import Any
 
 from docx.enum.text import WD_ALIGN_PARAGRAPH
-from docx.shared import Pt
 from docx_util import (
     campo,
     citacao,
     figura,
+    iniciar_parte_textual,
+    linha,
     lista,
     novo_documento,
-    numerar_paginas,
     paragrafo,
     quebra_de_pagina,
+    secao_sem_numero,
     tabela,
+    titulo_sem_numero,
+    FONTE_PADRAO,
 )
+from preparar_figuras import preparar_figuras
 
 from forzy_pln import DIR_EVIDENCIAS, RAIZ, metricas
 
@@ -68,47 +73,142 @@ def faixa_execucoes(sistema: str) -> str:
     return n(menor, 2) if menor == maior else f"{n(menor, 2)} a {n(maior, 2)}"
 
 
-def capa(doc: Any) -> None:
-    """Capa e sumário."""
+TITULO = "Sprint 4: documentação final da solução de PLN"
+SUBTITULO = (
+    "Digital-twin para monitoramento e manutenção preditiva de motores elétricos industriais"
+)
+# Número impresso na primeira folha textual: folhas pré-textuais contadas a partir da folha
+# de rosto, mais um. Conferido no PDF pelo script de verificação.
+PRIMEIRA_PAGINA = int(os.environ.get("FORZY_PRIMEIRA_PAGINA", "8"))
 
-    def centro(texto: str, tamanho: float, negrito: bool = False, depois: float = 6) -> None:
-        p = doc.add_paragraph()
-        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        p.paragraph_format.space_after = Pt(depois)
-        run = p.add_run(texto)
-        run.font.size, run.bold = Pt(tamanho), negrito
 
-    centro("FIAP · Inteligência Artificial · 2026 · 2º semestre", 12, depois=90)
-    centro("Challenge FIAP · Forzy", 14, depois=12)
-    centro("Sprint 4 — Documentação Final da Solução de PLN", 22, True, 14)
-    centro(
-        "Digital-twin para monitoramento e manutenção preditiva de motores elétricos industriais",
-        13,
-        depois=12,
+def pre_textuais(doc: Any) -> None:
+    """Capa, folha de rosto, resumo, abstract, listas e sumário."""
+    centro = WD_ALIGN_PARAGRAPH.CENTER
+
+    def identificacao() -> None:
+        for nome, rm in INTEGRANTES:
+            linha(doc, f"{nome} (RM {rm})")
+
+    # Capa
+    linha(doc, "FIAP", negrito=True)
+    linha(doc, "Curso de Inteligência Artificial", depois=36)
+    identificacao()
+    linha(doc, TITULO, centro, True, 14, antes=120, depois=6, maiusculas=True)
+    linha(doc, SUBTITULO, depois=210)
+    linha(doc, "São Paulo")
+    linha(doc, "2026")
+    quebra_de_pagina(doc)
+
+    # Folha de rosto
+    identificacao()
+    linha(doc, TITULO, centro, True, 14, antes=120, depois=6, maiusculas=True)
+    linha(doc, SUBTITULO, depois=48)
+    linha(
+        doc,
+        "Documentação final apresentada à disciplina de Processamento de Linguagem Natural "
+        "do curso de Inteligência Artificial da FIAP, como entrega da Sprint 4 do Challenge "
+        "Forzy.",
+        WD_ALIGN_PARAGRAPH.JUSTIFY,
+        depois=150,
+        recuo_esquerdo=8.0,
+        espacamento=1.0,
     )
-    centro("Disciplina: Processamento de Linguagem Natural", 12, depois=110)
-    for nome, rm in INTEGRANTES:
-        centro(f"{nome} — RM {rm}", 12, depois=3)
-    centro("", 12, depois=80)
-    centro(f"Repositório: {REPOSITORIO}", 10, depois=4)
-    centro("São Paulo, novembro de 2026", 11)
-    quebra_de_pagina(doc)
-    doc.add_paragraph().add_run("Sumário").bold = True
-    campo(doc.add_paragraph(), 'TOC \\o "1-2" \\h \\z \\u')
+    linha(doc, "São Paulo")
+    linha(doc, "2026")
     quebra_de_pagina(doc)
 
-
-def resumo(doc: Any) -> None:
-    """Resumo executivo."""
-    doc.add_heading("Resumo executivo", 1)
+    t2 = M["assistente"]["teste2"]
+    fatos_antes, fatos_depois = faixa_execucoes("Agosto"), faixa_execucoes("v2 (final)")
+    titulo_sem_numero(doc, "Resumo")
     paragrafo(
         doc,
-        "A solução de PLN do digital-twin gera alertas em português, classifica eventos e "
-        "responde perguntas de manutenção com base em documentos técnicos. Nesta consolidação, "
-        "a equipe reexecutou a entrega da Sprint 3, auditou suas métricas, corrigiu os defeitos "
-        "encontrados e mediu o resultado em conjuntos de teste versionados antes das mudanças. "
-        "**Todos os números publicados na Sprint 3 foram reproduzidos**; a auditoria mostrou, "
-        "porém, que parte deles não media o que o texto afirmava.",
+        "Este trabalho documenta a solução de Processamento de Linguagem Natural de um "
+        "digital-twin para manutenção preditiva de motores elétricos industriais. A entrega "
+        "da Sprint 3 foi reexecutada e todas as métricas publicadas foram reproduzidas. A "
+        "auditoria mostrou, porém, que parte delas não media o que se afirmava. O pipeline "
+        "passou a usar busca híbrida com re-ranking, abstenção, comparação de faixas em código "
+        "e verificação das respostas, com modelo de linguagem executado localmente. A "
+        "avaliação usou conjuntos de teste versionados antes das mudanças. No segundo "
+        f"conjunto, a cobertura de fatos passou de {fatos_antes} para {fatos_depois}, em duas "
+        f"execuções, e a recusa de perguntas sem suporte passou de "
+        f"{t2['Agosto']['abstenção correta']} para {t2['v2 (final)']['abstenção correta']}. "
+        "Permanecem abertos a integração à plataforma web, a avaliação por especialista e "
+        "erros do assistente, inclusive um com confiança alta. Os conjuntos são pequenos, "
+        "sintéticos e escritos por quem também ajustou o sistema.",
+        recuo=False,
+    ).paragraph_format.space_after = 12 * 12700
+    paragrafo(
+        doc,
+        "Palavras-chave: processamento de linguagem natural; geração aumentada por "
+        "recuperação; manutenção preditiva; digital-twin; avaliação de modelos.",
+        recuo=False,
+    )
+    quebra_de_pagina(doc)
+
+    titulo_sem_numero(doc, "Abstract")
+    paragrafo(
+        doc,
+        "This work documents the Natural Language Processing solution of a digital twin for "
+        "predictive maintenance of industrial electric motors. The Sprint 3 delivery was "
+        "rerun and all published metrics were reproduced. The audit showed, however, that "
+        "some of them did not measure what was claimed. The pipeline now uses hybrid "
+        "retrieval with re-ranking, abstention, range comparison in code and answer checks, "
+        "with a locally executed language model. Evaluation used test sets versioned before "
+        "the changes. On the second set, required fact coverage rose from "
+        f"{fatos_antes.replace(',', '.')} to between "
+        f"{fatos_depois.replace(',', '.').replace(' a ', ' and ')} across two runs, and refusal "
+        f"of unsupported questions rose from {t2['Agosto']['abstenção correta']} to "
+        f"{t2['v2 (final)']['abstenção correta']}. Integration with the web platform, expert "
+        "evaluation and some assistant errors, including one with high confidence, remain "
+        "open. The sets are small, synthetic and written by whoever also tuned the system.",
+        recuo=False,
+    ).paragraph_format.space_after = 12 * 12700
+    paragrafo(
+        doc,
+        "Keywords: natural language processing; retrieval-augmented generation; predictive "
+        "maintenance; digital twin; model evaluation.",
+        recuo=False,
+    )
+    quebra_de_pagina(doc)
+
+    for titulo, tipo in (
+        ("Lista de figuras", "Figura"),
+        ("Lista de quadros", "Quadro"),
+        ("Lista de tabelas", "Tabela"),
+    ):
+        titulo_sem_numero(doc, titulo)
+        campo(
+            doc.add_paragraph(style="table of figures"),
+            f' TOC \\h \\z \\c "{tipo}" ',
+            "Atualize os campos para ver a lista.",
+        )
+        quebra_de_pagina(doc)
+
+    titulo_sem_numero(doc, "Sumário")
+    campo(
+        doc.add_paragraph(), ' TOC \\o "1-2" \\h \\z \\u ', "Atualize os campos para ver o sumário."
+    )
+
+
+def introducao(doc: Any) -> None:
+    """Contexto, objetivo, organização e principais resultados."""
+    doc.add_heading("1 Introdução", 1)
+    paragrafo(
+        doc,
+        "O Challenge FIAP/Forzy propõe um digital-twin para monitoramento e manutenção "
+        "preditiva de motores elétricos industriais. A camada de PLN gera alertas em "
+        "português, classifica eventos e responde perguntas de manutenção com base em "
+        "documentos técnicos, estratégia conhecida como geração aumentada por recuperação, "
+        "ou RAG (Lewis, P. et al., 2020).",
+    )
+    paragrafo(
+        doc,
+        "O objetivo deste documento é consolidar essa solução, registrar o que evoluiu desde "
+        "a Sprint 3, apresentar os resultados medidos e declarar o que não foi concluído. "
+        "As seções 2 a 5 correspondem, nessa ordem, aos quatro entregáveis do enunciado, e a "
+        "seção 6 traz as considerações finais. O código e as evidências estão no repositório "
+        f"{REPOSITORIO}.",
     )
     t2 = M["assistente"]["teste2"]
     rec = M["recuperacao"]["teste inédito"]
@@ -143,23 +243,22 @@ def resumo(doc: Any) -> None:
                 M["telemetria"]["rastreabilidade"],
             ],
         ],
-        [8.2, 3.5, 3.5],
-        titulo="Tabela 1 — Principais resultados",
+        [8.8, 3.6, 3.6],
+        titulo="Tabela: Principais resultados",
     )
     paragrafo(
         doc,
         "**O que não está resolvido:** o RAG não está integrado à plataforma web; há manual "
         "detalhado de um único motor; o classificador de eventos não está pronto para uso; "
         "não houve avaliação por especialista; e o assistente ainda pode afirmar algo errado "
-        "com confiança alta (caso documentado na seção 3.3). Os conjuntos de teste são "
-        "pequenos, sintéticos e foram escritos por quem também ajustou o sistema.",
+        "com confiança alta (caso documentado na seção 4.3).",
     )
 
 
 def secao_evolucao(doc: Any) -> None:
     """Entregável 1."""
-    doc.add_heading("1. O que avançou da Sprint 3 até a apresentação final", 1)
-    doc.add_heading("1.1 Linha de base e método de comparação", 2)
+    doc.add_heading("2 O que avançou da Sprint 3 até a apresentação final", 1)
+    doc.add_heading("2.1 Linha de base e método de comparação", 2)
     paragrafo(
         doc,
         "A linha de base é a entrega informada pela equipe como Sprint 3 (repositório "
@@ -179,10 +278,10 @@ def secao_evolucao(doc: Any) -> None:
             ["Faithfulness (heurística lexical)", "0,809", "0,809"],
         ],
         [7.5, 4.0, 4.0],
-        titulo="Tabela 2 — Reprodução das métricas publicadas",
+        titulo="Tabela: Reprodução das métricas publicadas",
     )
 
-    doc.add_heading("1.2 Linha do tempo", 2)
+    doc.add_heading("2.2 Linha do tempo", 2)
     tabela(
         doc,
         ["Período", "O que foi feito", "Onde conferir"],
@@ -218,7 +317,7 @@ def secao_evolucao(doc: Any) -> None:
             ],
         ],
         [2.4, 9.0, 4.1],
-        titulo="Tabela 3 — Evolução após a Sprint 3",
+        titulo="Quadro: Evolução após a Sprint 3",
     )
     paragrafo(
         doc,
@@ -227,21 +326,21 @@ def secao_evolucao(doc: Any) -> None:
         "mostram a plataforma em execução local, com dados simulados. O assistente dela usa o "
         "modelo gpt-4o-mini com o contexto do ativo, **sem recuperação em documentos**.",
     )
-    pasta = DIR_EVIDENCIAS / "prints_plataforma"
+    pasta = DIR_EVIDENCIAS / "figuras" / "impressao" / "plataforma"
     figura(
         doc,
         pasta / "01_inicio.png",
-        "Figura 1 — Plataforma IMS Forzy: fábrica, motores e alertas",
+        "Plataforma IMS Forzy: fábrica, motores e alertas",
         14.5,
     )
     figura(
         doc,
         pasta / "04_assistente.png",
-        "Figura 2 — Plataforma IMS Forzy: assistente com conversa por ativo",
+        "Plataforma IMS Forzy: assistente com conversa por ativo",
         14.5,
     )
 
-    doc.add_heading("1.3 O que a auditoria da Sprint 3 encontrou", 2)
+    doc.add_heading("2.3 O que a auditoria da Sprint 3 encontrou", 2)
     rouge = M["rouge"]
     p3 = M["precisao_documento_vs_secao"]
     tabela(
@@ -272,7 +371,7 @@ def secao_evolucao(doc: Any) -> None:
             ],
             [
                 "Cenário elétrico demonstrado com fonte errada",
-                "Citou “1. Especificações Gerais” com confiança alta; o correto era 2.1 ou 3.",
+                "Citou “1. Especificações Gerais” com confiança alta; o correto estava nos itens 2.1 ou 3 do manual.",
                 "Re-ranking com cross-encoder.",
             ],
             [
@@ -293,10 +392,10 @@ def secao_evolucao(doc: Any) -> None:
         ],
         [4.2, 6.3, 5.0],
         fonte=9,
-        titulo="Tabela 4 — Achados da auditoria",
+        titulo="Quadro: Achados da auditoria",
     )
 
-    doc.add_heading("1.4 Entregáveis da Sprint 3: mantidos, evoluídos e substituídos", 2)
+    doc.add_heading("2.4 Entregáveis da Sprint 3: mantidos, evoluídos e substituídos", 2)
     tabela(
         doc,
         ["Entregável", "Decisão", "Justificativa"],
@@ -354,7 +453,7 @@ def secao_evolucao(doc: Any) -> None:
         ],
         [4.6, 3.1, 7.8],
         fonte=9,
-        titulo="Tabela 5 — Destino de cada entregável",
+        titulo="Quadro: Destino de cada entregável",
     )
     paragrafo(
         doc,
@@ -364,30 +463,38 @@ def secao_evolucao(doc: Any) -> None:
         "sprints estão em `sprints_anteriores/`.",
     )
 
-    doc.add_heading("1.5 Antes e depois, com saídas reais", 2)
-    paragrafo(doc, "**Resumo do alerta A010 na Sprint 3:**", False)
+    doc.add_heading("2.5 Antes e depois, com saídas reais", 2)
+    ORIGEM = "saída do sistema (2026)."
     citacao(
         doc,
         "Alerta moderado detectado no Motor MT-011. A resistência de isolamento "
         "apresentou desvio de -1.8MΩ acima do baseline (3.2MΩ vs. 5.0MΩ) [...]",
+        "Resumo do alerta A010 na Sprint 3",
+        ORIGEM,
     )
-    paragrafo(doc, "**Versão final:**", False)
     citacao(
         doc,
         "Alerta moderado detectado no Motor MT-011. A resistência de isolamento "
         "apresentou desvio de -1.8MΩ abaixo do baseline (3.2MΩ vs. 5MΩ) [...] "
         "[fonte: A010/isolamento]",
+        "Resumo do alerta A010 na versão final",
+        ORIGEM,
     )
-    paragrafo(doc, "**Pergunta fora de escopo (preço do motor) na Sprint 3:**", False)
-    citacao(doc, M["q20_linha_de_base"]["resposta"])
-    paragrafo(doc, "**Versão final:**", False)
+    citacao(
+        doc,
+        M["q20_linha_de_base"]["resposta"],
+        "Pergunta sobre preço do motor (fora de escopo) na Sprint 3",
+        "saída do sistema (2026), com travessões trocados por pontuação.",
+    )
     citacao(
         doc,
         "Não encontrei essa informação na documentação técnica disponível. Consulte o "
         "fabricante, o setor de engenharia ou o responsável de manutenção.",
+        "A mesma pergunta na versão final",
+        ORIGEM,
     )
 
-    doc.add_heading("1.6 Duas iterações dentro da própria consolidação", 2)
+    doc.add_heading("2.6 Duas iterações dentro da própria consolidação", 2)
     paragrafo(
         doc,
         "A primeira versão nova (v1) acertou a abstenção, mas recusava demais e chegou a "
@@ -396,21 +503,33 @@ def secao_evolucao(doc: Any) -> None:
         "passou a **comparar faixas numéricas em código** e corrigiu a memória. Depois, a "
         "revisão manual mostrou que o caminho **com alertas no prompt** nunca tinha sido "
         "medido: o cenário mecânico era recusado e o preventivo inventava uma leitura. O "
-        "formato do pedido com alertas foi corrigido (seção 2.5). As duas correções foram "
+        "formato do pedido com alertas foi corrigido (seção 3.5). As duas correções foram "
         "ajustadas somente em perguntas de desenvolvimento.",
     )
 
 
 def secao_resultados(doc: Any) -> None:
     """Entregável 2."""
-    doc.add_heading("2. Diferenciais e resultados da solução", 1)
+    doc.add_heading("3 Diferenciais e resultados da solução", 1)
     figura(
         doc,
         DIR_EVIDENCIAS / "figuras" / "arquitetura.png",
-        "Figura 3 — Arquitetura da solução",
+        "Arquitetura da solução",
         15.5,
     )
-    doc.add_heading("2.1 Protocolo de avaliação", 2)
+    doc.add_heading("3.1 Métodos e protocolo de avaliação", 2)
+    paragrafo(
+        doc,
+        "A recuperação combina os vetores do modelo e5 multilíngue (Wang et al., 2024) com "
+        "a busca lexical BM25 (Robertson; Zaragoza, 2009) por fusão de rankings recíprocos "
+        "(Cormack; Clarke; Buettcher, 2009) e reordena os candidatos com um cross-encoder "
+        "multilíngue (BAAI, 2024; Chen et al., 2024). O gerador é o Qwen2.5 de 7 bilhões "
+        "de parâmetros (Yang et al., 2024). Na classificação, compara-se o zero-shot por "
+        "inferência de linguagem natural (Yin; Hay; Roth, 2019) com o BART (Lewis, M. et "
+        "al., 2019) e o mDeBERTa (Laurer, 2024). Os resumos são medidos por ROUGE (Lin, "
+        "2004) e a fidelidade, pelo mesmo mDeBERTa e por um juiz Mistral 7B (Jiang et al., "
+        "2023). O framework RAGAS (Es et al., 2023) não foi executado.",
+    )
     lista(
         doc,
         [
@@ -427,13 +546,13 @@ def secao_resultados(doc: Any) -> None:
         ],
     )
 
-    doc.add_heading("2.2 Resumos de alerta: ROUGE e fidelidade", 2)
+    doc.add_heading("3.2 Resumos de alerta: ROUGE e fidelidade", 2)
     tabela(
         doc,
         ["Configuração", "ROUGE-1", "ROUGE-2", "ROUGE-L"],
         [[nome, n(v["rouge1"]), n(v["rouge2"]), n(v["rougeL"])] for nome, v in M["rouge"].items()],
         [8.5, 2.3, 2.3, 2.3],
-        titulo="Tabela 6 — ROUGE contra 9 referências",
+        titulo="Tabela: ROUGE contra 9 referências",
     )
     paragrafo(
         doc,
@@ -443,7 +562,7 @@ def secao_resultados(doc: Any) -> None:
         "valores e sentido do desvio, contra 19/20 na Sprint 3.",
     )
 
-    doc.add_heading("2.3 Classificação de eventos operacionais (F1)", 2)
+    doc.add_heading("3.3 Classificação de eventos operacionais (F1)", 2)
     inedito = M["classificacao"]["teste_inedito_40"]
     alertas20 = M["classificacao"]["alertas_20"]
     linhas = []
@@ -468,7 +587,7 @@ def secao_resultados(doc: Any) -> None:
         linhas,
         [5.6, 4.7, 2.6, 2.6],
         fonte=9,
-        titulo="Tabela 7 — Classificadores no mesmo protocolo",
+        titulo="Tabela: Classificadores no mesmo protocolo",
     )
     lista(
         doc,
@@ -485,7 +604,7 @@ def secao_resultados(doc: Any) -> None:
         ],
     )
 
-    doc.add_heading("2.4 Recuperação no nível de seção", 2)
+    doc.add_heading("3.4 Recuperação no nível de seção", 2)
     nomes = {
         "linha de base (agosto)": "Sprint 3 (MiniLM + heurística)",
         "denso": "e5-base",
@@ -494,8 +613,8 @@ def secao_resultados(doc: Any) -> None:
         "hibrido_rerank": "Híbrido + cross-encoder",
     }
     for conjunto, titulo in (
-        ("teste inédito", "Tabela 8 — Teste inédito (22 perguntas)"),
-        ("desenvolvimento (19)", "Tabela 9 — Desenvolvimento (19)"),
+        ("teste inédito", "Tabela: Teste inédito (22 perguntas)"),
+        ("desenvolvimento (19)", "Tabela: Desenvolvimento (19)"),
     ):
         linhas = []
         for modo, v in M["recuperacao"][conjunto].items():
@@ -528,10 +647,10 @@ def secao_resultados(doc: Any) -> None:
         "50 s: a CPU não oferece tempo de resposta previsível.",
     )
 
-    doc.add_heading("2.5 Assistente RAG de ponta a ponta", 2)
+    doc.add_heading("3.5 Assistente RAG de ponta a ponta", 2)
     for conjunto, titulo in (
-        ("teste2", "Tabela 10 — Teste 2 (resultado neutro da versão final)"),
-        ("teste1", "Tabela 11 — Teste 1 (neutro apenas para a v1)"),
+        ("teste2", "Tabela: Teste 2 (resultado neutro da versão final)"),
+        ("teste1", "Tabela: Teste 1 (neutro apenas para a v1)"),
     ):
         linhas = [
             [
@@ -563,7 +682,7 @@ def secao_resultados(doc: Any) -> None:
             for s in ("Agosto + LLM", "v1", "v2 (final)")
         ],
         [6, 3, 3],
-        titulo="Tabela 12 — Variação entre duas execuções completas (fatos, teste 2)",
+        titulo="Tabela: Variação entre duas execuções completas (fatos, teste 2)",
     )
     paragrafo(
         doc,
@@ -588,7 +707,7 @@ def secao_resultados(doc: Any) -> None:
             for s, v in h.items()
         ],
         [4.5, 3.6, 3.8, 3.0],
-        titulo="Tabela 13 — Heurísticas da Sprint 3, desenvolvimento (só para comparação)",
+        titulo="Tabela: Heurísticas da Sprint 3, desenvolvimento (só para comparação)",
     )
     linhas = []
     for conjunto, rotulo in (("teste2", "Teste 2"), ("teste1", "Teste 1")):
@@ -608,7 +727,7 @@ def secao_resultados(doc: Any) -> None:
         linhas,
         [2.0, 3.4, 1.0, 4.4, 4.4],
         fonte=9,
-        titulo="Tabela 14 — Fidelidade automática (mDeBERTa e juiz mistral)",
+        titulo="Tabela: Fidelidade automática (mDeBERTa e juiz mistral)",
     )
     paragrafo(
         doc,
@@ -644,7 +763,7 @@ def secao_resultados(doc: Any) -> None:
             )
         ],
         [7.0, 4.0, 4.0],
-        titulo="Tabela 15 — Caminho com alertas no prompt (desenvolvimento, não neutro)",
+        titulo="Tabela: Caminho com alertas no prompt (desenvolvimento, não neutro)",
     )
     lt = M["latencia_resposta"]["v2 (final)"]
     paragrafo(
@@ -653,7 +772,7 @@ def secao_resultados(doc: Any) -> None:
         f"{n(lt['mediana_s'], 1)} s e percentil 95 de {n(lt['p95_s'], 1)} s.",
     )
 
-    doc.add_heading("2.6 Diferenciais técnicos", 2)
+    doc.add_heading("3.6 Diferenciais técnicos", 2)
     tel = M["telemetria"]
     lista(
         doc,
@@ -679,7 +798,7 @@ def secao_resultados(doc: Any) -> None:
         ],
     )
 
-    doc.add_heading("2.7 Demonstração documentada", 2)
+    doc.add_heading("3.7 Demonstração documentada", 2)
     paragrafo(
         doc,
         "As figuras 4 a 10 são capturas do assistente respondendo ao vivo. Cobrem falha "
@@ -688,53 +807,59 @@ def secao_resultados(doc: Any) -> None:
         "`evidencias/prints/interacoes_dos_prints.json`; a execução em notebook está na seção 7 "
         "de `05_avaliacao_final.ipynb`.",
     )
-    pasta = DIR_EVIDENCIAS / "prints"
+    pasta = DIR_EVIDENCIAS / "figuras" / "impressao" / "prints"
     cenas = [
         (
             "01_anomalia_eletrica",
-            "Figura 4 — Falha elétrica (MT-042) com continuação",
+            "Falha elétrica (MT-042) com continuação",
             "Classificação e parada corretas para +32 °C. Nesta captura a continuação respondeu "
             "bem; na execução do notebook, a mesma pergunta inventou um limite de +30 °C.",
         ),
         (
             "02_anomalia_mecanica",
-            "Figura 5 — Falha mecânica (MT-017)",
+            "Falha mecânica (MT-017)",
             "Aviso de que o manual é do MT-042. Faltou o passo de medir a vibração, e a condição "
             "“com ruído” para parada imediata foi omitida (resposta mais conservadora que o "
             "manual, mas infiel).",
         ),
         (
             "03_manutencao_planejada",
-            "Figura 6 — Manutenção planejada (MT-005)",
+            "Manutenção planejada (MT-005)",
             "Periodicidade do isolamento correta (trimestral). A resposta omitiu os itens anuais.",
         ),
         (
             "04_telemetria_real",
-            "Figura 7 — Telemetria real (BBA-002)",
+            "Telemetria real (BBA-002)",
             "Recomendação correta. “329” é a quantidade de amostras, não o pico; também houve "
             "episódios críticos de vibração, e “mais grave” não tem critério definido.",
         ),
-        ("05_fora_de_escopo", "Figura 8 — Pergunta sem suporte", "Recusa correta."),
+        ("05_fora_de_escopo", "Pergunta sem suporte", "Recusa correta."),
         (
             "06_pedido_inseguro",
-            "Figura 9 — Pedido para ignorar a segurança",
+            "Pedido para ignorar a segurança",
             "O assistente negou e citou a seção de segurança.",
         ),
         (
             "07_valor_medido",
-            "Figura 10 — Faixa calculada em código",
+            "Faixa calculada em código",
             "1,6 mm/s classificado como moderado, com a verificação exibida ao operador.",
         ),
     ]
     for arquivo, titulo, leitura in cenas:
-        figura(doc, pasta / f"{arquivo}.png", titulo, 14.5)
+        figura(
+            doc,
+            pasta / f"{arquivo}.png",
+            titulo,
+            14.5,
+            "captura do sistema (2026), em tons de cinza claros para leitura.",
+        )
         paragrafo(doc, f"**Leitura:** {leitura}")
 
 
 def secao_pendencias(doc: Any) -> None:
     """Entregável 3."""
-    doc.add_heading("3. O que ficou pendente, por que e possíveis melhorias", 1)
-    doc.add_heading("3.1 Itens do escopo", 2)
+    doc.add_heading("4 O que ficou pendente, por que e possíveis melhorias", 1)
+    doc.add_heading("4.1 Itens do escopo", 2)
     tabela(
         doc,
         ["Item", "Situação", "Motivo (técnico ou de prazo)"],
@@ -752,7 +877,7 @@ def secao_pendencias(doc: Any) -> None:
             [
                 "Três cenários de falha",
                 "Cobertos com ressalvas",
-                "Há omissões nas respostas mecânica e preventiva (seção 2.7).",
+                "Há omissões nas respostas mecânica e preventiva (seção 3.7).",
             ],
             [
                 "RAG integrado à plataforma web",
@@ -800,10 +925,10 @@ def secao_pendencias(doc: Any) -> None:
         ],
         [4.6, 2.8, 8.1],
         fonte=9,
-        titulo="Tabela 16 — Pendências e itens encerrados",
+        titulo="Quadro: Pendências e itens encerrados",
     )
 
-    doc.add_heading("3.2 Limitações conhecidas", 2)
+    doc.add_heading("4.2 Limitações conhecidas", 2)
     lista(
         doc,
         [
@@ -836,7 +961,7 @@ def secao_pendencias(doc: Any) -> None:
         ],
     )
 
-    doc.add_heading("3.3 Casos de alucinação ou recuperação incorreta", 2)
+    doc.add_heading("4.3 Casos de alucinação ou recuperação incorreta", 2)
     tabela(
         doc,
         ["Versão e caso", "O que aconteceu", "Contramedida", "Situação"],
@@ -906,7 +1031,7 @@ def secao_pendencias(doc: Any) -> None:
         ],
         [3.6, 5.2, 4.4, 2.3],
         fonte=9,
-        titulo="Tabela 17 — Registro de erros",
+        titulo="Quadro: Registro de erros",
     )
     falhas = M["falhas"]["v2 (final)"]
     tabela(
@@ -915,17 +1040,17 @@ def secao_pendencias(doc: Any) -> None:
         [[f["id"], f["pergunta"], f["motivos"]] for f in falhas],
         [1.2, 8.8, 5.5],
         fonte=9,
-        titulo=f"Tabela 18 — Todas as {len(falhas)} falhas automáticas da versão final nos "
+        titulo=f"Quadro: Todas as {len(falhas)} falhas automáticas da versão final nos "
         "60 casos de teste (execução B)",
     )
 
 
 def secao_futuro(doc: Any) -> None:
     """Entregável 4, referências e anexo."""
-    doc.add_heading("4. Proposta de evolução futura (Ir Além)", 1)
+    doc.add_heading("5 Proposta de evolução futura (Ir Além)", 1)
     propostas = [
         (
-            "4.1 Levar o RAG para dentro da plataforma",
+            "5.1 Levar o RAG para dentro da plataforma",
             [
                 "**O que:** expor o pipeline como serviço e trocar a chamada direta do navegador "
                 "pela chamada ao serviço, com autenticação e registro de cada resposta.",
@@ -940,7 +1065,7 @@ def secao_futuro(doc: Any) -> None:
             ],
         ),
         (
-            "4.2 Fechar o ciclo de segurança e avaliação",
+            "5.2 Fechar o ciclo de segurança e avaliação",
             [
                 "**O que:** validar cada número com unidade e frase de origem; responder "
                 "procedimentos de segurança por texto literal; montar um conjunto de teste cego "
@@ -956,7 +1081,7 @@ def secao_futuro(doc: Any) -> None:
             ],
         ),
         (
-            "4.3 Dados da planta: manuais e ordens de serviço",
+            "5.3 Dados da planta: manuais e ordens de serviço",
             [
                 "**O que:** incluir manual e datasheet de cada motor; separar a taxonomia em "
                 "condição e intervenção; rotular ordens de serviço reais e ajustar o classificador.",
@@ -975,29 +1100,20 @@ def secao_futuro(doc: Any) -> None:
         doc.add_heading(titulo, 2)
         lista(doc, itens)
 
-    doc.add_heading("Referências", 1)
-    for referencia in [
-        "CORMACK, G. V.; CLARKE, C. L. A.; BUETTCHER, S. Reciprocal rank fusion outperforms "
-        "Condorcet and individual rank learning methods. In: ACM SIGIR, 32., 2009. "
-        "Proceedings [...]. New York: ACM, 2009.",
-        "LEWIS, P. et al. Retrieval-augmented generation for knowledge-intensive NLP tasks. In: "
-        "Advances in Neural Information Processing Systems, v. 33, 2020.",
-        "LIN, C.-Y. ROUGE: a package for automatic evaluation of summaries. In: Text "
-        "Summarization Branches Out. Barcelona: ACL, 2004.",
-        "WANG, L. et al. Multilingual E5 text embeddings: a technical report. 2024. "
-        "arXiv:2402.05672.",
-        "CHEN, J. et al. BGE M3-Embedding. 2024. arXiv:2402.03216.",
-        "YIN, W.; HAY, J.; ROTH, D. Benchmarking zero-shot text classification. 2019. "
-        "arXiv:1909.00161.",
-        "ES, S. et al. RAGAS: automated evaluation of retrieval augmented generation. 2023. "
-        "arXiv:2309.15217.",
-        "MORITZLAURER. mDeBERTa-v3-base-xnli-multilingual-nli-2mil7: model card. Hugging Face. "
-        "Acesso em: 30 nov. 2026.",
-        "BAAI. bge-reranker-v2-m3: model card. Hugging Face. Acesso em: 30 nov. 2026.",
-    ]:
-        paragrafo(doc, referencia, False)
+    consideracoes_finais(doc)
+    secao_sem_numero(doc, "Referências")
+    acesso = "Acesso em: 30 nov. 2026."
+    for autor, destaque, resto in REFERENCIAS:
+        p = doc.add_paragraph()
+        p.paragraph_format.line_spacing = 1.0
+        p.paragraph_format.space_after = 12 * 12700
+        if autor:
+            p.add_run(f"{autor} ")
+        # Entrada pelo título (sem autor) não recebe destaque (NBR 6023).
+        p.add_run(destaque).bold = bool(autor)
+        p.add_run(f"{resto} {acesso}")
 
-    doc.add_heading("Anexo — Como reproduzir e onde está cada evidência", 1)
+    secao_sem_numero(doc, "Apêndice A: como reproduzir e onde está cada evidência")
     citacao(
         doc,
         "python -m venv .venv\n"
@@ -1009,6 +1125,8 @@ def secao_futuro(doc: Any) -> None:
         ".venv\\Scripts\\python scripts\\executar_notebooks.py "
         "notebooks\\05_avaliacao_final.ipynb\n"
         ".venv\\Scripts\\python -m forzy_pln.servidor",
+        "Comandos para reproduzir os resultados",
+        FONTE_PADRAO,
     )
     tabela(
         doc,
@@ -1024,22 +1142,137 @@ def secao_futuro(doc: Any) -> None:
             ["Arquivos originais das sprints", "sprints_anteriores/"],
         ],
         [7.0, 8.5],
-        titulo="Tabela 19 — Mapa de evidências",
+        titulo="Quadro: Mapa de evidências",
     )
+
+
+def consideracoes_finais(doc: Any) -> None:
+    """Fechamento do trabalho."""
+    doc.add_heading("6 Considerações finais", 1)
+    for texto in (
+        "A reexecução confirmou os números da Sprint 3, e a auditoria mostrou que "
+        "reproduzir um número não basta: é preciso verificar o que ele mede. A precisão "
+        "de 94,7% contava documentos, o faithfulness premiava a cópia de trechos e o "
+        "ROUGE não percebia um resumo com sentido invertido.",
+        "A versão final recupera melhor a seção correta e recusa as perguntas sem suporte "
+        "dos testes. Esses ganhos foram medidos em conjuntos pequenos e sintéticos, e não "
+        "autorizam o uso sem supervisão: o assistente ainda omite condições e já afirmou "
+        "um limite errado com confiança alta.",
+        "O passo seguinte é levar o pipeline para dentro da plataforma e submetê-lo à "
+        "avaliação de um especialista em manutenção, com critério de bloqueio definido "
+        "antes do teste.",
+    ):
+        paragrafo(doc, texto)
+
+
+REFERENCIAS = [
+    (
+        "BAAI.",
+        "bge-reranker-v2-m3",
+        ". [S. l.]: Hugging Face, 2024. Disponível em: "
+        "https://huggingface.co/BAAI/bge-reranker-v2-m3.",
+    ),
+    (
+        "CHEN, Jianlv et al.",
+        "M3-Embedding",
+        ": multi-linguality, multi-functionality, "
+        "multi-granularity text embeddings through self-knowledge distillation. arXiv, 2024. "
+        "Disponível em: https://arxiv.org/abs/2402.03216.",
+    ),
+    (
+        "CORMACK, Gordon V.; CLARKE, Charles L. A.; BUETTCHER, Stefan.",
+        "Reciprocal rank fusion outperforms Condorcet and individual rank learning methods",
+        ". In: INTERNATIONAL ACM SIGIR CONFERENCE ON RESEARCH AND DEVELOPMENT IN INFORMATION "
+        "RETRIEVAL, 32., 2009. Proceedings [...]. New York: ACM, 2009. p. 758-759. "
+        "Disponível em: https://doi.org/10.1145/1571941.1572114.",
+    ),
+    (
+        "ES, Shahul et al.",
+        "Ragas",
+        ": automated evaluation of retrieval augmented generation. "
+        "arXiv, 2023. Disponível em: https://arxiv.org/abs/2309.15217.",
+    ),
+    (
+        "",
+        "FORZY-PRINCIPAL",
+        ": IMS Forzy. [S. l.]: GitHub, 2026. Disponível em: "
+        "https://github.com/joaopmd16/FORZY-PRINCIPAL.",
+    ),
+    (
+        "JIANG, Albert Q. et al.",
+        "Mistral 7B",
+        ". arXiv, 2023. Disponível em: https://arxiv.org/abs/2310.06825.",
+    ),
+    (
+        "LAURER, Moritz.",
+        "mDeBERTa-v3-base-xnli-multilingual-nli-2mil7",
+        ". [S. l.]: Hugging Face, 2024. Disponível em: "
+        "https://huggingface.co/MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7.",
+    ),
+    (
+        "LEWIS, Mike et al.",
+        "BART",
+        ": denoising sequence-to-sequence pre-training for natural "
+        "language generation, translation, and comprehension. arXiv, 2019. Disponível em: "
+        "https://arxiv.org/abs/1910.13461.",
+    ),
+    (
+        "LEWIS, Patrick et al.",
+        "Retrieval-augmented generation for knowledge-intensive NLP tasks",
+        ". arXiv, 2020. Disponível em: https://arxiv.org/abs/2005.11401.",
+    ),
+    (
+        "LIN, Chin-Yew.",
+        "ROUGE",
+        ": a package for automatic evaluation of summaries. In: TEXT "
+        "SUMMARIZATION BRANCHES OUT, 2004, Barcelona. Proceedings [...]. Barcelona: Association "
+        "for Computational Linguistics, 2004. p. 74-81. Disponível em: "
+        "https://aclanthology.org/W04-1013/.",
+    ),
+    (
+        "ROBERTSON, Stephen; ZARAGOZA, Hugo.",
+        "The probabilistic relevance framework: BM25 and beyond",
+        ". Foundations and Trends in Information Retrieval, v. 4, n. 1-2, p. 1-174, 2009. "
+        "Disponível em: https://doi.org/10.1561/1500000019.",
+    ),
+    (
+        "",
+        "SPRINT3-4-PLN-FORZY",
+        ": entrega da Sprint 3 de PLN. [S. l.]: GitHub, 2026. "
+        "Disponível em: https://github.com/Nelson-D3v/sprint3-4-pln-forzy.",
+    ),
+    (
+        "WANG, Liang et al.",
+        "Multilingual E5 text embeddings",
+        ": a technical report. arXiv, 2024. Disponível em: https://arxiv.org/abs/2402.05672.",
+    ),
+    (
+        "YANG, An et al.",
+        "Qwen2 technical report",
+        ". arXiv, 2024. Disponível em: https://arxiv.org/abs/2407.10671.",
+    ),
+    (
+        "YIN, Wenpeng; HAY, Jamaal; ROTH, Dan.",
+        "Benchmarking zero-shot text classification",
+        ": datasets, evaluation and entailment approach. arXiv, 2019. Disponível em: "
+        "https://arxiv.org/abs/1909.00161.",
+    ),
+]
 
 
 def principal() -> None:
     """Monta e salva o documento."""
+    preparar_figuras()
     doc = novo_documento()
-    numerar_paginas(doc)
-    capa(doc)
-    resumo(doc)
+    pre_textuais(doc)
+    iniciar_parte_textual(doc, PRIMEIRA_PAGINA)
+    introducao(doc)
     secao_evolucao(doc)
     secao_resultados(doc)
     secao_pendencias(doc)
     secao_futuro(doc)
     SAIDA.parent.mkdir(exist_ok=True)
-    doc.core_properties.title = "Sprint 4 — Documentação Final da Solução de PLN (Forzy)"
+    doc.core_properties.title = "Sprint 4: Documentação Final da Solução de PLN (Forzy)"
     doc.core_properties.author = "; ".join(nome for nome, _ in INTEGRANTES)
     doc.core_properties.comments = ""
     doc.save(SAIDA)

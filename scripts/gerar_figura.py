@@ -14,8 +14,10 @@ from forzy_pln import DIR_EVIDENCIAS
 
 DESTINO = DIR_EVIDENCIAS / "figuras" / "arquitetura.png"
 LARGURA, ALTURA = 2000, 1180
-TINTA, AZUL, LARANJA = (26, 32, 40), (220, 230, 240), (253, 232, 214)
-VERDE, CINZA = (218, 238, 224), (236, 238, 241)
+TINTA = (20, 20, 20)
+# Caixas em branco; o único destaque de cor marca o que ainda não está integrado.
+AZUL = LARANJA = VERDE = CINZA = (255, 255, 255)
+DESTAQUE = (170, 30, 30)
 
 
 def _fonte(tamanho: int, negrito: bool = False) -> ImageFont.FreeTypeFont:
@@ -32,8 +34,15 @@ def _caixa(
     titulo: str,
     texto: str,
     cor: tuple[int, int, int],
+    borda: tuple[int, int, int] = TINTA,
 ) -> None:
-    d.rounded_rectangle((x, y, x + largura, y + altura), 16, fill=cor, outline=TINTA, width=2)
+    d.rounded_rectangle(
+        (x, y, x + largura, y + altura),
+        16,
+        fill=cor,
+        outline=borda,
+        width=2 if borda == TINTA else 5,
+    )
     d.text((x + 18, y + 12), titulo, font=_fonte(27, True), fill=TINTA)
     posicao = y + 54
     for linha in textwrap.wrap(texto, int(largura / 12.2)):
@@ -201,6 +210,7 @@ def principal() -> None:
         "(gpt-4o-mini com contexto do ativo, sem busca em documentos). O RAG descrito acima "
         "roda em um serviço Python separado, com interface local de demonstração.",
         "white",
+        DESTAQUE,
     )
 
     DESTINO.parent.mkdir(parents=True, exist_ok=True)

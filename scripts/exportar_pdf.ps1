@@ -16,6 +16,10 @@ $word.DisplayAlerts = 0
 try {
     $documento = $word.Documents.Open($copia, $false, $false)
     foreach ($sumario in $documento.TablesOfContents) { $sumario.Update() }
+    # Listas de figuras, quadros e tabelas; a segunda passada acerta as paginas apos o sumario.
+    foreach ($lista in $documento.TablesOfFigures) { $lista.Update() }
+    foreach ($sumario in $documento.TablesOfContents) { $sumario.UpdatePageNumbers() }
+    foreach ($lista in $documento.TablesOfFigures) { $lista.UpdatePageNumbers() }
     $documento.Save()
     $documento.ExportAsFixedFormat($saida, 17)
     "paginas: $($documento.ComputeStatistics(2))"
