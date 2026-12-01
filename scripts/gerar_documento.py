@@ -14,6 +14,7 @@ from typing import Any
 
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx_util import (
+    FONTE_PADRAO,
     campo,
     citacao,
     figura,
@@ -26,7 +27,6 @@ from docx_util import (
     secao_sem_numero,
     tabela,
     titulo_sem_numero,
-    FONTE_PADRAO,
 )
 from preparar_figuras import preparar_figuras
 
