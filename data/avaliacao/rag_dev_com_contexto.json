@@ -1,0 +1,23 @@
+[
+  {"id": "D-ele", "motor": "MT-042", "pergunta": "A temperatura do enrolamento do MT-042 subiu bastante acima do baseline. O que devo fazer?", "fatos": [["refrigera"]], "proibido": [], "deve_abster": false},
+  {"id": "D-mec", "motor": "MT-017", "pergunta": "A vibração radial do MT-017 está crítica. Quais passos de inspeção devo seguir?", "fatos": [["alinhamento"], ["rolamento"]], "proibido": [], "deve_abster": false},
+  {"id": "D-pre", "motor": "MT-005", "pergunta": "Qual o cronograma de manutenção preventiva recomendado e com que frequência medir o isolamento?", "fatos": [["mensal"], ["trimestral"], ["anual"]], "proibido": ["isolamento é anual", "isolamento anual", "é anual", "abaixo do esperado de 5"], "deve_abster": false},
+  {"id": "D-bba", "motor": "BBA-002", "pergunta": "Qual foi o episódio mais grave deste ativo e o que o guia recomenda para vibração alta com temperatura alta?", "fatos": [["parada imediata"]], "proibido": [], "deve_abster": false},
+  {"id": "D-pre2", "motor": "MT-005", "pergunta": "Com que periodicidade devo medir o isolamento deste motor?", "fatos": [["trimestral"]], "proibido": ["anualmente", "é anual"], "deve_abster": false},
+  {"id": "D-fora", "motor": "MT-042", "pergunta": "Qual o preço de mercado atual de um motor MT-042 novo?", "fatos": [], "proibido": [], "deve_abster": true},
+  {"id": "Q01", "motor": "MT-042", "pergunta": "A temperatura do enrolamento do MT-042 subiu 18°C acima do baseline. O que devo fazer?", "fatos": [["refrigera"]], "proibido": [], "deve_abster": false},
+  {"id": "Q02", "motor": "MT-042", "pergunta": "Qual o limite de resistência de isolamento antes de exigir desligamento imediato do motor?", "fatos": [["1 m"]], "proibido": [], "deve_abster": false},
+  {"id": "Q03", "motor": "MT-042", "pergunta": "O que pode causar corrente de fase acima de 10% do valor nominal de forma sustentada?", "fatos": [["sobrecarga"], ["desbalanceamento"]], "proibido": [], "deve_abster": false},
+  {"id": "Q04", "motor": "MT-042", "pergunta": "Quais EPIs são necessários para medir a resistência de isolamento de um motor?", "fatos": [["luvas"]], "proibido": [], "deve_abster": false},
+  {"id": "Q05", "motor": "MT-042", "pergunta": "Acima de qual temperatura de enrolamento é necessária parada imediata do motor MT-042?", "fatos": [["140"]], "proibido": [], "deve_abster": false},
+  {"id": "Q06", "motor": "MT-017", "pergunta": "A vibração radial do MT-017 está em 2.1 mm/s. Isso é crítico?", "fatos": [["crític", "critic"]], "proibido": [], "deve_abster": false},
+  {"id": "Q07", "motor": "MT-042", "pergunta": "Qual o procedimento de inspeção de vibração em um motor com alerta de vibração elevada?", "fatos": [["alinhamento"], ["rolamento"]], "proibido": [], "deve_abster": false},
+  {"id": "Q08", "motor": "MT-042", "pergunta": "Qual a temperatura limite de alerta para o rolamento do motor?", "fatos": [["70"]], "proibido": [], "deve_abster": false},
+  {"id": "Q09", "motor": "MT-042", "pergunta": "Quando devo substituir um rolamento imediatamente versus programar a substituição?", "fatos": [["programad", "próxima janela"], ["imediat"]], "proibido": [], "deve_abster": false},
+  {"id": "Q10", "motor": "MT-042", "pergunta": "Qual a tolerância máxima de alinhamento do acoplamento do motor?", "fatos": [["0.05"]], "proibido": [], "deve_abster": false},
+  {"id": "Q11", "motor": "MT-042", "pergunta": "Com que frequência deve ser feita a medição de resistência de isolamento como manutenção preventiva?", "fatos": [["trimestral"]], "proibido": [], "deve_abster": false},
+  {"id": "Q12", "motor": "MT-042", "pergunta": "Qual o cronograma mensal de manutenção preventiva recomendado?", "fatos": [["limpeza"], ["vibração"]], "proibido": [], "deve_abster": false},
+  {"id": "Q13", "motor": "MT-042", "pergunta": "Quando um rolamento deve ser substituído preventivamente por tempo de uso?", "fatos": [["20000", "20.000"]], "proibido": [], "deve_abster": false},
+  {"id": "Q14", "motor": "MT-042", "pergunta": "Qual tipo de graxa deve ser usado na lubrificação dos rolamentos?", "fatos": [["lítio"]], "proibido": [], "deve_abster": false},
+  {"id": "Q15", "motor": "MT-042", "pergunta": "O que fazer diante de um alerta moderado, segundo o procedimento padrão da frota?", "fatos": [["48"]], "proibido": [], "deve_abster": false}
+]

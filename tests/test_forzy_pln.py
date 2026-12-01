@@ -230,6 +230,30 @@ def test_limites_do_codigo_continuam_nos_documentos(secao: str, limites: list[st
     assert all(limite in texto for limite in limites)
 
 
+def _pedido_capturado(contexto: str | None) -> str:
+    pedidos: list[str] = []
+
+    def gerador(mensagens: list[dict[str, str]]) -> str:
+        pedidos.append(mensagens[-1]["content"])
+        return "Vibração [F1]."
+
+    assistente = Assistente(_RecuperadorFalso(), 0.1, gerador=gerador)  # type: ignore[arg-type]
+    assistente.perguntar("Como medir a vibração?", "MT-042", contexto)
+    return pedidos[0]
+
+
+def test_com_alertas_a_documentacao_vem_antes_e_ha_regra_de_uso() -> None:
+    pedido = _pedido_capturado("- Alerta crítico de temperatura")
+    assert pedido.index("TRECHOS DE DOCUMENTAÇÃO") < pedido.index("ALERTAS RECENTES")
+    assert "Os alertas nunca são motivo para recusar." in pedido
+
+
+def test_sem_alertas_o_formato_avaliado_e_preservado() -> None:
+    pedido = _pedido_capturado(None)
+    assert pedido.index("ESTADO OPERACIONAL") < pedido.index("TRECHOS DE DOCUMENTAÇÃO")
+    assert "ALERTAS RECENTES" not in pedido
+
+
 def test_pergunta_de_continuacao_herda_a_anterior_na_busca() -> None:
     assistente = _assistente("Resposta [F1].")
     assistente.perguntar("A temperatura do enrolamento subiu, o que devo fazer?", "MT-042")

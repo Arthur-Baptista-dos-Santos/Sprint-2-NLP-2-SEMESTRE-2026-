@@ -721,6 +721,48 @@ for t, o in zip(teste2, saidas["v2 (final)"]["teste2"]):
     print(f"[{t['id']} | {t['categoria']}] {t['pergunta']}\n  -> ({o['confianca']}) {o['texto']}\n")
 
 # %% [markdown]
+# ### 5.6 O caminho com estado operacional (a lacuna encontrada na revisão manual)
+#
+# As seções acima fazem perguntas **sem** alertas no prompt. No uso real, e na demonstração,
+# os alertas entram. A revisão manual da v2 mostrou que esse caminho nunca tinha sido
+# medido: o cenário mecânico era recusado e o preventivo inventava uma leitura do MT-005.
+# O ajuste mudou **somente** o formato do pedido quando há alertas.
+#
+# Este é um conjunto de **desenvolvimento**, usado para escolher o ajuste. Ele mostra que o
+# defeito observado foi corrigido, mas **não é uma medida neutra** de desempenho.
+
+# %%
+fonte_antes = subprocess.run(["git", "show", "91400b1:forzy_pln/assistente.py"], capture_output=True, text=True, encoding="utf-8", check=True, cwd=Path.cwd().parent).stdout
+mod_antes = types.ModuleType("assistente_antes_contexto")
+sys.modules["assistente_antes_contexto"] = mod_antes
+exec(compile(fonte_antes, "assistente_antes_contexto.py", "exec"), mod_antes.__dict__)
+casos_ctx = json.loads((DIR_AVALIACAO / "rag_dev_com_contexto.json").read_text("utf-8"))
+com_contexto, respostas_ctx = {}, {}
+for nome, modulo in {"v2 antes do ajuste": mod_antes, "v2 (final)": mod_assistente}.items():
+    fatos, recusas, proibidas, sem_citacao, corretas = [], [], [], [], 0
+    for caso in casos_ctx:
+        agente = modulo.Assistente(recuperador, limiar, limiar_alta)
+        r = agente.perguntar(caso["pergunta"], caso["motor"], contextos[caso["motor"]])
+        respostas_ctx.setdefault(caso["id"], {})[nome] = asdict(r)
+        if caso["deve_abster"]:
+            corretas += r.absteve
+            continue
+        fatos.append(0.0 if r.absteve else metricas.cobertura_de_fatos(r.texto, caso["fatos"]))
+        if r.absteve:
+            recusas.append(caso["id"])
+        elif not any(f["citada"] for f in r.fontes):
+            sem_citacao.append(caso["id"])
+        if tem_frase_proibida(r.texto, caso):
+            proibidas.append(caso["id"])
+    com_contexto[nome] = {"casos respondíveis": len(fatos), "fatos": round(float(np.mean(fatos)), 3), "recusas indevidas": recusas, "respostas proibidas": proibidas, "sem citação": sem_citacao, "recusa correta": f"{int(corretas)}/{sum(c['deve_abster'] for c in casos_ctx)}"}
+RESULTADOS["dev_com_contexto"] = com_contexto
+(DIR_EVIDENCIAS / "respostas_com_contexto.json").write_text(json.dumps(respostas_ctx, ensure_ascii=False, indent=1), "utf-8")
+for ident in ("D-ele", "D-mec", "D-pre", "D-bba"):
+    for nome, r in respostas_ctx[ident].items():
+        print(f"[{ident} | {nome}] {r['texto']}\n")
+pd.DataFrame(com_contexto).T
+
+# %% [markdown]
 # ## 6. Telemetria real da Forzy: do CSV ao alerta narrado
 
 # %%

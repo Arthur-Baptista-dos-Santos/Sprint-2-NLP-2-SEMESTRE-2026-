@@ -44,6 +44,13 @@ Como responder:
 Somente quando nenhum trecho tratar do assunto (por exemplo, um dado que não aparece em lugar nenhum), responda exatamente: "{RECUSA}"
 """
 
+REGRA_ALERTAS = (
+    "COMO USAR OS ALERTAS: eles descrevem a situação do ativo e servem para priorizar a "
+    "resposta. Procedimentos, limites e periodicidades vêm somente dos trechos. Não atribua ao "
+    "ativo nenhum valor ou condição que não esteja escrito nos alertas. Os alertas nunca são "
+    "motivo para recusar."
+)
+
 # Perguntas de continuação: herdam a pergunta anterior na busca.
 CONTINUACAO = re.compile(
     r"^\s*(e|mas|então|entao|nesse caso|neste caso|e se|isso)\b", re.IGNORECASE
@@ -182,7 +189,6 @@ class Assistente:
             f"[F{i}] {r.trecho.caminho}\n{r.trecho.texto}"
             for i, r in enumerate(resultados, start=1)
         )
-        estado = contexto or "Sem alertas informados."
         faixas = (
             "VERIFICAÇÃO DE FAIXA (calculada pelo sistema):\n"
             + "\n".join(f"- {v}" for v in verificacoes)
@@ -190,12 +196,25 @@ class Assistente:
             if verificacoes
             else ""
         )
+        cabecalho = f"ATIVO EM FOCO: {ativo or 'não informado'}\n\n"
+        if not contexto:
+            return (
+                f"{cabecalho}"
+                "ESTADO OPERACIONAL (telemetria e alertas):\nSem alertas informados.\n\n"
+                f"TRECHOS DE DOCUMENTAÇÃO:\n{trechos}\n\n"
+                f"{faixas}"
+                f"PERGUNTA DO OPERADOR: {pergunta}"
+            )
+        # Com alertas, a documentação vem antes: no desenvolvimento, o modelo de 7B recusava
+        # menos e deixava de atribuir ao ativo valores que não estavam nos alertas.
         return (
-            f"ATIVO EM FOCO: {ativo or 'não informado'}\n\n"
-            f"ESTADO OPERACIONAL (telemetria e alertas):\n{estado}\n\n"
+            f"{cabecalho}"
             f"TRECHOS DE DOCUMENTAÇÃO:\n{trechos}\n\n"
+            f"ALERTAS RECENTES DO ATIVO (informação auxiliar):\n{contexto}\n"
+            f"{REGRA_ALERTAS}\n\n"
             f"{faixas}"
-            f"PERGUNTA DO OPERADOR: {pergunta}"
+            f"PERGUNTA DO OPERADOR: {pergunta}\n"
+            "Responda à pergunta com base nos trechos e cite [F1], [F2]."
         )
 
     def perguntar(
