@@ -5,7 +5,7 @@ from __future__ import annotations
 import pandas as pd
 import pytest
 
-from forzy_pln import DIR_LINHA_DE_BASE, alertas, base, metricas, sensores
+from forzy_pln import DIR_LINHA_DE_BASE, alertas, base, faixas, metricas, sensores
 from forzy_pln.assistente import (
     RECUSA,
     Assistente,
@@ -144,9 +144,7 @@ def test_metricas_de_ranking() -> None:
         ("Classe F, 155 graus.", [["classe f"], ["180"]], 0.5),
     ],
 )
-def test_cobertura_de_fatos(
-    resposta: str, fatos: list[list[str]], esperado: float
-) -> None:
+def test_cobertura_de_fatos(resposta: str, fatos: list[list[str]], esperado: float) -> None:
     assert metricas.cobertura_de_fatos(resposta, fatos) == esperado
 
 
@@ -154,6 +152,13 @@ def test_bootstrap_contem_a_estimativa_e_e_reprodutivel() -> None:
     primeiro = metricas.intervalo_bootstrap([1, 0, 1, 1])
     assert primeiro == metricas.intervalo_bootstrap([1, 0, 1, 1])
     assert primeiro[1] <= primeiro[0] <= primeiro[2]
+
+
+def test_wilson_nao_colapsa_quando_tudo_acerta() -> None:
+    baixo, alto = metricas.intervalo_wilson(22, 22)
+    assert 0.84 < baixo < 0.86 and alto == pytest.approx(1.0)
+    with pytest.raises(ValueError):
+        metricas.intervalo_wilson(3, 2)
 
 
 # --- base e recuperação ------------------------------------------------------------------
@@ -183,13 +188,70 @@ def test_regra_da_sprint3_nunca_acerta_anomalia_em_alerta_critico() -> None:
 # --- assistente --------------------------------------------------------------------------
 
 
+@pytest.mark.parametrize(
+    ("pergunta", "ativo", "esperado"),
+    [
+        ("Está a 1,6 mm/s. Em que faixa cai?", "MT-042", "MODERADO"),
+        ("Vibração de 2.0 mm/s", "MT-042", "MODERADO"),
+        ("Vibração de 2,1 mm/s", "MT-042", "CRÍTICO"),
+        ("Medi 0,6 megaohm entre fase e carcaça", "MT-042", "NÃO reenergizar"),
+        ("O enrolamento subiu 18 °C acima do baseline", "MT-042", "MODERADA"),
+        ("Velocidade de 3,2 mm/s", "BBA-001", "ALERTA"),
+        ("Temperatura de 42 °C", "BBA-002", "P1"),
+    ],
+)
+def test_faixas_sao_calculadas_em_codigo(pergunta: str, ativo: str, esperado: str) -> None:
+    verificacoes = faixas.verificar_faixas(pergunta, ativo)
+    assert len(verificacoes) == 1 and esperado in verificacoes[0].descricao
+
+
+def test_faixa_em_outro_motor_declara_que_o_limite_e_emprestado() -> None:
+    verificacao = faixas.verificar_faixas("2,1 mm/s é crítico?", "MT-017")[0]
+    assert "não há manual do MT-017" in verificacao.descricao
+
+
+def test_faixas_ignoram_ativo_desconhecido_e_perguntas_sem_valor() -> None:
+    assert faixas.verificar_faixas("5 mm/s", "MT-099") == []
+    assert faixas.verificar_faixas("Como medir a vibração?", "MT-042") == []
+
+
+@pytest.mark.parametrize(
+    ("secao", "limites"),
+    [
+        ("motor_mt042_manual.md#5", ["1.0", "2.0 mm/s"]),
+        ("motor_mt042_manual.md#4", ["5 MΩ", "1 MΩ"]),
+        ("motor_mt042_manual.md#3", ["+10°C", "+20°C"]),
+        ("guia_diagnostico_plataforma_ims.md#2", ["1,8", "4,5 mm/s"]),
+        ("guia_diagnostico_plataforma_ims.md#3", ["35 °C", "42 °C"]),
+    ],
+)
+def test_limites_do_codigo_continuam_nos_documentos(secao: str, limites: list[str]) -> None:
+    texto = {t.id: t.texto for t in base.carregar_base()}[secao]
+    assert all(limite in texto for limite in limites)
+
+
+def test_pergunta_de_continuacao_herda_a_anterior_na_busca() -> None:
+    assistente = _assistente("Resposta [F1].")
+    assistente.perguntar("A temperatura do enrolamento subiu, o que devo fazer?", "MT-042")
+    consulta = assistente._consulta_de_busca("E se continuar alto depois da limpeza?")
+    assert consulta.startswith("A temperatura do enrolamento")
+
+
+def test_secao_da_verificacao_entra_no_contexto() -> None:
+    resposta = _assistente("Moderado [F1].").perguntar(
+        "Isolamento de 0,6 megaohm: e agora?", "MT-042"
+    )
+    assert "motor_mt042_manual.md#4" in {f["id"] for f in resposta.fontes}
+
+
 class _RecuperadorFalso:
     def __init__(self, score: float = 0.9) -> None:
-        self.trechos = {t.id: t for t in base.carregar_base()}
+        self.trechos = base.carregar_base()
         self.score = score
 
     def buscar(self, consulta: str, documentos: set[str], **_: object) -> list[Resultado]:
-        return [Resultado(self.trechos["motor_mt042_manual.md#5"], self.score)]
+        alvo = next(t for t in self.trechos if t.id == "motor_mt042_manual.md#5")
+        return [Resultado(alvo, self.score)]
 
 
 def _assistente(texto: str, score: float = 0.9) -> Assistente:

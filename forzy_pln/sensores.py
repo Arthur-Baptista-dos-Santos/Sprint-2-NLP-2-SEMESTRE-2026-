@@ -68,9 +68,7 @@ class Episodio:
 def carregar_iolink(caminho: Path = ARQUIVO_IOLINK) -> pd.DataFrame:
     """Lê a exportação IO-Link preservando o número da linha original no arquivo."""
     colunas = ["timestamp", "bytes1", "bytes2", "v1", "a1", "t1", "v2", "a2", "t2"]
-    dados = pd.read_csv(
-        caminho, sep=";", skiprows=LINHAS_CABECALHO, header=None, names=colunas
-    )
+    dados = pd.read_csv(caminho, sep=";", skiprows=LINHAS_CABECALHO, header=None, names=colunas)
     dados["linha"] = dados.index + LINHAS_CABECALHO + 1
     dados["timestamp"] = pd.to_datetime(dados["timestamp"], format="ISO8601")
     return dados.drop(columns=["bytes1", "bytes2"])
@@ -78,20 +76,14 @@ def carregar_iolink(caminho: Path = ARQUIVO_IOLINK) -> pd.DataFrame:
 
 def _nivel(valor: float, limiar: Limiar, ativo: str | None) -> str | None:
     """Aplica limiar com histerese: o alarme só limpa 10% abaixo do ponto de disparo."""
-    if valor >= limiar.alarme or (
-        ativo == "critico" and valor >= limiar.alarme * (1 - HISTERESE)
-    ):
+    if valor >= limiar.alarme or (ativo == "critico" and valor >= limiar.alarme * (1 - HISTERESE)):
         return "critico"
-    if valor >= limiar.atencao or (
-        ativo is not None and valor >= limiar.atencao * (1 - HISTERESE)
-    ):
+    if valor >= limiar.atencao or (ativo is not None and valor >= limiar.atencao * (1 - HISTERESE)):
         return "moderado"
     return None
 
 
-def detectar_episodios(
-    dados: pd.DataFrame, arquivo: str = ARQUIVO_IOLINK.name
-) -> list[Episodio]:
+def detectar_episodios(dados: pd.DataFrame, arquivo: str = ARQUIVO_IOLINK.name) -> list[Episodio]:
     """Agrupa amostras consecutivas de mesmo nível em episódios.
 
     Um episódio termina quando o nível muda ou quando há lacuna maior que 60 s na série.

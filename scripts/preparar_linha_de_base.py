@@ -21,9 +21,15 @@ DESTINO = RAIZ / "notebooks"
 
 AJUSTES: list[tuple[str, str]] = [
     ("DATA_DIR = Path('../data')", "DATA_DIR = Path('../data/linha_de_base')"),
-    ("'../docs/relatorio_operacional_semanal.md'", "'../evidencias/linha_de_base/relatorio.md'"),
+    (
+        "'../docs/relatorio_operacional_semanal.md'",
+        "'../evidencias/linha_de_base/relatorio.md'",
+    ),
     ("Path('../docs').mkdir", "Path('../evidencias/linha_de_base').mkdir"),
-    ("'../data/alerts_processed.csv'", "'../evidencias/linha_de_base/alerts_processed.csv'"),
+    (
+        "'../data/alerts_processed.csv'",
+        "'../evidencias/linha_de_base/alerts_processed.csv'",
+    ),
     ("'Salvo: ../data/alerts", "'Salvo: ../evidencias/linha_de_base/alerts"),
 ]
 

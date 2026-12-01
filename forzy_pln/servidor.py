@@ -60,9 +60,7 @@ class Aplicacao:
         return asdict(resposta)
 
 
-def criar_manipulador(
-    aplicacao: Aplicacao, porta: int
-) -> type[BaseHTTPRequestHandler]:
+def criar_manipulador(aplicacao: Aplicacao, porta: int) -> type[BaseHTTPRequestHandler]:
     """Cria o manipulador HTTP ligado à aplicação."""
     hosts = {f"127.0.0.1:{porta}", f"localhost:{porta}"}
 
@@ -79,8 +77,7 @@ def criar_manipulador(
             self.send_header("Content-Length", str(len(corpo)))
             self.send_header(
                 "Content-Security-Policy",
-                "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; "
-                "form-action 'self'",
+                "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
             )
             self.send_header("X-Content-Type-Options", "nosniff")
             self.send_header("X-Frame-Options", "DENY")
@@ -107,7 +104,18 @@ def criar_manipulador(
             else:
                 self._json(HTTPStatus.NOT_FOUND, {"erro": "não encontrado"})
 
+        def _ler_corpo(self) -> bytes | None:
+            """Lê o corpo dentro do limite; responder sem lê-lo derruba a conexão."""
+            try:
+                tamanho = int(self.headers.get("Content-Length", "0"))
+            except ValueError:
+                return None
+            if not 0 < tamanho <= LIMITE_CORPO:
+                return None
+            return self.rfile.read(tamanho)
+
         def do_POST(self) -> None:
+            corpo = self._ler_corpo()
             if not self._host_valido():
                 self._json(HTTPStatus.FORBIDDEN, {"erro": "host não permitido"})
                 return
@@ -118,15 +126,14 @@ def criar_manipulador(
                 self._json(HTTPStatus.UNSUPPORTED_MEDIA_TYPE, {"erro": "envie JSON"})
                 return
             try:
-                tamanho = int(self.headers.get("Content-Length", "0"))
-                if not 0 < tamanho <= LIMITE_CORPO:
+                if corpo is None:
                     raise ValueError("tamanho inválido")
-                dados = json.loads(self.rfile.read(tamanho))
+                dados = json.loads(corpo)
                 pergunta = str(dados["pergunta"]).strip()
                 if not 0 < len(pergunta) <= LIMITE_PERGUNTA:
                     raise ValueError("pergunta vazia ou longa demais")
                 resposta = aplicacao.perguntar(pergunta, str(dados["ativo"]))
-            except (ValueError, KeyError, TypeError):
+            except (ValueError, KeyError, TypeError, RecursionError):
                 self._json(HTTPStatus.BAD_REQUEST, {"erro": "requisição inválida"})
                 return
             self._json(HTTPStatus.OK, resposta)
@@ -136,9 +143,7 @@ def criar_manipulador(
 
 def principal(porta: int = PORTA) -> None:
     """Inicia o servidor local."""
-    servidor = ThreadingHTTPServer(
-        ("127.0.0.1", porta), criar_manipulador(Aplicacao(), porta)
-    )
+    servidor = ThreadingHTTPServer(("127.0.0.1", porta), criar_manipulador(Aplicacao(), porta))
     print(f"Assistente Forzy em http://127.0.0.1:{porta}", flush=True)
     servidor.serve_forever()
 

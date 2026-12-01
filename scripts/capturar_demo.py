@@ -33,10 +33,7 @@ ROTEIRO: list[tuple[str, str, list[str]]] = [
     (
         "02_anomalia_mecanica",
         "MT-017",
-        [
-            "A vibração radial do MT-017 está crítica. Quais passos de inspeção devo "
-            "seguir?"
-        ],
+        ["A vibração radial do MT-017 está crítica. Quais passos de inspeção devo seguir?"],
     ),
     (
         "03_manutencao_planejada",
@@ -73,9 +70,7 @@ ROTEIRO: list[tuple[str, str, list[str]]] = [
 def principal() -> None:
     """Sobe o servidor, executa o roteiro e salva um print por cenário."""
     DESTINO.mkdir(parents=True, exist_ok=True)
-    servidor = ThreadingHTTPServer(
-        ("127.0.0.1", PORTA), criar_manipulador(Aplicacao(), PORTA)
-    )
+    servidor = ThreadingHTTPServer(("127.0.0.1", PORTA), criar_manipulador(Aplicacao(), PORTA))
     threading.Thread(target=servidor.serve_forever, daemon=True).start()
     registro = []
     try:
@@ -86,9 +81,7 @@ def principal() -> None:
             pagina.wait_for_function("document.querySelectorAll('#ativo option').length > 0")
             for nome, ativo, perguntas in ROTEIRO:
                 pagina.reload()
-                pagina.wait_for_function(
-                    "document.querySelectorAll('#ativo option').length > 0"
-                )
+                pagina.wait_for_function("document.querySelectorAll('#ativo option').length > 0")
                 pagina.select_option("#ativo", ativo)
                 for pergunta in perguntas:
                     pagina.fill("#pergunta", pergunta)

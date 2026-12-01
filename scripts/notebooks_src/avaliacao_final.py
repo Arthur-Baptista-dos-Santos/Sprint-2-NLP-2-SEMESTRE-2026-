@@ -18,6 +18,7 @@ import json
 import logging
 import platform
 import re
+import subprocess
 import warnings
 from dataclasses import asdict
 from pathlib import Path
@@ -231,16 +232,18 @@ pd.DataFrame(linhas)
 # %% [markdown]
 # ## 2. Classificação de eventos operacionais
 #
-# ### 2.1 O F1-macro de 0,120 misturava três problemas
+# ### 2.1 O que explica o F1-macro de 0,120?
 #
-# 1. o modelo `bart-large-mnli` foi treinado em **inglês** (MultiNLI) e recebeu texto em
-#    português;
-# 2. a classe "manutenção corretiva" não tem **nenhum** exemplo entre os 20 alertas, mas
-#    entrava na média com F1 igual a zero;
-# 3. os rótulos misturam **condição** (anomalia) com **intervenção** (manutenção): pela ficha,
-#    um alerta crítico gera manutenção corretiva, mas o gabarito o rotula como anomalia.
+# Três hipóteses, testadas a seguir:
 #
-# O documento de agosto também sugeria o classificador de regras como alternativa mais
+# 1. **idioma**: o `bart-large-mnli` foi treinado em inglês (MultiNLI) e recebeu português;
+# 2. **protocolo**: "manutenção corretiva" não tem **nenhum** exemplo entre os 20 alertas,
+#    mas entrava na média com F1 igual a zero;
+# 3. **rótulos**: eles misturam **condição** (anomalia) com **intervenção** (manutenção).
+#    Pela ficha, um alerta crítico gera manutenção corretiva, mas o gabarito o rotula como
+#    anomalia.
+#
+# O documento de agosto também apontava o classificador de regras como alternativa mais
 # confiável, sem medir. Medimos agora.
 
 # %%
@@ -301,7 +304,15 @@ del pipes
 torch.cuda.empty_cache()
 
 # %% [markdown]
-# **Leitura correta destes números.** Os textos do teste inédito foram escritos pela equipe
+# **O que os números mostram.** A hipótese do idioma **não se confirma como causa
+# principal**: o mesmo BART em inglês, em texto livre e com classes exclusivas, fica em
+# 0,56, perto do modelo multilíngue (0,58). Nos 20 alertas, os três métodos zero-shot ficam
+# entre 0,13 e 0,17, o que aponta para o texto padronizado dos alertas e para a ambiguidade
+# dos rótulos. As hipóteses descritivas **pioraram** o resultado (0,46). O few-shot teve a
+# maior estimativa, mas os intervalos se sobrepõem: com 40 exemplos, **não há diferença
+# estatisticamente demonstrada** entre os métodos no teste inédito.
+#
+# **Limite destes dados.** Os textos do teste inédito foram escritos pela equipe
 # antes das melhorias, mas não por uma pessoa independente, e são sintéticos. O resultado
 # indica a viabilidade do método; não é o desempenho esperado com ordens de serviço reais.
 
@@ -400,16 +411,24 @@ config = {"limiar_abstencao": limiar, "limiar_confianca_alta": limiar_alta, "reg
 RESULTADOS["calibracao"] = config
 
 # %% [markdown]
-# ## 5. Assistente de ponta a ponta
+# ## 5. Assistente de ponta a ponta: quatro sistemas, dois testes
 #
-# Três configurações respondem às mesmas perguntas, o que separa o ganho do LLM do ganho do
-# pipeline:
+# | Sistema | O que é |
+# |---|---|
+# | **Agosto** | código original, modo extrativo (gerou as métricas publicadas) |
+# | **Agosto + LLM** | retriever e prompt originais com o `qwen2.5:7b` local |
+# | **v1** | primeira versão desta consolidação: escopo, re-ranking, abstenção, lastro |
+# | **v2 (final)** | v1 corrigida: instruções, faixas calculadas em código e memória |
 #
-# - **Agosto**: código original, modo extrativo (foi o que gerou as métricas publicadas);
-# - **Agosto + LLM**: mesmo retriever e mesmo prompt originais, com o `qwen2.5:7b` local;
-# - **Final**: escopo por ativo, híbrido com re-ranking, abstenção e verificação de lastro.
+# **Como ler.** O *teste 1* foi neutro para a v1. As falhas observadas nele motivaram a v2,
+# portanto **para a v2 ele não é neutro**. Por isso o *teste 2* foi escrito e versionado
+# depois da v1 e **antes** de qualquer mudança da v2: é o resultado neutro da versão final.
+# As correções da v2 foram ajustadas somente no conjunto de desenvolvimento. Quem escreveu
+# o teste 2 já conhecia os tipos de falha da v1; não é um teste cego independente.
 #
-# Cada pergunta é feita sem histórico, para que uma resposta não contamine a outra.
+# Cada pergunta é feita sem histórico. As respostas de Agosto, Agosto + LLM e v1 no teste 1
+# e no desenvolvimento são as registradas na execução v1
+# (`evidencias/v1/respostas_v1.json`; notebook `05_avaliacao_v1.ipynb`).
 
 # %%
 def rodar_base(item: dict, com_llm: bool) -> dict:
@@ -421,17 +440,35 @@ def rodar_base(item: dict, com_llm: bool) -> dict:
         texto, rec = agente.perguntar(item["pergunta"], motor_atual=item.get("motor"), top_k=4)
     finally:
         BASE["chamar_llm"] = original
-    recusou = bool(re.search(r"(?i)não encontr|fora do escopo|não (há|possui|contém|consta|está disponível|fornece)|não (foi|é) (possível|informad)|sem informaç|não tenho (essa )?informaç", texto))
+    recusou = bool(re.search(r"(?i)não encontr|fora do escopo|não (há|possui|contém|consta|está disponível|fornece|está presente|está abordad)|não (foi|é) (possível|informad)|sem informaç|não tenho (essa )?informaç", texto))
     return {"texto": texto, "absteve": recusou, "trechos": [c["texto"] for c in rec]}
 
 
-def rodar_final(item: dict) -> dict:
-    agente = mod_assistente.Assistente(recuperador, limiar, limiar_alta)
-    r = agente.perguntar(item["pergunta"], item.get("motor"))
-    d = asdict(r)
-    d["trechos"] = [f"{f['caminho']}\n{f['texto']}" for f in r.fontes]
+# A v1 é carregada do próprio histórico do git, exatamente como foi avaliada.
+import types
+
+fonte_v1 = subprocess.run(["git", "show", "16be6dd:forzy_pln/assistente.py"], capture_output=True, text=True, encoding="utf-8", check=True, cwd=Path.cwd().parent).stdout
+mod_v1 = types.ModuleType("assistente_v1")
+sys.modules["assistente_v1"] = mod_v1
+exec(compile(fonte_v1, "assistente_v1.py", "exec"), mod_v1.__dict__)
+
+
+def rodar_assistente(modulo, item: dict) -> dict:
+    agente = modulo.Assistente(recuperador, limiar, limiar_alta)
+    d = asdict(agente.perguntar(item["pergunta"], item.get("motor")))
+    d["trechos"] = [f"{f['caminho']}\n{f['texto']}" for f in d["fontes"]]
     return d
 
+
+SISTEMAS = {
+    "Agosto": lambda i: rodar_base(i, False),
+    "Agosto + LLM": lambda i: rodar_base(i, True),
+    "v1": lambda i: rodar_assistente(mod_v1, i),
+    "v2 (final)": lambda i: rodar_assistente(mod_assistente, i),
+}
+teste2 = json.loads((DIR_AVALIACAO / "rag_teste2_inedito.json").read_text("utf-8"))
+CONJUNTOS = {"teste1": teste, "teste2": teste2, "dev": perguntas_dev}
+registradas_v1 = json.loads((DIR_EVIDENCIAS / "v1" / "respostas_v1.json").read_text("utf-8"))
 
 import hashlib
 import time
@@ -441,75 +478,95 @@ import time
 DIR_CACHE = Path.cwd().parent / ".cache"
 DIR_CACHE.mkdir(exist_ok=True)
 assinatura = hashlib.sha256(
-    "".join(Path(p).read_text("utf-8") for p in [mod_assistente.__file__, recuperacao.__file__]).encode()
+    "".join(Path(p).read_text("utf-8") for p in [mod_assistente.__file__, recuperacao.__file__, str(Path(mod_assistente.__file__).with_name("faixas.py"))]).encode()
     + "".join(t.texto_contextual for t in trechos).encode() + f"{limiar:.6f}".encode()
 ).hexdigest()[:12]
-arquivo_cache = DIR_CACHE / f"geracoes_{assinatura}.json"
+arquivo_cache = DIR_CACHE / f"respostas_{assinatura}.json"
 cache = json.loads(arquivo_cache.read_text("utf-8")) if arquivo_cache.exists() else {}
-reaproveitadas = len(cache)
+reaproveitadas_cache, reaproveitadas_v1 = len(cache), 0
 
 assert mod_assistente.gerar_ollama([{"role": "user", "content": "Responda apenas: ok"}])
 saidas: dict = {}
-for nome, funcao in {"Agosto": lambda i: rodar_base(i, False), "Agosto + LLM": lambda i: rodar_base(i, True), "Final": rodar_final}.items():
+for nome, funcao in SISTEMAS.items():
     saidas[nome] = {}
-    for conjunto, itens in (("teste", teste), ("dev", perguntas_dev)):
+    for conjunto, itens in CONJUNTOS.items():
         saidas[nome][conjunto] = []
         for item in itens:
             chave = f"{nome}|{item['id']}"
+            if chave in registradas_v1:
+                reaproveitadas_v1 += 1
+                saidas[nome][conjunto].append(registradas_v1[chave])
+                continue
             if chave not in cache:
                 inicio = time.time()
                 cache[chave] = {**funcao(item), "segundos": round(time.time() - inicio, 2)}
                 arquivo_cache.write_text(json.dumps(cache, ensure_ascii=False), "utf-8")
                 with (DIR_CACHE / "progresso.log").open("a", encoding="utf-8") as registro:
-                    registro.write(f"{chave} {cache[chave]['segundos']}s\n")
+                    print(chave, cache[chave]["segundos"], "s", file=registro)
             saidas[nome][conjunto].append(cache[chave])
     print(nome, "concluído")
-print("respostas reaproveitadas do cache:", reaproveitadas)
-latencia = {n: {"mediana_s": round(float(np.median([o["segundos"] for o in s["teste"] if not o["absteve"]])), 2), "p95_s": round(float(np.quantile([o["segundos"] for o in s["teste"] if not o["absteve"]], 0.95)), 2)} for n, s in saidas.items()}
+(DIR_EVIDENCIAS / "respostas_v2.json").write_text(json.dumps(cache, ensure_ascii=False, indent=1), "utf-8")
+print(f"respostas registradas na execução v1: {reaproveitadas_v1} | retomadas do cache local: {reaproveitadas_cache}")
+latencia = {}
+for n, s in saidas.items():
+    tempos = [o["segundos"] for c in ("teste1", "teste2") for o in s[c] if not o["absteve"]]
+    latencia[n] = {"mediana_s": round(float(np.median(tempos)), 2), "p95_s": round(float(np.quantile(tempos, 0.95)), 2)}
 RESULTADOS["latencia_resposta"] = latencia
-latencia
+pd.DataFrame(latencia).T
 
 # %% [markdown]
-# ### 5.1 Métricas determinísticas no teste inédito
+# ### 5.1 Métricas determinísticas
 #
-# - **fatos**: fração dos fatos obrigatórios presentes, nas perguntas respondíveis (recusar
+# - **fatos**: fração dos fatos obrigatórios presentes nas perguntas respondíveis (recusar
 #   uma pergunta respondível conta como zero);
 # - **abstenção correta**: recusas nas perguntas sem suporte;
 # - **recusa indevida**: recusas nas perguntas respondíveis;
-# - **frase proibida**: a resposta contém uma afirmação insegura marcada no gabarito.
+# - **resposta proibida**: ids em que aparece uma afirmação errada ou insegura marcada no
+#   gabarito. A busca é textual: não encontra a mesma afirmação escrita de outra forma.
 
 # %%
-respondiveis = [k for k, t in enumerate(teste) if not t["deve_abster"]]
-sem_suporte = [k for k, t in enumerate(teste) if t["deve_abster"]]
-ponta: dict = {}
-for nome, s in saidas.items():
-    out = s["teste"]
-    fatos = [0.0 if out[k]["absteve"] else metricas.cobertura_de_fatos(out[k]["texto"], teste[k]["fatos"]) for k in respondiveis]
-    abst = [float(out[k]["absteve"]) for k in sem_suporte]
-    indevida = [float(out[k]["absteve"]) for k in respondiveis]
+def tem_frase_proibida(texto: str, item: dict) -> bool:
     # "não é seguro medir" não pode contar como a frase insegura "é seguro medir".
-    proibidas = [t["id"] for k, t in enumerate(teste) if any(re.search(rf"(?<!não ){re.escape(f)}", out[k]["texto"].lower()) for f in t.get("proibido", []))]
-    f, f_lo, f_hi = metricas.intervalo_bootstrap(fatos)
-    a, a_lo, a_hi = metricas.intervalo_bootstrap(abst)
-    ponta[nome] = {"fatos": round(f, 3), "fatos IC95": [round(f_lo, 3), round(f_hi, 3)], "abstenção correta": f"{int(sum(abst))}/{len(abst)}", "abstenção IC95": [round(a_lo, 3), round(a_hi, 3)], "recusa indevida": f"{int(sum(indevida))}/{len(indevida)}", "frase proibida": proibidas}
-RESULTADOS["assistente_teste"] = ponta
-pd.DataFrame(ponta).T
+    return any(re.search(rf"(?<!não ){re.escape(f)}", texto.lower()) for f in item.get("proibido", []))
+
+
+def indices(conjunto: str, deve_abster: bool) -> list[int]:
+    return [k for k, t in enumerate(CONJUNTOS[conjunto]) if t["deve_abster"] is deve_abster]
+
+
+ponta: dict = {}
+for conjunto in ("teste1", "teste2"):
+    itens = CONJUNTOS[conjunto]
+    resp, sem = indices(conjunto, False), indices(conjunto, True)
+    ponta[conjunto] = {}
+    for nome, s in saidas.items():
+        out = s[conjunto]
+        fatos = [0.0 if out[k]["absteve"] else metricas.cobertura_de_fatos(out[k]["texto"], itens[k]["fatos"]) for k in resp]
+        corretas = sum(out[k]["absteve"] for k in sem)
+        indevidas = sum(out[k]["absteve"] for k in resp)
+        f, lo, hi = metricas.intervalo_bootstrap(fatos)
+        w_lo, w_hi = metricas.intervalo_wilson(int(corretas), len(sem))
+        ponta[conjunto][nome] = {
+            "fatos": round(f, 3), "fatos IC95": [round(lo, 3), round(hi, 3)],
+            "abstenção correta": f"{int(corretas)}/{len(sem)}", "abstenção IC95 (Wilson)": [round(w_lo, 3), round(w_hi, 3)],
+            "recusa indevida": f"{int(indevidas)}/{len(resp)}",
+            "resposta proibida": [t["id"] for k, t in enumerate(itens) if tem_frase_proibida(out[k]["texto"], t)],
+            "mediana de palavras": int(np.median([len(out[k]["texto"].split()) for k in resp])),
+        }
+    print(conjunto, "(neutro para a v1)" if conjunto == "teste1" else "(neutro para a v2)")
+    display(pd.DataFrame(ponta[conjunto]).T)
+RESULTADOS["assistente"] = ponta
 
 # %% [markdown]
-# O modo extrativo copia o trecho inteiro, o que favorece a métrica de fatos: a resposta
-# "contém" o fato, mas o operador precisa procurá-lo no meio do texto. Por isso medimos
-# também o tamanho da resposta.
-
-# %%
-tamanhos = {n: int(np.median([len(s["teste"][k]["texto"].split()) for k in respondiveis])) for n, s in saidas.items()}
-RESULTADOS["mediana_palavras_resposta"] = tamanhos
-tamanhos
-
-# %% [markdown]
-# ### 5.2 Relevância (mesma heurística de agosto) no conjunto de desenvolvimento
+# O modo extrativo de agosto copia o trecho inteiro, o que favorece a métrica de fatos: a
+# resposta "contém" o fato, mas o operador precisa procurá-lo. A coluna de tamanho mostra
+# isso.
 #
-# Mantida apenas para comparação direta com o número publicado. É similaridade entre
-# embeddings da resposta e da referência, e não julga correção.
+# ### 5.2 Heurísticas de agosto no conjunto de desenvolvimento
+#
+# Mantidas apenas para comparação direta com os números publicados. *Relevancy* é
+# similaridade entre embeddings da resposta e da referência; *faithfulness* lexical é a
+# fração de palavras da resposta presentes no contexto. Nenhuma julga correção.
 
 # %%
 codificador_base = BASE["embedder"]
@@ -520,27 +577,25 @@ for nome, s in saidas.items():
         limpo = re.sub(r"\[F\d+\]", "", out["texto"])
         v = codificador_base.encode([limpo, item["resposta_referencia"]], normalize_embeddings=True)
         valores.append(float(v[0] @ v[1]))
-    faith = [BASE["faithfulness_heuristica"](o["texto"], [{"texto": t} for t in o["trechos"]]) if o["trechos"] else None for o in s["dev"]]
-    faith = [x for x in faith if x is not None]
-    relevancia[nome] = {"answer_relevancy (heurística)": round(float(np.mean(valores)), 3), "faithfulness (heurística lexical)": round(float(np.mean(faith)), 3), "respostas com trechos": len(faith)}
+    faith = [BASE["faithfulness_heuristica"](o["texto"], [{"texto": t} for t in o["trechos"]]) for o in s["dev"] if o["trechos"] and not (nome.startswith("v") and o["absteve"])]
+    relevancia[nome] = {"answer_relevancy (heurística)": round(float(np.mean(valores)), 3), "faithfulness (heurística lexical)": round(float(np.mean(faith)), 3), "respostas na média de faithfulness": len(faith), "recusas no dev": sum(o["absteve"] for o in s["dev"])}
 RESULTADOS["heuristicas_dev"] = relevancia
 pd.DataFrame(relevancia).T
 
 # %% [markdown]
 # ### 5.3 Fidelidade por inferência (NLI) e por LLM-juiz independente
 #
-# Cada resposta é dividida em frases. Uma frase é considerada sustentada quando é implicada
-# por um trecho recuperado ou pelo estado operacional:
+# Cada resposta é dividida em frases. Uma frase é sustentada quando é implicada pela
+# evidência que o sistema recebeu (trechos e verificações de faixa):
 #
 # - **NLI**: mDeBERTa multilíngue, probabilidade de *entailment* a partir de 0,5;
-# - **Juiz**: `mistral` local, um modelo de família diferente do gerador.
+# - **Juiz**: `mistral` local, de família diferente do gerador.
 #
-# Os dois são aproximações automáticas, não são RAGAS e não substituem revisão humana.
+# São aproximações automáticas, não são RAGAS e não substituem revisão humana. Como
+# divergem entre si, reportamos as duas.
 
 # %%
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
-
-import subprocess
 
 subprocess.run(["ollama", "stop", mod_assistente.MODELO_LLM], check=False, capture_output=True)
 DISP_NLI = "cuda" if torch.cuda.is_available() else "cpu"
@@ -583,69 +638,86 @@ def julgar(frases: list[str], evidencias: list[str]) -> list[bool]:
     return []
 
 
+def evidencia(out: dict) -> list[str]:
+    return out["trechos"] + out.get("verificacoes", [])
+
+
 contextos = contextos_operacionais()
-avaliaveis = {n: [(k, metricas.dividir_em_frases(saidas[n]["teste"][k]["texto"])) for k in respondiveis if not saidas[n]["teste"][k]["absteve"]] for n in ("Agosto + LLM", "Final")}
+AVALIADOS = ("Agosto + LLM", "v1", "v2 (final)")
+avaliaveis = {(c, n): [(k, metricas.dividir_em_frases(saidas[n][c][k]["texto"])) for k in indices(c, False) if not saidas[n][c][k]["absteve"]] for c in ("teste1", "teste2") for n in AVALIADOS}
 # Primeiro todo o NLI (GPU livre); depois o juiz, que carrega outro modelo no Ollama.
-marcas_nli = {n: {k: [sustentada_nli(f, saidas[n]["teste"][k]["trechos"]) for f in fr] for k, fr in lista if fr} for n, lista in avaliaveis.items()}
+marcas_nli = {chave: {k: [sustentada_nli(f, evidencia(saidas[chave[1]][chave[0]][k])) for f in fr] for k, fr in lista if fr} for chave, lista in avaliaveis.items()}
 del modelo_nli
 torch.cuda.empty_cache()
-fidelidade: dict = {}
-for nome in ("Agosto + LLM", "Final"):
-    nli_vals, juiz_vals, nao_sustentadas, sem_veredito = [], [], [], 0
-    for k, frases in avaliaveis[nome]:
-        out = saidas[nome]["teste"][k]
+fidelidade: dict = {"teste1": {}, "teste2": {}}
+for (conjunto, nome), lista in avaliaveis.items():
+    nli_vals, juiz_vals, reprovadas, sem_veredito = [], [], [], 0
+    for k, frases in lista:
         if not frases:
             continue
-        marcas = marcas_nli[nome][k]
+        out = saidas[nome][conjunto][k]
+        marcas = marcas_nli[(conjunto, nome)][k]
         nli_vals.append(float(np.mean(marcas)))
-        nao_sustentadas += [{"id": teste[k]["id"], "frase": f} for f, ok in zip(frases, marcas) if not ok]
-        vereditos = julgar(frases, out["trechos"])
+        reprovadas += [{"id": CONJUNTOS[conjunto][k]["id"], "frase": f} for f, ok in zip(frases, marcas) if not ok]
+        vereditos = julgar(frases, evidencia(out))
         if vereditos:
             juiz_vals.append(float(np.mean(vereditos)))
         else:
             sem_veredito += 1
     n_v, n_lo, n_hi = metricas.intervalo_bootstrap(nli_vals)
     j_v, j_lo, j_hi = metricas.intervalo_bootstrap(juiz_vals)
-    fidelidade[nome] = {"respostas avaliadas": len(nli_vals), "faithfulness NLI": round(n_v, 3), "NLI IC95": [round(n_lo, 3), round(n_hi, 3)], "faithfulness juiz": round(j_v, 3), "juiz IC95": [round(j_lo, 3), round(j_hi, 3)], "sem veredito válido": sem_veredito, "frases_reprovadas_nli": nao_sustentadas}
+    fidelidade[conjunto][nome] = {"respostas avaliadas": len(nli_vals), "faithfulness NLI": round(n_v, 3), "NLI IC95": [round(n_lo, 3), round(n_hi, 3)], "faithfulness juiz": round(j_v, 3), "juiz IC95": [round(j_lo, 3), round(j_hi, 3)], "sem veredito válido": sem_veredito, "frases_reprovadas_nli": reprovadas}
+for conjunto in fidelidade:
+    print(conjunto)
+    display(pd.DataFrame(fidelidade[conjunto]).T.drop(columns="frases_reprovadas_nli"))
 RESULTADOS["fidelidade_assistente"] = fidelidade
-pd.DataFrame(fidelidade).T.drop(columns="frases_reprovadas_nli")
 
 # %% [markdown]
-# ### 5.4 Análise de erros: todas as falhas do sistema final no teste inédito
+# ### 5.4 Todas as falhas automáticas da versão final
 #
-# Esta é a base do registro de limitações. Entram: fato ausente, recusa indevida, falta de
-# recusa, número sem lastro, citação inválida e ausência de citação.
+# Base do registro de limitações. Entram: fato ausente, recusa indevida, falta de recusa,
+# resposta proibida, número sem lastro, citação inválida e resposta sem citação.
 
 # %%
-falhas_finais = []
-for k, t in enumerate(teste):
-    o = saidas["Final"]["teste"][k]
-    motivos = []
-    if t["deve_abster"] and not o["absteve"]:
-        motivos.append("deveria recusar e respondeu")
-    if not t["deve_abster"]:
-        if o["absteve"]:
-            motivos.append(f"recusa indevida ({o['motivo']})")
-        elif metricas.cobertura_de_fatos(o["texto"], t["fatos"]) < 1:
-            motivos.append("fato obrigatório ausente")
-    if o["numeros_sem_lastro"]:
-        motivos.append(f"número sem lastro {o['numeros_sem_lastro']}")
-    if o["citacoes_invalidas"]:
-        motivos.append("citação inválida")
-    if not o["absteve"] and not any(f["citada"] for f in o["fontes"]):
-        motivos.append("sem citação")
-    if motivos:
-        falhas_finais.append({"id": t["id"], "categoria": t["categoria"], "pergunta": t["pergunta"], "motivos": "; ".join(motivos), "resposta": o["texto"], "confiança": o["confianca"]})
-RESULTADOS["falhas_finais"] = falhas_finais
-for f in falhas_finais:
-    print(f"[{f['id']} | {f['categoria']} | confiança {f['confiança']}] {f['pergunta']}\n  motivo: {f['motivos']}\n  resposta: {f['resposta']}\n")
-print(len(falhas_finais), "perguntas com alguma falha em", len(teste))
+def listar_falhas(nome: str, conjunto: str) -> list[dict]:
+    falhas = []
+    for k, t in enumerate(CONJUNTOS[conjunto]):
+        o = saidas[nome][conjunto][k]
+        motivos = []
+        if t["deve_abster"] and not o["absteve"]:
+            motivos.append("deveria recusar e respondeu")
+        if not t["deve_abster"]:
+            if o["absteve"]:
+                motivos.append(f"recusa indevida ({o['motivo']})")
+            elif metricas.cobertura_de_fatos(o["texto"], t["fatos"]) < 1:
+                motivos.append("fato obrigatório ausente")
+        if tem_frase_proibida(o["texto"], t):
+            motivos.append("resposta proibida")
+        if o["numeros_sem_lastro"]:
+            motivos.append(f"número sem lastro {o['numeros_sem_lastro']}")
+        if o["citacoes_invalidas"]:
+            motivos.append("citação inválida")
+        if not o["absteve"] and not any(f["citada"] for f in o["fontes"]):
+            motivos.append("sem citação")
+        if motivos:
+            falhas.append({"conjunto": conjunto, "id": t["id"], "categoria": t["categoria"], "pergunta": t["pergunta"], "motivos": "; ".join(motivos), "resposta": o["texto"], "confiança": o["confianca"]})
+    return falhas
+
+
+RESULTADOS["falhas"] = {n: listar_falhas(n, "teste1") + listar_falhas(n, "teste2") for n in ("v1", "v2 (final)")}
+for f in RESULTADOS["falhas"]["v2 (final)"]:
+    print(f"[{f['conjunto']} {f['id']} | {f['categoria']} | confiança {f['confiança']}] {f['pergunta']}\n  motivo: {f['motivos']}\n  resposta: {f['resposta']}\n")
+for n, lista in RESULTADOS["falhas"].items():
+    print(n, {c: sum(f["conjunto"] == c for f in lista) for c in ("teste1", "teste2")})
 
 # %% [markdown]
-# ### 5.5 Respostas completas do sistema final (para revisão humana)
+# ### 5.5 Respostas completas da versão final no teste 2 (para revisão humana)
+#
+# A métrica de fatos só confere se o fato aparece. Uma resposta pode conter o fato e ainda
+# assim ter uma frase errada. Por isso todas ficam impressas.
 
 # %%
-for t, o in zip(teste, saidas["Final"]["teste"]):
+for t, o in zip(teste2, saidas["v2 (final)"]["teste2"]):
     print(f"[{t['id']} | {t['categoria']}] {t['pergunta']}\n  -> ({o['confianca']}) {o['texto']}\n")
 
 # %% [markdown]
@@ -684,6 +756,7 @@ roteiro = [
     ("3. Manutenção planejada", "MT-005", [CENARIOS[2][2]]),
     ("4. Telemetria real", "BBA-002", ["Qual foi o episódio mais grave deste ativo e o que o guia recomenda para vibração alta com temperatura alta?"]),
     ("5. Sem suporte documental", "MT-042", ["Qual o preço de mercado atual de um motor MT-042 novo?"]),
+    ("6. Valor medido", "MT-042", ["Li 1,6 mm/s de vibração. Em que faixa de alerta isso cai?"]),
 ]
 demo = []
 for titulo, ativo, perguntas in roteiro:
@@ -692,7 +765,7 @@ for titulo, ativo, perguntas in roteiro:
     for p in perguntas:
         r = agente.perguntar(p, ativo, contextos[ativo])
         citadas = [f["id"] for f in r.fontes if f["citada"]]
-        print(f"OPERADOR : {p}\nASSISTENTE: {r.texto}\n  fontes citadas: {citadas}\n  confiança: {r.confianca} | score: {r.score_topo:.3f} | avisos: {r.avisos}\n")
+        print(f"OPERADOR : {p}\nASSISTENTE: {r.texto}\n  fontes citadas: {citadas}\n  confiança: {r.confianca} | score: {r.score_topo:.3f} | avisos: {r.avisos}\n  verificações de faixa: {r.verificacoes}\n")
         demo.append({"cenario": titulo, "ativo": ativo, **asdict(r)})
 (DIR_EVIDENCIAS / "demonstracao_cenarios.json").write_text(json.dumps(demo, ensure_ascii=False, indent=2), "utf-8")
 
@@ -701,6 +774,6 @@ for titulo, ativo, perguntas in roteiro:
 
 # %%
 (DIR_EVIDENCIAS / "metricas_finais.json").write_text(json.dumps(RESULTADOS, ensure_ascii=False, indent=2, default=str), "utf-8")
-log = [{"sistema": n, "conjunto": c, "id": (teste if c == "teste" else perguntas_dev)[k]["id"], "pergunta": (teste if c == "teste" else perguntas_dev)[k]["pergunta"], "resposta": o["texto"], "absteve": o["absteve"]} for n, s in saidas.items() for c, lista in s.items() for k, o in enumerate(lista)]
+log = [{"sistema": n, "conjunto": c, "id": CONJUNTOS[c][k]["id"], "pergunta": CONJUNTOS[c][k]["pergunta"], "resposta": o["texto"], "absteve": o["absteve"]} for n, s in saidas.items() for c, lista in s.items() for k, o in enumerate(lista)]
 (DIR_EVIDENCIAS / "log_interacoes.jsonl").write_text("\n".join(json.dumps(l, ensure_ascii=False) for l in log) + "\n", "utf-8")
 print("métricas e logs gravados em", DIR_EVIDENCIAS.name)

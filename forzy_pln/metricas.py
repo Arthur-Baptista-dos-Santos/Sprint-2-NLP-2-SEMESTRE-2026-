@@ -37,9 +37,7 @@ def rouge_medio(
     avaliador = rouge_scorer.RougeScorer(
         tipos, use_stemmer=False, tokenizer=TokenizadorPortugues() if acentos else None
     )
-    pares = [
-        avaliador.score(r, h) for r, h in zip(referencias, hipoteses, strict=True)
-    ]
+    pares = [avaliador.score(r, h) for r, h in zip(referencias, hipoteses, strict=True)]
     return {t: float(np.mean([p[t].fmeasure for p in pares])) for t in tipos}
 
 
@@ -61,9 +59,7 @@ def ndcg_em_k(recuperados: Sequence[str], esperados: Iterable[str], k: int) -> f
     """nDCG binário nas ``k`` primeiras posições."""
     alvo = set(esperados)
     dcg = sum(
-        1.0 / math.log2(i + 1)
-        for i, item in enumerate(recuperados[:k], start=1)
-        if item in alvo
+        1.0 / math.log2(i + 1) for i, item in enumerate(recuperados[:k], start=1) if item in alvo
     )
     ideal = sum(1.0 / math.log2(i + 1) for i in range(1, min(len(alvo), k) + 1))
     return dcg / ideal if ideal else 0.0
@@ -113,6 +109,23 @@ def intervalo_bootstrap(
     cauda = (1 - confianca) / 2
     baixo, alto = np.quantile(distribuicao, [cauda, 1 - cauda])
     return estatistica(dados), float(baixo), float(alto)
+
+
+def intervalo_wilson(acertos: int, total: int, z: float = 1.959964) -> tuple[float, float]:
+    """Intervalo de Wilson de 95% para uma proporção.
+
+    Ao contrário do bootstrap, não colapsa em [1, 1] quando todos os casos acertam.
+
+    Raises:
+        ValueError: Se ``total`` não for positivo ou ``acertos`` estiver fora do intervalo.
+    """
+    if total <= 0 or not 0 <= acertos <= total:
+        raise ValueError("contagens inválidas")
+    p = acertos / total
+    base = 1 + z**2 / total
+    centro = (p + z**2 / (2 * total)) / base
+    margem = z * math.sqrt(p * (1 - p) / total + z**2 / (4 * total**2)) / base
+    return max(centro - margem, 0.0), min(centro + margem, 1.0)
 
 
 def dividir_em_frases(texto: str) -> list[str]:

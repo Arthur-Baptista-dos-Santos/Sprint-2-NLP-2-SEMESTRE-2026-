@@ -46,9 +46,7 @@ def classificar_nli(
     if pipeline_pronto is None:
         from transformers import pipeline
 
-        pipeline_pronto = pipeline(
-            "zero-shot-classification", model=modelo, device=dispositivo
-        )
+        pipeline_pronto = pipeline("zero-shot-classification", model=modelo, device=dispositivo)
     rotulos = hipoteses or {c: c for c in CATEGORIAS}
     inverso = {descricao: categoria for categoria, descricao in rotulos.items()}
     saidas = pipeline_pronto(
@@ -72,22 +70,15 @@ class ClassificadorPrototipos:
     def _vetores(self, textos: Sequence[str]) -> np.ndarray:
         codificador = carregar_codificador(self.modelo, self.dispositivo)
         return np.asarray(
-            codificador.encode(
-                [f"query: {t}" for t in textos], normalize_embeddings=True
-            )
+            codificador.encode([f"query: {t}" for t in textos], normalize_embeddings=True)
         )
 
-    def treinar(
-        self, textos: Sequence[str], rotulos: Sequence[str]
-    ) -> ClassificadorPrototipos:
+    def treinar(self, textos: Sequence[str], rotulos: Sequence[str]) -> ClassificadorPrototipos:
         """Calcula um centróide normalizado por classe."""
         vetores = self._vetores(textos)
         self.classes = sorted(set(rotulos))
         medias = np.stack(
-            [
-                vetores[[r == classe for r in rotulos]].mean(axis=0)
-                for classe in self.classes
-            ]
+            [vetores[[r == classe for r in rotulos]].mean(axis=0) for classe in self.classes]
         )
         self.centroides = medias / np.linalg.norm(medias, axis=1, keepdims=True)
         return self

@@ -152,9 +152,7 @@ def gerar_relatorio(alertas: pd.DataFrame, periodo: str) -> str:
         ids = ", ".join(grupo["alert_id"].astype(str))
         linhas.append(f"- **{motor}** (nível {pior}): {sensores}. Origem: {ids}.")
     linhas += ["", "## Recomendações preliminares", ""]
-    ordenado = risco.assign(_ordem=risco["nivel"].map(ordem)).sort_values(
-        ["_ordem", "timestamp"]
-    )
+    ordenado = risco.assign(_ordem=risco["nivel"].map(ordem)).sort_values(["_ordem", "timestamp"])
     for _, alerta in ordenado.iterrows():
         prazo = "com prioridade máxima" if alerta["nivel"] == "critico" else "em até 48h"
         recomendacao = RECOMENDACOES.get(alerta["sensor"], "inspeção técnica")

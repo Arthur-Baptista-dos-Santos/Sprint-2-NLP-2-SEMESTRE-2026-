@@ -31,6 +31,7 @@ function mostrarResposta(r) {
     criar("span", "selo", "score do topo " + r.score_topo.toFixed(3)),
   );
   bloco.append(criar("p", "texto", r.texto), selos);
+  for (const v of r.verificacoes) bloco.append(criar("p", "faixa", "Verificação do sistema: " + v));
   for (const aviso of r.avisos) bloco.append(criar("p", "aviso", aviso));
   for (const fonte of r.fontes.filter((f) => f.citada)) {
     const detalhe = criar("details");

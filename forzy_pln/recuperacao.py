@@ -92,18 +92,12 @@ class Recuperador:
             )
         vetor = codificador.encode([f"query: {consulta}"], normalize_embeddings=True)[0]
         scores = self._embeddings[list(indices)] @ vetor
-        return sorted(
-            zip(indices, map(float, scores), strict=True), key=lambda x: -x[1]
-        )
+        return sorted(zip(indices, map(float, scores), strict=True), key=lambda x: -x[1])
 
     def _lexicais(self, consulta: str, indices: Sequence[int]) -> list[tuple[int, float]]:
-        bm25 = BM25Okapi(
-            [tokenizar_bm25(self.trechos[i].texto_contextual) for i in indices]
-        )
+        bm25 = BM25Okapi([tokenizar_bm25(self.trechos[i].texto_contextual) for i in indices])
         scores = bm25.get_scores(tokenizar_bm25(consulta))
-        return sorted(
-            zip(indices, map(float, scores), strict=True), key=lambda x: -x[1]
-        )
+        return sorted(zip(indices, map(float, scores), strict=True), key=lambda x: -x[1])
 
     def buscar(
         self,
@@ -121,9 +115,7 @@ class Recuperador:
         if modo not in MODOS:
             raise ValueError(f"modo desconhecido: {modo}")
         indices = [
-            i
-            for i, t in enumerate(self.trechos)
-            if documentos is None or t.documento in documentos
+            i for i, t in enumerate(self.trechos) if documentos is None or t.documento in documentos
         ]
         if not indices:
             return []
