@@ -33,6 +33,7 @@ from preparar_figuras import preparar_figuras
 from forzy_pln import DIR_EVIDENCIAS, RAIZ, metricas
 
 SAIDA = RAIZ / "docs" / "Documentacao_Final_PLN_Forzy.docx"
+VIDEO = "https://youtu.be/B7kRY6bhiXY"
 REPOSITORIO = "https://github.com/Arthur-Baptista-dos-Santos/Sprint-2-NLP-2-SEMESTRE-2026-"
 INTEGRANTES = [
     ("Arthur Baptista dos Santos", "565346"),
@@ -208,7 +209,7 @@ def introducao(doc: Any) -> None:
         "a Sprint 3, apresentar os resultados medidos e declarar o que não foi concluído. "
         "As seções 2 a 5 correspondem, nessa ordem, aos quatro entregáveis do enunciado, e a "
         "seção 6 traz as considerações finais. O código e as evidências estão no repositório "
-        f"{REPOSITORIO}.",
+        f"{REPOSITORIO}. O vídeo de demonstração está em {VIDEO}.",
     )
     t2 = M["assistente"]["teste2"]
     rec = M["recuperacao"]["teste inédito"]
@@ -801,6 +802,11 @@ def secao_resultados(doc: Any) -> None:
     doc.add_heading("3.7 Demonstração documentada", 2)
     paragrafo(
         doc,
+        "O vídeo de demonstração, com 4 minutos e 28 segundos, legendas e sem áudio, "
+        f"percorre esses cenários e está publicado como não listado em {VIDEO}.",
+    )
+    paragrafo(
+        doc,
         "As figuras 4 a 10 são capturas do assistente respondendo ao vivo. Cobrem falha "
         "**elétrica**, falha **mecânica** e **manutenção planejada**, além de telemetria real, "
         "pergunta sem suporte, pedido inseguro e valor medido. As respostas literais estão em "
@@ -1140,6 +1146,7 @@ def secao_futuro(doc: Any) -> None:
             ["Episódios da telemetria real", "evidencias/episodios_telemetria_real.csv"],
             ["Prints do assistente e da plataforma", "evidencias/prints/ e prints_plataforma/"],
             ["Arquivos originais das sprints", "sprints_anteriores/"],
+            ["Vídeo de demonstração (não listado)", VIDEO],
         ],
         [7.0, 8.5],
         titulo="Quadro: Mapa de evidências",

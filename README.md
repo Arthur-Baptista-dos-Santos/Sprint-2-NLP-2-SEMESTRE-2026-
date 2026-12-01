@@ -1,3 +1,4 @@
+[![Vídeo](https://img.shields.io/badge/V%C3%ADdeo-demonstra%C3%A7%C3%A3o%20no%20YouTube-FF0000?logo=youtube&logoColor=white)](https://youtu.be/B7kRY6bhiXY)
 [![Documentação](https://img.shields.io/badge/Documenta%C3%A7%C3%A3o-PDF%20ABNT-1F4E79)](docs/Documentacao_Final_PLN_Forzy.pdf)
 [![Entregáveis](https://img.shields.io/badge/Entreg%C3%A1veis-onde%20est%C3%A3o-555555)](#entregáveis-da-sprint-4)
 [![Quick Start](https://img.shields.io/badge/Quick%20Start-rodar%20local-555555)](#quick-start)
@@ -71,6 +72,7 @@ A página indicada é o número impresso no [PDF](docs/Documentacao_Final_PLN_Fo
 | 1 | O que avançou da Sprint 3 até a apresentação final | Seção 2, p. 9 | [`sprints_anteriores/sprint3/`](sprints_anteriores/sprint3) · [notebook de alertas](notebooks/03_sprint3_alertas.ipynb) · [notebook do RAG](notebooks/04_sprint3_rag_assistente.ipynb) |
 | 2 | Diferenciais e resultados da solução | Seção 3, p. 15 | [avaliação final](notebooks/05_avaliacao_final.ipynb) · [métricas](evidencias/metricas_finais.json) · [log de interações](evidencias/log_interacoes.jsonl) |
 | 2 | Demonstração com cenários de falha | Seção 3.7, p. 20 | [capturas](evidencias/prints) · [respostas literais](evidencias/prints/interacoes_dos_prints.json) |
+| 2 | Vídeo demonstrativo (4min28s, com legendas) | Seção 3.7, p. 20 | [assistir no YouTube](https://youtu.be/B7kRY6bhiXY) |
 | 3 | Pendências, limitações e motivos | Seção 4, p. 25 | [Limitações](#limitações) |
 | 3 | Casos de alucinação ou recuperação incorreta | Seção 4.3, p. 27 | [avaliação da v1](notebooks/05_avaliacao_v1.ipynb) · [antes do ajuste de contexto](evidencias/v2_antes_contexto) |
 | 4 | Proposta de evolução futura | Seção 5, p. 29 | no PDF |
@@ -126,7 +128,6 @@ Os avisos de bibliotecas (stderr) foram removidos dos outputs.
 | [`notebooks/`](notebooks) | Notebooks das quatro etapas |
 | [`evidencias/`](evidencias) | [Métricas](evidencias/metricas_finais.json), [capturas](evidencias/prints), [telas da plataforma](evidencias/prints_plataforma) e [episódios](evidencias/episodios_telemetria_real.csv) |
 | [`sprints_anteriores/`](sprints_anteriores) | Arquivos originais das Sprints [1](sprints_anteriores/sprint1), [2](sprints_anteriores/sprint2) e [3](sprints_anteriores/sprint3) |
-| [`scripts/`](scripts) | Execução de notebooks, capturas, figuras e geração do documento |
 | [`tests/`](tests) | Testes automatizados |
 | [`docs/`](docs) | Documento final em PDF e DOCX |
 
@@ -161,15 +162,6 @@ python -m pytest
 python -m ruff check .
 python -m mypy forzy_pln
 ```
-
-| Comando | Reproduz | Precisa de |
-|---|---|---|
-| `python -m pytest` | 60 testes, sem modelos e sem rede externa | dependências de desenvolvimento |
-| `python scripts/executar_notebooks.py notebooks/05_avaliacao_final.ipynb` | todas as métricas (cerca de 40 min) | GPU, Ollama com `qwen2.5:7b` e `mistral`, histórico do git |
-| `python scripts/capturar_demo.py` | capturas do assistente | Microsoft Edge, Playwright e Ollama |
-| `python scripts/gerar_figura.py` | figura de arquitetura | Pillow |
-| `python scripts/gerar_documento.py` | o documento no formato ABNT | `pip install -e ".[docs]"` |
-| `scripts/exportar_pdf.ps1` | o PDF | Microsoft Word |
 
 O modelo de linguagem não é totalmente reprodutível, mesmo com temperatura zero: espere variações de alguns pontos.
 
