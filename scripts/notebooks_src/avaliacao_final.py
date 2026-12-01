@@ -312,8 +312,7 @@ torch.cuda.empty_cache()
 # maior estimativa, mas os intervalos se sobrepõem: com 40 exemplos, **não há diferença
 # estatisticamente demonstrada** entre os métodos no teste inédito.
 #
-# **Limite destes dados.** Os textos do teste inédito foram escritos pela equipe
-# antes das melhorias, mas não por uma pessoa independente, e são sintéticos. O resultado
+# **Limite destes dados.** Os textos do teste inédito foram escritos nesta consolidação, antes das melhorias, por quem também ajustou o sistema, e são sintéticos. O resultado
 # indica a viabilidade do método; não é o desempenho esperado com ordens de serviço reais.
 
 # %% [markdown]

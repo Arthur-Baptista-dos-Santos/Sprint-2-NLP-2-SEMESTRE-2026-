@@ -1,0 +1,55 @@
+{
+  "01_sprint1_corpus.ipynb": {
+    "cabecalho": [
+      "> **Nota da consolidação (Sprint 4 · 30/11/2026).** Notebook da Sprint 1: corpus de 30 ativos, glossário PT/EN e pré-processamento.",
+      "> O código de análise não foi reescrito. **Os outputs abaixo são os da execução original em Google Colab.** Ele depende de `google.colab` (montagem do Drive) e de versões fixadas para Colab (por exemplo, `numpy==1.26.4`), por isso não foi reexecutado no ambiente local desta consolidação.",
+      "> Contribuição para a solução final: o vocabulário técnico e a normalização que orientaram a busca semântica da Sprint 2."
+    ]
+  },
+  "02_sprint2_busca_semantica.ipynb": {
+    "cabecalho": [
+      "> **Nota da consolidação (Sprint 4 · 30/11/2026).** Notebook da Sprint 2: busca semântica com FAISS sobre os 30 ativos, com MAP = 0,954 em 20 consultas.",
+      "> O código não foi reescrito e **os outputs são os da execução original em Colab**.",
+      "> Atenção à leitura: o MAP mede a recuperação de **ativos** (Sprint 2). Ele não é comparável com as métricas de recuperação de **trechos de manual** do assistente RAG."
+    ]
+  },
+  "03_sprint3_alertas.ipynb": {
+    "cabecalho": [
+      "> **Nota da consolidação (Sprint 4 · 30/11/2026).** Entrega da Sprint 3, parte 1 (alertas, classificação e relatório), feita em agosto.",
+      "> Na versão publicada, o notebook **não tinha nenhum output salvo**. Aqui ele foi **reexecutado do início ao fim**. As únicas alterações em código são os caminhos de entrada e saída.",
+      "> Os valores reproduzem os publicados: F1-macro 0,120 e ROUGE-1/2/L 0,646/0,485/0,614. As células de comentário abaixo registram o que a reexecução revelou. As correções estão em `05_avaliacao_final.ipynb`."
+    ],
+    "apos": {
+      "4": [
+        "**Leitura.** Os três modelos de texto cobrem os campos do alerta. Há um defeito: o texto do nível *moderado* escreve sempre \"acima do baseline\". No alerta **A010** a resistência de isolamento **caiu** (3,2 MΩ contra 5,0 MΩ), e o resumo diz que ela está acima. Para o operador, isso inverte o significado do risco."
+      ],
+      "7": [
+        "**Leitura.** O F1-macro 0,120 foi reproduzido. Três fatores explicam o valor: (1) o `bart-large-mnli` foi treinado em inglês; (2) \"manutenção corretiva\" tem suporte 0 e entra na média como zero; (3) os rótulos misturam condição observada com intervenção. A seção 2 do notebook 05 separa esses efeitos."
+      ],
+      "11": [
+        "**Leitura.** Estes valores usam o tokenizador padrão do `rouge_score`, que descarta caracteres acentuados e quebra palavras em português. Além disso, as referências seguem o mesmo molde dos modelos de texto, o que infla a sobreposição. A nota **não detecta o erro do A010**."
+      ],
+      "13": [
+        "**Leitura.** O checklist aprovou 100% da amostra, **inclusive o A010**. O critério `clareza_ok` está fixado em `True` no código, e o de precisão só procura o número do desvio no texto, sem conferir o sentido. Portanto, este resultado não serve como evidência de qualidade."
+      ]
+    }
+  },
+  "04_sprint3_rag_assistente.ipynb": {
+    "cabecalho": [
+      "> **Nota da consolidação (Sprint 4 · 30/11/2026).** Entrega da Sprint 3, parte 2 (RAG e assistente), feita em agosto.",
+      "> Na versão publicada, o notebook **não tinha nenhum output salvo**. Aqui ele foi **reexecutado** no mesmo modo das métricas publicadas, o *fallback* extrativo, sem LLM. As únicas alterações em código são os caminhos.",
+      "> Foram reproduzidos: precisão de contexto 94,7%, *answer relevancy* 0,580 e *faithfulness* 0,809."
+    ],
+    "apos": {
+      "10": [
+        "**Leitura.** Os 94,7% contam o acerto do **documento**, e a base tem apenas **2 documentos**. O notebook 05 mede o acerto no nível de **seção**."
+      ],
+      "17": [
+        "**Leitura dos três cenários.** Mecânico e preventivo citam a seção correta (5.1 e 6). No **cenário elétrico**, a seção citada é a **1. Especificações Gerais**, que não traz procedimento. O correto seria a 2.1 ou a 3. Mesmo assim, a confiança declarada é **alta**. A resposta é uma cópia do trecho: sem LLM, o contexto operacional é exibido, mas **não influencia o texto**. No MT-017, o procedimento vem do manual do MT-042 **sem aviso**."
+      ],
+      "19": [
+        "**Leitura.** Na pergunta fora de escopo (Q20), o *faithfulness* foi 0,821, acima da média. A heurística mede se as palavras da resposta existem no contexto, e uma cópia de trecho sempre pontua alto. A linha de base **não recusa** a pergunta: ela devolve um trecho do manual. O notebook 05 imprime a resposta completa."
+      ]
+    }
+  }
+}

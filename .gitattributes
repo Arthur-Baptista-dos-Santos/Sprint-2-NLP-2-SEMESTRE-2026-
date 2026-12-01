@@ -1,0 +1,3 @@
+# Originais das sprints anteriores e telemetria: preservar byte a byte.
+sprints_anteriores/** -text
+data/sensores/** -text

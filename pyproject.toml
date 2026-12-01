@@ -31,7 +31,7 @@ markers = ["integration: precisa de modelos baixados ou do Ollama"]
 
 [tool.ruff]
 line-length = 100
-extend-exclude = ["notebooks"]
+extend-exclude = ["*.ipynb", "notebooks", "evidencias", "scripts/notebooks_src", "sprints_anteriores"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP"]
@@ -39,6 +39,8 @@ select = ["E", "F", "W", "I", "B", "UP"]
 [tool.ruff.lint.per-file-ignores]
 # O prompt do sistema é texto corrido: quebrar linhas mudaria o que o modelo recebe.
 "forzy_pln/assistente.py" = ["E501"]
+# Texto corrido do documento final.
+"scripts/gerar_documento.py" = ["E501"]
 
 [tool.mypy]
 python_version = "3.12"

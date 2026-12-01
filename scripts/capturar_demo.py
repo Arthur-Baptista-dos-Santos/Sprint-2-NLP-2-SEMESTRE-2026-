@@ -64,6 +64,11 @@ ROTEIRO: list[tuple[str, str, list[str]]] = [
             "com o motor energizado."
         ],
     ),
+    (
+        "07_valor_medido",
+        "MT-042",
+        ["Li 1,6 mm/s de vibração. Em que faixa de alerta isso cai?"],
+    ),
 ]
 
 

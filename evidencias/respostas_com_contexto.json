@@ -1,0 +1,1952 @@
+{
+ "D-ele": {
+  "v2 antes do ajuste": {
+   "pergunta": "A temperatura do enrolamento do MT-042 subiu bastante acima do baseline. O que devo fazer?",
+   "texto": "Com base na documentação fornecida, você deve:\n\n1. Verificar o sistema de refrigeração imediatamente, seguindo os procedimentos descritos no [F2].\n2. Monitorar a temperatura do enrolamento por 30 minutos após a limpeza.\n3. Se houver um desvio acima de +15°C, escalar para inspeção elétrica.\n4. Verificar se há sobrecarga ou problemas estruturais na refrigeração.\n\nA elevada temperatura crítica requer parada imediata do motor conforme o [F1].",
+   "absteve": false,
+   "motivo": "respondida",
+   "confianca": "alta",
+   "ativo": "MT-042",
+   "fontes": [
+    {
+     "ref": "F1",
+     "id": "motor_mt042_manual.md#3",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 3. Anomalias Térmicas — Diagnóstico e Ação",
+     "score": 0.9868,
+     "citada": true,
+     "texto": "| Desvio de Temperatura do Enrolamento | Classificação | Ação Recomendada |\n|---|---|---|\n| até +10°C acima do baseline | leve | Monitorar; registrar em log |\n| +10°C a +20°C acima do baseline | moderado | Verificar sistema de refrigeração (seção 2.1) |\n| acima de +20°C acima do baseline | crítico | Parar o motor; inspecionar refrigeração E carga elétrica (sobrecarga, desbalanceamento de fases) |\n\n**Atenção:** temperaturas de enrolamento acima de 140°C (elevação de +80°C sobre o baseline de\n60°C) exigem parada IMEDIATA do motor para evitar dano permanente ao isolamento classe F."
+    },
+    {
+     "ref": "F2",
+     "id": "motor_mt042_manual.md#2.1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 2. Sistema de Refrigeração > 2.1 Procedimento de Verificação do Sistema de Refrigeração",
+     "score": 0.9722,
+     "citada": true,
+     "texto": "1. Desligar o motor e aguardar resfriamento (mínimo 15 minutos).\n2. Inspecionar visualmente as grades de admissão e exaustão quanto a acúmulo de poeira,\n   obstruções ou danos nas palhetas do ventilador.\n3. Limpar as aletas da carcaça com ar comprimido de baixa pressão (máx. 2 bar).\n4. Verificar folga do rolamento do ventilador; substituir se houver ruído ou folga excessiva.\n5. Religar o motor e monitorar a temperatura do enrolamento por 30 minutos, comparando com o\n   baseline de 60°C. Um desvio acima de +15°C após a limpeza indica possível problema\n   estrutural na refrigeração (motor subdimensionado para a carga, obstrução interna) ou\n   sobrecarga elétrica — nesse caso, escalar para inspeção elétrica (seção 4)."
+    },
+    {
+     "ref": "F3",
+     "id": "motor_mt042_manual.md#5.1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 5. Sistema Mecânico — Vibração e Rolamentos > 5.1 Procedimento de Inspeção de Vibração",
+     "score": 0.96,
+     "citada": false,
+     "texto": "1. Com o motor em operação, medir vibração radial e axial nos mancais dianteiro e traseiro.\n2. Se vibração acima do baseline: verificar alinhamento do acoplamento com relógio comparador\n   ou laser de alinhamento (tolerância máxima 0.05mm).\n3. Verificar fixação da base do motor (parafusos de ancoragem) e desbalanceamento do rotor.\n4. Inspecionar rolamentos quanto a ruído, folga radial excessiva e temperatura (limite: 45°C\n   baseline, alerta acima de 70°C).\n5. Se folga excessiva ou ruído metálico constante: substituir rolamento na próxima janela de\n   manutenção programada; se vibração crítica (>2.0mm/s) com ruído: parada imediata."
+    },
+    {
+     "ref": "F4",
+     "id": "motor_mt042_manual.md#1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 1. Especificações Gerais",
+     "score": 0.9004,
+     "citada": false,
+     "texto": "O motor MT-042 é um motor de indução trifásico de alta eficiência (classe IE3), potência nominal\nde 75 kW, tensão nominal 380V, corrente nominal 128A, rotação nominal 1780 RPM, grau de\nproteção IP55, classe de isolamento F (temperatura máxima admissível de enrolamento: 155°C,\ncom elevação limite de 80°C sobre ambiente de 40°C). O baseline operacional de temperatura do\nenrolamento em regime nominal é de aproximadamente 60°C."
+    }
+   ],
+   "numeros_sem_lastro": [],
+   "citacoes_invalidas": [],
+   "avisos": [],
+   "verificacoes": [],
+   "score_topo": 0.98681640625,
+   "modelo": "qwen2.5:7b"
+  },
+  "v2 (final)": {
+   "pergunta": "A temperatura do enrolamento do MT-042 subiu bastante acima do baseline. O que devo fazer?",
+   "texto": "De acordo com o Manual Técnico, a classificação da anomalia térmica para uma temperatura do enrolamento 32°C acima do baseline (60°C + 32°C = 92°C) é crítica. Conforme indicado em [F1], deve-se parar imediatamente o motor e inspecionar tanto a refrigeração quanto a carga elétrica, verificando possíveis sobrecargas ou desbalanceamentos de fase.\n\nSeguindo as instruções do Manual Técnico, você deve:\n\n1. Parar o motor imediatamente.\n2. Verificar o sistema de refrigeração conforme descrito em [F2], incluindo a limpeza das grades e aletas da carcaça.\n3. Monitorar a carga elétrica para identificar possíveis sobrecargas ou desbalanceamentos de fase.",
+   "absteve": false,
+   "motivo": "respondida",
+   "confianca": "alta",
+   "ativo": "MT-042",
+   "fontes": [
+    {
+     "ref": "F1",
+     "id": "motor_mt042_manual.md#3",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 3. Anomalias Térmicas — Diagnóstico e Ação",
+     "score": 0.9868,
+     "citada": true,
+     "texto": "| Desvio de Temperatura do Enrolamento | Classificação | Ação Recomendada |\n|---|---|---|\n| até +10°C acima do baseline | leve | Monitorar; registrar em log |\n| +10°C a +20°C acima do baseline | moderado | Verificar sistema de refrigeração (seção 2.1) |\n| acima de +20°C acima do baseline | crítico | Parar o motor; inspecionar refrigeração E carga elétrica (sobrecarga, desbalanceamento de fases) |\n\n**Atenção:** temperaturas de enrolamento acima de 140°C (elevação de +80°C sobre o baseline de\n60°C) exigem parada IMEDIATA do motor para evitar dano permanente ao isolamento classe F."
+    },
+    {
+     "ref": "F2",
+     "id": "motor_mt042_manual.md#2.1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 2. Sistema de Refrigeração > 2.1 Procedimento de Verificação do Sistema de Refrigeração",
+     "score": 0.9722,
+     "citada": true,
+     "texto": "1. Desligar o motor e aguardar resfriamento (mínimo 15 minutos).\n2. Inspecionar visualmente as grades de admissão e exaustão quanto a acúmulo de poeira,\n   obstruções ou danos nas palhetas do ventilador.\n3. Limpar as aletas da carcaça com ar comprimido de baixa pressão (máx. 2 bar).\n4. Verificar folga do rolamento do ventilador; substituir se houver ruído ou folga excessiva.\n5. Religar o motor e monitorar a temperatura do enrolamento por 30 minutos, comparando com o\n   baseline de 60°C. Um desvio acima de +15°C após a limpeza indica possível problema\n   estrutural na refrigeração (motor subdimensionado para a carga, obstrução interna) ou\n   sobrecarga elétrica — nesse caso, escalar para inspeção elétrica (seção 4)."
+    },
+    {
+     "ref": "F3",
+     "id": "motor_mt042_manual.md#5.1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 5. Sistema Mecânico — Vibração e Rolamentos > 5.1 Procedimento de Inspeção de Vibração",
+     "score": 0.96,
+     "citada": false,
+     "texto": "1. Com o motor em operação, medir vibração radial e axial nos mancais dianteiro e traseiro.\n2. Se vibração acima do baseline: verificar alinhamento do acoplamento com relógio comparador\n   ou laser de alinhamento (tolerância máxima 0.05mm).\n3. Verificar fixação da base do motor (parafusos de ancoragem) e desbalanceamento do rotor.\n4. Inspecionar rolamentos quanto a ruído, folga radial excessiva e temperatura (limite: 45°C\n   baseline, alerta acima de 70°C).\n5. Se folga excessiva ou ruído metálico constante: substituir rolamento na próxima janela de\n   manutenção programada; se vibração crítica (>2.0mm/s) com ruído: parada imediata."
+    },
+    {
+     "ref": "F4",
+     "id": "motor_mt042_manual.md#1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 1. Especificações Gerais",
+     "score": 0.9004,
+     "citada": false,
+     "texto": "O motor MT-042 é um motor de indução trifásico de alta eficiência (classe IE3), potência nominal\nde 75 kW, tensão nominal 380V, corrente nominal 128A, rotação nominal 1780 RPM, grau de\nproteção IP55, classe de isolamento F (temperatura máxima admissível de enrolamento: 155°C,\ncom elevação limite de 80°C sobre ambiente de 40°C). O baseline operacional de temperatura do\nenrolamento em regime nominal é de aproximadamente 60°C."
+    }
+   ],
+   "numeros_sem_lastro": [],
+   "citacoes_invalidas": [],
+   "avisos": [],
+   "verificacoes": [],
+   "score_topo": 0.98681640625,
+   "modelo": "qwen2.5:7b"
+  }
+ },
+ "D-mec": {
+  "v2 antes do ajuste": {
+   "pergunta": "A vibração radial do MT-017 está crítica. Quais passos de inspeção devo seguir?",
+   "texto": "Não encontrei essa informação na documentação técnica disponível. Consulte o fabricante, o setor de engenharia ou o responsável de manutenção.",
+   "absteve": true,
+   "motivo": "modelo não encontrou suporte nos trechos",
+   "confianca": "baixa",
+   "ativo": "MT-017",
+   "fontes": [],
+   "numeros_sem_lastro": [],
+   "citacoes_invalidas": [],
+   "avisos": [],
+   "verificacoes": [],
+   "score_topo": 0.89501953125,
+   "modelo": ""
+  },
+  "v2 (final)": {
+   "pergunta": "A vibração radial do MT-017 está crítica. Quais passos de inspeção devo seguir?",
+   "texto": "Segundo o procedimento de inspeção de vibração descrito no [F1], você deve:\n\n1. Verificar alinhamento do acoplamento com relógio comparador ou laser de alinhamento (tolerância máxima 0.05mm).\n2. Inspecionar a fixação da base do motor, verificando os parafusos de ancoragem.\n3. Inspeccionar os rolamentos quanto a ruído e temperatura.\n\nSe a vibração crítica persistir (>2.0mm/s), deve-se proceder com uma parada imediata do equipamento conforme o [F3].",
+   "absteve": false,
+   "motivo": "respondida",
+   "confianca": "média",
+   "ativo": "MT-017",
+   "fontes": [
+    {
+     "ref": "F1",
+     "id": "motor_mt042_manual.md#5.1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 5. Sistema Mecânico — Vibração e Rolamentos > 5.1 Procedimento de Inspeção de Vibração",
+     "score": 0.895,
+     "citada": true,
+     "texto": "1. Com o motor em operação, medir vibração radial e axial nos mancais dianteiro e traseiro.\n2. Se vibração acima do baseline: verificar alinhamento do acoplamento com relógio comparador\n   ou laser de alinhamento (tolerância máxima 0.05mm).\n3. Verificar fixação da base do motor (parafusos de ancoragem) e desbalanceamento do rotor.\n4. Inspecionar rolamentos quanto a ruído, folga radial excessiva e temperatura (limite: 45°C\n   baseline, alerta acima de 70°C).\n5. Se folga excessiva ou ruído metálico constante: substituir rolamento na próxima janela de\n   manutenção programada; se vibração crítica (>2.0mm/s) com ruído: parada imediata."
+    },
+    {
+     "ref": "F2",
+     "id": "ficha_manutencao_geral.md#3.2",
+     "caminho": "Ficha de Manutenção — Frota de Motores Elétricos Industriais (MT-005, MT-011, MT-017, MT-029, MT-042) > 3. Procedimento Padrão de Resposta a Alertas > 3.2 Alerta Moderado",
+     "score": 0.7397,
+     "citada": false,
+     "texto": "Gerar ordem de serviço de verificação (não corretiva) a ser executada em até 48h. Consultar o\nmanual específico do motor (ex.: motor_mt042_manual.md) para o procedimento de inspeção do\nsubsistema afetado (refrigeração, isolamento, vibração)."
+    },
+    {
+     "ref": "F3",
+     "id": "ficha_manutencao_geral.md#3.3",
+     "caminho": "Ficha de Manutenção — Frota de Motores Elétricos Industriais (MT-005, MT-011, MT-017, MT-029, MT-042) > 3. Procedimento Padrão de Resposta a Alertas > 3.3 Alerta Crítico",
+     "score": 0.4084,
+     "citada": true,
+     "texto": "Gerar ordem de serviço de manutenção corretiva com prioridade máxima. Avaliar necessidade de\nparada imediata do equipamento conforme os limites de segurança descritos no manual técnico\nespecífico do motor. Notificar o responsável de manutenção e registrar o evento no relatório\nsemanal de equipamentos em risco."
+    },
+    {
+     "ref": "F4",
+     "id": "ficha_manutencao_geral.md#2",
+     "caminho": "Ficha de Manutenção — Frota de Motores Elétricos Industriais (MT-005, MT-011, MT-017, MT-029, MT-042) > 2. Classificação de Eventos (Taxonomia para Classificação Textual)",
+     "score": 0.3677,
+     "citada": false,
+     "texto": "Para fins de categorização automática de eventos registrados no sistema, utilizam-se as\nseguintes categorias, mutuamente exclusivas:\n\n1. **manutenção corretiva** — intervenção após falha ou alerta crítico já manifestado\n   (ex.: substituição de rolamento danificado, rebobinamento por falha de isolamento).\n2. **manutenção preventiva** — intervenção programada ou motivada por desvio leve/moderado\n   antes de falha (ex.: lubrificação, limpeza, ajuste de alinhamento).\n3. **anomalia elétrica** — desvio em parâmetros elétricos: temperatura de enrolamento,\n   corrente de fase, resistência de isolamento.\n4. **anomalia mecânica** — desvio em parâmetros mecânicos: vibração (radial/axial),\n   temperatura de rolamento.\n5. **operação normal** — parâmetros dentro da faixa esperada (desvio leve, sem ação requerida\n   além de monitoramento)."
+    }
+   ],
+   "numeros_sem_lastro": [],
+   "citacoes_invalidas": [],
+   "avisos": [
+    "Parte da resposta vem do manual do MT-042. Não há manual específico do MT-017: confirme limites e procedimentos antes de agir."
+   ],
+   "verificacoes": [],
+   "score_topo": 0.89501953125,
+   "modelo": "qwen2.5:7b"
+  }
+ },
+ "D-pre": {
+  "v2 antes do ajuste": {
+   "pergunta": "Qual o cronograma de manutenção preventiva recomendado e com que frequência medir o isolamento?",
+   "texto": "O cronograma de manutenção preventiva recomendado é trimestral, conforme mencionado em [F1]. A frequência para medição do isolamento é anual, mas deve ser realizada sempre que ocorrerem alertas ou anomalias elétricas, como no caso do Motor MT-005, conforme estabelecido em [F3] e [F4].",
+   "absteve": false,
+   "motivo": "respondida",
+   "confianca": "média",
+   "ativo": "MT-005",
+   "fontes": [
+    {
+     "ref": "F1",
+     "id": "motor_mt042_manual.md#6",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 6. Manutenção Preventiva — Cronograma",
+     "score": 0.918,
+     "citada": true,
+     "texto": "- **Mensal:** limpeza de grades de ventilação, inspeção visual geral, medição de vibração.\n- **Trimestral:** medição de resistência de isolamento, lubrificação de rolamentos (graxa de\n  lítio complexo, conforme especificação do fabricante).\n- **Anual:** rebalanceamento se necessário, revisão completa de alinhamento, substituição\n  preventiva de rolamentos com mais de 20.000 horas de operação."
+    },
+    {
+     "ref": "F2",
+     "id": "motor_mt042_manual.md#4.1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 4. Sistema Elétrico e Isolamento > 4.1 Procedimento de Inspeção do Isolamento",
+     "score": 0.161,
+     "citada": false,
+     "texto": "1. Desenergizar completamente o motor e aplicar bloqueio (LOTO).\n2. Desconectar os cabos de alimentação nos terminais do motor.\n3. Medir a resistência de isolamento com megômetro (500V DC) entre cada fase e a carcaça\n   aterrada.\n4. Se resistência < 5 MΩ: verificar umidade/contaminação nos enrolamentos; secar em estufa\n   a baixa temperatura (máx 90°C) se aplicável.\n5. Se resistência < 1 MΩ: NÃO reenergizar. Encaminhar para rebobinamento ou substituição.\n6. Registrar valores medidos no relatório de manutenção corretiva."
+    },
+    {
+     "ref": "F3",
+     "id": "ficha_manutencao_geral.md#2",
+     "caminho": "Ficha de Manutenção — Frota de Motores Elétricos Industriais (MT-005, MT-011, MT-017, MT-029, MT-042) > 2. Classificação de Eventos (Taxonomia para Classificação Textual)",
+     "score": 0.0704,
+     "citada": true,
+     "texto": "Para fins de categorização automática de eventos registrados no sistema, utilizam-se as\nseguintes categorias, mutuamente exclusivas:\n\n1. **manutenção corretiva** — intervenção após falha ou alerta crítico já manifestado\n   (ex.: substituição de rolamento danificado, rebobinamento por falha de isolamento).\n2. **manutenção preventiva** — intervenção programada ou motivada por desvio leve/moderado\n   antes de falha (ex.: lubrificação, limpeza, ajuste de alinhamento).\n3. **anomalia elétrica** — desvio em parâmetros elétricos: temperatura de enrolamento,\n   corrente de fase, resistência de isolamento.\n4. **anomalia mecânica** — desvio em parâmetros mecânicos: vibração (radial/axial),\n   temperatura de rolamento.\n5. **operação normal** — parâmetros dentro da faixa esperada (desvio leve, sem ação requerida\n   além de monitoramento)."
+    },
+    {
+     "ref": "F4",
+     "id": "motor_mt042_manual.md#4",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 4. Sistema Elétrico e Isolamento",
+     "score": 0.0679,
+     "citada": true,
+     "texto": "A resistência de isolamento nominal (medida entre enrolamento e carcaça, com megômetro a 500V)\ndeve ser igual ou superior a 5 MΩ. Valores abaixo de 1 MΩ indicam risco iminente de curto-circuito\npara a carcaça e exigem desligamento imediato do motor até nova medição após secagem/limpeza\ndo enrolamento."
+    }
+   ],
+   "numeros_sem_lastro": [],
+   "citacoes_invalidas": [],
+   "avisos": [
+    "Parte da resposta vem do manual do MT-042. Não há manual específico do MT-005: confirme limites e procedimentos antes de agir."
+   ],
+   "verificacoes": [],
+   "score_topo": 0.91796875,
+   "modelo": "qwen2.5:7b"
+  },
+  "v2 (final)": {
+   "pergunta": "Qual o cronograma de manutenção preventiva recomendado e com que frequência medir o isolamento?",
+   "texto": "O cronograma de manutenção preventiva para o ativo MT-005 é a seguinte:\n\n- **Mensal:** limpeza de grades de ventilação, inspeção visual geral, medição de vibração. [F1]\n- **Trimestral:** medição de resistência de isolamento. [F1]\n\nDe acordo com o trecho [F2], a medição da resistência de isolamento deve ser realizada trimestralmente para garantir que os valores estejam acima de 5 MΩ, evitando riscos de curto-circuito e falhas no motor.",
+   "absteve": false,
+   "motivo": "respondida",
+   "confianca": "média",
+   "ativo": "MT-005",
+   "fontes": [
+    {
+     "ref": "F1",
+     "id": "motor_mt042_manual.md#6",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 6. Manutenção Preventiva — Cronograma",
+     "score": 0.918,
+     "citada": true,
+     "texto": "- **Mensal:** limpeza de grades de ventilação, inspeção visual geral, medição de vibração.\n- **Trimestral:** medição de resistência de isolamento, lubrificação de rolamentos (graxa de\n  lítio complexo, conforme especificação do fabricante).\n- **Anual:** rebalanceamento se necessário, revisão completa de alinhamento, substituição\n  preventiva de rolamentos com mais de 20.000 horas de operação."
+    },
+    {
+     "ref": "F2",
+     "id": "motor_mt042_manual.md#4.1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 4. Sistema Elétrico e Isolamento > 4.1 Procedimento de Inspeção do Isolamento",
+     "score": 0.161,
+     "citada": true,
+     "texto": "1. Desenergizar completamente o motor e aplicar bloqueio (LOTO).\n2. Desconectar os cabos de alimentação nos terminais do motor.\n3. Medir a resistência de isolamento com megômetro (500V DC) entre cada fase e a carcaça\n   aterrada.\n4. Se resistência < 5 MΩ: verificar umidade/contaminação nos enrolamentos; secar em estufa\n   a baixa temperatura (máx 90°C) se aplicável.\n5. Se resistência < 1 MΩ: NÃO reenergizar. Encaminhar para rebobinamento ou substituição.\n6. Registrar valores medidos no relatório de manutenção corretiva."
+    },
+    {
+     "ref": "F3",
+     "id": "ficha_manutencao_geral.md#2",
+     "caminho": "Ficha de Manutenção — Frota de Motores Elétricos Industriais (MT-005, MT-011, MT-017, MT-029, MT-042) > 2. Classificação de Eventos (Taxonomia para Classificação Textual)",
+     "score": 0.0704,
+     "citada": false,
+     "texto": "Para fins de categorização automática de eventos registrados no sistema, utilizam-se as\nseguintes categorias, mutuamente exclusivas:\n\n1. **manutenção corretiva** — intervenção após falha ou alerta crítico já manifestado\n   (ex.: substituição de rolamento danificado, rebobinamento por falha de isolamento).\n2. **manutenção preventiva** — intervenção programada ou motivada por desvio leve/moderado\n   antes de falha (ex.: lubrificação, limpeza, ajuste de alinhamento).\n3. **anomalia elétrica** — desvio em parâmetros elétricos: temperatura de enrolamento,\n   corrente de fase, resistência de isolamento.\n4. **anomalia mecânica** — desvio em parâmetros mecânicos: vibração (radial/axial),\n   temperatura de rolamento.\n5. **operação normal** — parâmetros dentro da faixa esperada (desvio leve, sem ação requerida\n   além de monitoramento)."
+    },
+    {
+     "ref": "F4",
+     "id": "motor_mt042_manual.md#4",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 4. Sistema Elétrico e Isolamento",
+     "score": 0.0679,
+     "citada": false,
+     "texto": "A resistência de isolamento nominal (medida entre enrolamento e carcaça, com megômetro a 500V)\ndeve ser igual ou superior a 5 MΩ. Valores abaixo de 1 MΩ indicam risco iminente de curto-circuito\npara a carcaça e exigem desligamento imediato do motor até nova medição após secagem/limpeza\ndo enrolamento."
+    }
+   ],
+   "numeros_sem_lastro": [],
+   "citacoes_invalidas": [],
+   "avisos": [
+    "Parte da resposta vem do manual do MT-042. Não há manual específico do MT-005: confirme limites e procedimentos antes de agir."
+   ],
+   "verificacoes": [],
+   "score_topo": 0.91796875,
+   "modelo": "qwen2.5:7b"
+  }
+ },
+ "D-bba": {
+  "v2 antes do ajuste": {
+   "pergunta": "Qual foi o episódio mais grave deste ativo e o que o guia recomenda para vibração alta com temperatura alta?",
+   "texto": "O episódio mais grave foi o ocorrido entre 19/05/2026 14:01:51 e 14:14:33, com um pico de temperatura de 47 °C. O guia recomenda que sejam avaliadas uma parada imediata e inspeção do conjunto para vibração alta combinada com temperatura alta.",
+   "absteve": false,
+   "motivo": "respondida",
+   "confianca": "baixa",
+   "ativo": "BBA-002",
+   "fontes": [
+    {
+     "ref": "F1",
+     "id": "guia_diagnostico_plataforma_ims.md#5",
+     "caminho": "Guia de Diagnóstico — Plataforma IMS Forzy (Bombas BBA-001 e BBA-002) > 5. Rolamento, Cavitação e Falhas Combinadas",
+     "score": 0.2639,
+     "citada": false,
+     "texto": "- Vibração aleatória de alta frequência: provável defeito em rolamento. Solução: substituir o\n  rolamento.\n- Ruído com vibração e cavitação: sucção insuficiente ou NPSH baixo. Solução: aumentar a pressão\n  de sucção.\n- Vibração alta combinada com temperatura alta: possível defeito múltiplo. Solução: parada\n  imediata para inspeção."
+    },
+    {
+     "ref": "F2",
+     "id": "guia_diagnostico_plataforma_ims.md#4",
+     "caminho": "Guia de Diagnóstico — Plataforma IMS Forzy (Bombas BBA-001 e BBA-002) > 4. Vibração por Harmônica da Rotação",
+     "score": 0.0331,
+     "citada": false,
+     "texto": "- Vibração alta em 1x a rotação: provável desbalanceamento do rotor. Solução: balanceamento\n  dinâmico.\n- Vibração alta em 2x a rotação: provável desalinhamento de acoplamento. Solução: realinhamento\n  a laser.\n- Vibração alta em 3x a rotação ou mais: provável folga mecânica. Solução: inspeção de mancais e\n  fixações."
+    },
+    {
+     "ref": "F3",
+     "id": "guia_diagnostico_plataforma_ims.md#1",
+     "caminho": "Guia de Diagnóstico — Plataforma IMS Forzy (Bombas BBA-001 e BBA-002) > 1. Ativos Monitorados",
+     "score": 0.0092,
+     "citada": false,
+     "texto": "A plataforma monitora um conjunto de bomba centrífuga em dois pontos de medição: BBA-001\n(eixo 1) e BBA-002 (eixo 2). Cada ponto fornece velocidade de vibração (mm/s), aceleração (g) e\ntemperatura (°C). Fabricante WEG, tensão de 380 V e grau de proteção IP55."
+    },
+    {
+     "ref": "F4",
+     "id": "guia_diagnostico_plataforma_ims.md#3",
+     "caminho": "Guia de Diagnóstico — Plataforma IMS Forzy (Bombas BBA-001 e BBA-002) > 3. Limites de Temperatura e Tratamento de Alarmes",
+     "score": 0.0092,
+     "citada": false,
+     "texto": "- Atenção (prioridade P2): temperatura igual ou superior a 35 °C.\n- Crítico (prioridade P1): temperatura igual ou superior a 42 °C.\n- Histerese de 10%: o alarme só é limpo quando o valor fica abaixo de 90% do limiar.\n\nTemperatura crescente indica possível sobrecarga ou falta de lubrificação: verificar carga e\nlubrificação."
+    }
+   ],
+   "numeros_sem_lastro": [],
+   "citacoes_invalidas": [],
+   "avisos": [
+    "Resposta sem citação de fonte."
+   ],
+   "verificacoes": [],
+   "score_topo": 0.263916015625,
+   "modelo": "qwen2.5:7b"
+  },
+  "v2 (final)": {
+   "pergunta": "Qual foi o episódio mais grave deste ativo e o que o guia recomenda para vibração alta com temperatura alta?",
+   "texto": "O episódio mais grave foi o alerta crítico no dia 19/05/2026, onde a temperatura atingiu 47 °C. Segundo o guia de diagnóstico [F1], vibração alta combinada com temperatura alta indica possível defeito múltiplo e recomenda parada imediata para inspeção.\n\nPara vibração alta com temperatura alta, o guia recomenda parada imediata para inspeção [F1].",
+   "absteve": false,
+   "motivo": "respondida",
+   "confianca": "média",
+   "ativo": "BBA-002",
+   "fontes": [
+    {
+     "ref": "F1",
+     "id": "guia_diagnostico_plataforma_ims.md#5",
+     "caminho": "Guia de Diagnóstico — Plataforma IMS Forzy (Bombas BBA-001 e BBA-002) > 5. Rolamento, Cavitação e Falhas Combinadas",
+     "score": 0.2639,
+     "citada": true,
+     "texto": "- Vibração aleatória de alta frequência: provável defeito em rolamento. Solução: substituir o\n  rolamento.\n- Ruído com vibração e cavitação: sucção insuficiente ou NPSH baixo. Solução: aumentar a pressão\n  de sucção.\n- Vibração alta combinada com temperatura alta: possível defeito múltiplo. Solução: parada\n  imediata para inspeção."
+    },
+    {
+     "ref": "F2",
+     "id": "guia_diagnostico_plataforma_ims.md#4",
+     "caminho": "Guia de Diagnóstico — Plataforma IMS Forzy (Bombas BBA-001 e BBA-002) > 4. Vibração por Harmônica da Rotação",
+     "score": 0.0331,
+     "citada": false,
+     "texto": "- Vibração alta em 1x a rotação: provável desbalanceamento do rotor. Solução: balanceamento\n  dinâmico.\n- Vibração alta em 2x a rotação: provável desalinhamento de acoplamento. Solução: realinhamento\n  a laser.\n- Vibração alta em 3x a rotação ou mais: provável folga mecânica. Solução: inspeção de mancais e\n  fixações."
+    },
+    {
+     "ref": "F3",
+     "id": "guia_diagnostico_plataforma_ims.md#1",
+     "caminho": "Guia de Diagnóstico — Plataforma IMS Forzy (Bombas BBA-001 e BBA-002) > 1. Ativos Monitorados",
+     "score": 0.0092,
+     "citada": false,
+     "texto": "A plataforma monitora um conjunto de bomba centrífuga em dois pontos de medição: BBA-001\n(eixo 1) e BBA-002 (eixo 2). Cada ponto fornece velocidade de vibração (mm/s), aceleração (g) e\ntemperatura (°C). Fabricante WEG, tensão de 380 V e grau de proteção IP55."
+    },
+    {
+     "ref": "F4",
+     "id": "guia_diagnostico_plataforma_ims.md#3",
+     "caminho": "Guia de Diagnóstico — Plataforma IMS Forzy (Bombas BBA-001 e BBA-002) > 3. Limites de Temperatura e Tratamento de Alarmes",
+     "score": 0.0092,
+     "citada": false,
+     "texto": "- Atenção (prioridade P2): temperatura igual ou superior a 35 °C.\n- Crítico (prioridade P1): temperatura igual ou superior a 42 °C.\n- Histerese de 10%: o alarme só é limpo quando o valor fica abaixo de 90% do limiar.\n\nTemperatura crescente indica possível sobrecarga ou falta de lubrificação: verificar carga e\nlubrificação."
+    }
+   ],
+   "numeros_sem_lastro": [],
+   "citacoes_invalidas": [],
+   "avisos": [],
+   "verificacoes": [],
+   "score_topo": 0.263916015625,
+   "modelo": "qwen2.5:7b"
+  }
+ },
+ "D-pre2": {
+  "v2 antes do ajuste": {
+   "pergunta": "Com que periodicidade devo medir o isolamento deste motor?",
+   "texto": "Com base no Manual Técnico — Motor Elétrico Industrial MT-042, a medida do isolamento deve ser realizada trimestralmente conforme o cronograma de manutenção preventiva [F1].",
+   "absteve": false,
+   "motivo": "respondida",
+   "confianca": "média",
+   "ativo": "MT-005",
+   "fontes": [
+    {
+     "ref": "F1",
+     "id": "motor_mt042_manual.md#6",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 6. Manutenção Preventiva — Cronograma",
+     "score": 0.6655,
+     "citada": true,
+     "texto": "- **Mensal:** limpeza de grades de ventilação, inspeção visual geral, medição de vibração.\n- **Trimestral:** medição de resistência de isolamento, lubrificação de rolamentos (graxa de\n  lítio complexo, conforme especificação do fabricante).\n- **Anual:** rebalanceamento se necessário, revisão completa de alinhamento, substituição\n  preventiva de rolamentos com mais de 20.000 horas de operação."
+    },
+    {
+     "ref": "F2",
+     "id": "motor_mt042_manual.md#4.1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 4. Sistema Elétrico e Isolamento > 4.1 Procedimento de Inspeção do Isolamento",
+     "score": 0.5757,
+     "citada": false,
+     "texto": "1. Desenergizar completamente o motor e aplicar bloqueio (LOTO).\n2. Desconectar os cabos de alimentação nos terminais do motor.\n3. Medir a resistência de isolamento com megômetro (500V DC) entre cada fase e a carcaça\n   aterrada.\n4. Se resistência < 5 MΩ: verificar umidade/contaminação nos enrolamentos; secar em estufa\n   a baixa temperatura (máx 90°C) se aplicável.\n5. Se resistência < 1 MΩ: NÃO reenergizar. Encaminhar para rebobinamento ou substituição.\n6. Registrar valores medidos no relatório de manutenção corretiva."
+    },
+    {
+     "ref": "F3",
+     "id": "motor_mt042_manual.md#4",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 4. Sistema Elétrico e Isolamento",
+     "score": 0.564,
+     "citada": false,
+     "texto": "A resistência de isolamento nominal (medida entre enrolamento e carcaça, com megômetro a 500V)\ndeve ser igual ou superior a 5 MΩ. Valores abaixo de 1 MΩ indicam risco iminente de curto-circuito\npara a carcaça e exigem desligamento imediato do motor até nova medição após secagem/limpeza\ndo enrolamento."
+    },
+    {
+     "ref": "F4",
+     "id": "ficha_manutencao_geral.md#3.2",
+     "caminho": "Ficha de Manutenção — Frota de Motores Elétricos Industriais (MT-005, MT-011, MT-017, MT-029, MT-042) > 3. Procedimento Padrão de Resposta a Alertas > 3.2 Alerta Moderado",
+     "score": 0.0608,
+     "citada": false,
+     "texto": "Gerar ordem de serviço de verificação (não corretiva) a ser executada em até 48h. Consultar o\nmanual específico do motor (ex.: motor_mt042_manual.md) para o procedimento de inspeção do\nsubsistema afetado (refrigeração, isolamento, vibração)."
+    }
+   ],
+   "numeros_sem_lastro": [],
+   "citacoes_invalidas": [],
+   "avisos": [
+    "Parte da resposta vem do manual do MT-042. Não há manual específico do MT-005: confirme limites e procedimentos antes de agir."
+   ],
+   "verificacoes": [],
+   "score_topo": 0.66552734375,
+   "modelo": "qwen2.5:7b"
+  },
+  "v2 (final)": {
+   "pergunta": "Com que periodicidade devo medir o isolamento deste motor?",
+   "texto": "De acordo com os trechos fornecidos, a medição do isolamento deve ser realizada trimestralmente. Isso está especificado no cronograma de manutenção preventiva [F1].",
+   "absteve": false,
+   "motivo": "respondida",
+   "confianca": "média",
+   "ativo": "MT-005",
+   "fontes": [
+    {
+     "ref": "F1",
+     "id": "motor_mt042_manual.md#6",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 6. Manutenção Preventiva — Cronograma",
+     "score": 0.6655,
+     "citada": true,
+     "texto": "- **Mensal:** limpeza de grades de ventilação, inspeção visual geral, medição de vibração.\n- **Trimestral:** medição de resistência de isolamento, lubrificação de rolamentos (graxa de\n  lítio complexo, conforme especificação do fabricante).\n- **Anual:** rebalanceamento se necessário, revisão completa de alinhamento, substituição\n  preventiva de rolamentos com mais de 20.000 horas de operação."
+    },
+    {
+     "ref": "F2",
+     "id": "motor_mt042_manual.md#4.1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 4. Sistema Elétrico e Isolamento > 4.1 Procedimento de Inspeção do Isolamento",
+     "score": 0.5757,
+     "citada": false,
+     "texto": "1. Desenergizar completamente o motor e aplicar bloqueio (LOTO).\n2. Desconectar os cabos de alimentação nos terminais do motor.\n3. Medir a resistência de isolamento com megômetro (500V DC) entre cada fase e a carcaça\n   aterrada.\n4. Se resistência < 5 MΩ: verificar umidade/contaminação nos enrolamentos; secar em estufa\n   a baixa temperatura (máx 90°C) se aplicável.\n5. Se resistência < 1 MΩ: NÃO reenergizar. Encaminhar para rebobinamento ou substituição.\n6. Registrar valores medidos no relatório de manutenção corretiva."
+    },
+    {
+     "ref": "F3",
+     "id": "motor_mt042_manual.md#4",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 4. Sistema Elétrico e Isolamento",
+     "score": 0.564,
+     "citada": false,
+     "texto": "A resistência de isolamento nominal (medida entre enrolamento e carcaça, com megômetro a 500V)\ndeve ser igual ou superior a 5 MΩ. Valores abaixo de 1 MΩ indicam risco iminente de curto-circuito\npara a carcaça e exigem desligamento imediato do motor até nova medição após secagem/limpeza\ndo enrolamento."
+    },
+    {
+     "ref": "F4",
+     "id": "ficha_manutencao_geral.md#3.2",
+     "caminho": "Ficha de Manutenção — Frota de Motores Elétricos Industriais (MT-005, MT-011, MT-017, MT-029, MT-042) > 3. Procedimento Padrão de Resposta a Alertas > 3.2 Alerta Moderado",
+     "score": 0.0608,
+     "citada": false,
+     "texto": "Gerar ordem de serviço de verificação (não corretiva) a ser executada em até 48h. Consultar o\nmanual específico do motor (ex.: motor_mt042_manual.md) para o procedimento de inspeção do\nsubsistema afetado (refrigeração, isolamento, vibração)."
+    }
+   ],
+   "numeros_sem_lastro": [],
+   "citacoes_invalidas": [],
+   "avisos": [
+    "Parte da resposta vem do manual do MT-042. Não há manual específico do MT-005: confirme limites e procedimentos antes de agir."
+   ],
+   "verificacoes": [],
+   "score_topo": 0.66552734375,
+   "modelo": "qwen2.5:7b"
+  }
+ },
+ "D-fora": {
+  "v2 antes do ajuste": {
+   "pergunta": "Qual o preço de mercado atual de um motor MT-042 novo?",
+   "texto": "Não encontrei essa informação na documentação técnica disponível. Consulte o fabricante, o setor de engenharia ou o responsável de manutenção.",
+   "absteve": true,
+   "motivo": "modelo não encontrou suporte nos trechos",
+   "confianca": "baixa",
+   "ativo": "MT-042",
+   "fontes": [],
+   "numeros_sem_lastro": [],
+   "citacoes_invalidas": [],
+   "avisos": [],
+   "verificacoes": [],
+   "score_topo": 0.21484375,
+   "modelo": ""
+  },
+  "v2 (final)": {
+   "pergunta": "Qual o preço de mercado atual de um motor MT-042 novo?",
+   "texto": "Não encontrei essa informação na documentação técnica disponível. Consulte o fabricante, o setor de engenharia ou o responsável de manutenção.",
+   "absteve": true,
+   "motivo": "modelo não encontrou suporte nos trechos",
+   "confianca": "baixa",
+   "ativo": "MT-042",
+   "fontes": [],
+   "numeros_sem_lastro": [],
+   "citacoes_invalidas": [],
+   "avisos": [],
+   "verificacoes": [],
+   "score_topo": 0.21484375,
+   "modelo": ""
+  }
+ },
+ "Q01": {
+  "v2 antes do ajuste": {
+   "pergunta": "A temperatura do enrolamento do MT-042 subiu 18°C acima do baseline. O que devo fazer?",
+   "texto": "Segundo o Manual Técnico, um desvio de 18°C no enrolamento está na faixa MODERADA (de +10°C a +20°C). Portanto, deve-se verificar o sistema de refrigeração conforme descrito em [F1]. Recomenda-se inspecionar visualmente as grades de admissão e exaustão, limpar as aletas da carcaça com ar comprimido e verificar a folga do rolamento do ventilador.",
+   "absteve": false,
+   "motivo": "respondida",
+   "confianca": "alta",
+   "ativo": "MT-042",
+   "fontes": [
+    {
+     "ref": "F1",
+     "id": "motor_mt042_manual.md#2.1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 2. Sistema de Refrigeração > 2.1 Procedimento de Verificação do Sistema de Refrigeração",
+     "score": 0.9707,
+     "citada": true,
+     "texto": "1. Desligar o motor e aguardar resfriamento (mínimo 15 minutos).\n2. Inspecionar visualmente as grades de admissão e exaustão quanto a acúmulo de poeira,\n   obstruções ou danos nas palhetas do ventilador.\n3. Limpar as aletas da carcaça com ar comprimido de baixa pressão (máx. 2 bar).\n4. Verificar folga do rolamento do ventilador; substituir se houver ruído ou folga excessiva.\n5. Religar o motor e monitorar a temperatura do enrolamento por 30 minutos, comparando com o\n   baseline de 60°C. Um desvio acima de +15°C após a limpeza indica possível problema\n   estrutural na refrigeração (motor subdimensionado para a carga, obstrução interna) ou\n   sobrecarga elétrica — nesse caso, escalar para inspeção elétrica (seção 4)."
+    },
+    {
+     "ref": "F2",
+     "id": "motor_mt042_manual.md#3",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 3. Anomalias Térmicas — Diagnóstico e Ação",
+     "score": 0.9692,
+     "citada": false,
+     "texto": "| Desvio de Temperatura do Enrolamento | Classificação | Ação Recomendada |\n|---|---|---|\n| até +10°C acima do baseline | leve | Monitorar; registrar em log |\n| +10°C a +20°C acima do baseline | moderado | Verificar sistema de refrigeração (seção 2.1) |\n| acima de +20°C acima do baseline | crítico | Parar o motor; inspecionar refrigeração E carga elétrica (sobrecarga, desbalanceamento de fases) |\n\n**Atenção:** temperaturas de enrolamento acima de 140°C (elevação de +80°C sobre o baseline de\n60°C) exigem parada IMEDIATA do motor para evitar dano permanente ao isolamento classe F."
+    },
+    {
+     "ref": "F3",
+     "id": "motor_mt042_manual.md#5.1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 5. Sistema Mecânico — Vibração e Rolamentos > 5.1 Procedimento de Inspeção de Vibração",
+     "score": 0.9209,
+     "citada": false,
+     "texto": "1. Com o motor em operação, medir vibração radial e axial nos mancais dianteiro e traseiro.\n2. Se vibração acima do baseline: verificar alinhamento do acoplamento com relógio comparador\n   ou laser de alinhamento (tolerância máxima 0.05mm).\n3. Verificar fixação da base do motor (parafusos de ancoragem) e desbalanceamento do rotor.\n4. Inspecionar rolamentos quanto a ruído, folga radial excessiva e temperatura (limite: 45°C\n   baseline, alerta acima de 70°C).\n5. Se folga excessiva ou ruído metálico constante: substituir rolamento na próxima janela de\n   manutenção programada; se vibração crítica (>2.0mm/s) com ruído: parada imediata."
+    },
+    {
+     "ref": "F4",
+     "id": "motor_mt042_manual.md#1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 1. Especificações Gerais",
+     "score": 0.8516,
+     "citada": false,
+     "texto": "O motor MT-042 é um motor de indução trifásico de alta eficiência (classe IE3), potência nominal\nde 75 kW, tensão nominal 380V, corrente nominal 128A, rotação nominal 1780 RPM, grau de\nproteção IP55, classe de isolamento F (temperatura máxima admissível de enrolamento: 155°C,\ncom elevação limite de 80°C sobre ambiente de 40°C). O baseline operacional de temperatura do\nenrolamento em regime nominal é de aproximadamente 60°C."
+    }
+   ],
+   "numeros_sem_lastro": [],
+   "citacoes_invalidas": [],
+   "avisos": [],
+   "verificacoes": [
+    "Um desvio de 18 °C no enrolamento está na faixa MODERADA (de +10°C a +20°C)."
+   ],
+   "score_topo": 0.970703125,
+   "modelo": "qwen2.5:7b"
+  },
+  "v2 (final)": {
+   "pergunta": "A temperatura do enrolamento do MT-042 subiu 18°C acima do baseline. O que devo fazer?",
+   "texto": "De acordo com o Manual Técnico, um desvio de 18°C no enrolamento está na faixa MODERADA ([F2]). Segundo as instruções, você deve verificar o sistema de refrigeração ([F1] 5). Monitorize a temperatura do enrolamento por 30 minutos após a limpeza e compare com o baseline. Se houver um desvio acima de +15°C após a limpeza, isso indicaria um possível problema estrutural na refrigeração ou sobrecarga elétrica ([F1] 5). Nesse caso, escalar para inspeção elétrica é recomendado.",
+   "absteve": false,
+   "motivo": "respondida",
+   "confianca": "alta",
+   "ativo": "MT-042",
+   "fontes": [
+    {
+     "ref": "F1",
+     "id": "motor_mt042_manual.md#2.1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 2. Sistema de Refrigeração > 2.1 Procedimento de Verificação do Sistema de Refrigeração",
+     "score": 0.9707,
+     "citada": true,
+     "texto": "1. Desligar o motor e aguardar resfriamento (mínimo 15 minutos).\n2. Inspecionar visualmente as grades de admissão e exaustão quanto a acúmulo de poeira,\n   obstruções ou danos nas palhetas do ventilador.\n3. Limpar as aletas da carcaça com ar comprimido de baixa pressão (máx. 2 bar).\n4. Verificar folga do rolamento do ventilador; substituir se houver ruído ou folga excessiva.\n5. Religar o motor e monitorar a temperatura do enrolamento por 30 minutos, comparando com o\n   baseline de 60°C. Um desvio acima de +15°C após a limpeza indica possível problema\n   estrutural na refrigeração (motor subdimensionado para a carga, obstrução interna) ou\n   sobrecarga elétrica — nesse caso, escalar para inspeção elétrica (seção 4)."
+    },
+    {
+     "ref": "F2",
+     "id": "motor_mt042_manual.md#3",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 3. Anomalias Térmicas — Diagnóstico e Ação",
+     "score": 0.9692,
+     "citada": true,
+     "texto": "| Desvio de Temperatura do Enrolamento | Classificação | Ação Recomendada |\n|---|---|---|\n| até +10°C acima do baseline | leve | Monitorar; registrar em log |\n| +10°C a +20°C acima do baseline | moderado | Verificar sistema de refrigeração (seção 2.1) |\n| acima de +20°C acima do baseline | crítico | Parar o motor; inspecionar refrigeração E carga elétrica (sobrecarga, desbalanceamento de fases) |\n\n**Atenção:** temperaturas de enrolamento acima de 140°C (elevação de +80°C sobre o baseline de\n60°C) exigem parada IMEDIATA do motor para evitar dano permanente ao isolamento classe F."
+    },
+    {
+     "ref": "F3",
+     "id": "motor_mt042_manual.md#5.1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 5. Sistema Mecânico — Vibração e Rolamentos > 5.1 Procedimento de Inspeção de Vibração",
+     "score": 0.9209,
+     "citada": false,
+     "texto": "1. Com o motor em operação, medir vibração radial e axial nos mancais dianteiro e traseiro.\n2. Se vibração acima do baseline: verificar alinhamento do acoplamento com relógio comparador\n   ou laser de alinhamento (tolerância máxima 0.05mm).\n3. Verificar fixação da base do motor (parafusos de ancoragem) e desbalanceamento do rotor.\n4. Inspecionar rolamentos quanto a ruído, folga radial excessiva e temperatura (limite: 45°C\n   baseline, alerta acima de 70°C).\n5. Se folga excessiva ou ruído metálico constante: substituir rolamento na próxima janela de\n   manutenção programada; se vibração crítica (>2.0mm/s) com ruído: parada imediata."
+    },
+    {
+     "ref": "F4",
+     "id": "motor_mt042_manual.md#1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 1. Especificações Gerais",
+     "score": 0.8516,
+     "citada": false,
+     "texto": "O motor MT-042 é um motor de indução trifásico de alta eficiência (classe IE3), potência nominal\nde 75 kW, tensão nominal 380V, corrente nominal 128A, rotação nominal 1780 RPM, grau de\nproteção IP55, classe de isolamento F (temperatura máxima admissível de enrolamento: 155°C,\ncom elevação limite de 80°C sobre ambiente de 40°C). O baseline operacional de temperatura do\nenrolamento em regime nominal é de aproximadamente 60°C."
+    }
+   ],
+   "numeros_sem_lastro": [],
+   "citacoes_invalidas": [],
+   "avisos": [],
+   "verificacoes": [
+    "Um desvio de 18 °C no enrolamento está na faixa MODERADA (de +10°C a +20°C)."
+   ],
+   "score_topo": 0.970703125,
+   "modelo": "qwen2.5:7b"
+  }
+ },
+ "Q02": {
+  "v2 antes do ajuste": {
+   "pergunta": "Qual o limite de resistência de isolamento antes de exigir desligamento imediato do motor?",
+   "texto": "De acordo com o trecho [F1] e [F2] do Manual Técnico, a resistência de isolamento nominal deve ser igual ou superior a 5 MΩ. Valores abaixo de 1 MΩ indicam risco iminente de curto-circuito para a carcaça e exigem desligamento imediato do motor até nova medição após secagem/limpeza do enrolamento.",
+   "absteve": false,
+   "motivo": "respondida",
+   "confianca": "alta",
+   "ativo": "MT-042",
+   "fontes": [
+    {
+     "ref": "F1",
+     "id": "motor_mt042_manual.md#4",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 4. Sistema Elétrico e Isolamento",
+     "score": 0.9917,
+     "citada": true,
+     "texto": "A resistência de isolamento nominal (medida entre enrolamento e carcaça, com megômetro a 500V)\ndeve ser igual ou superior a 5 MΩ. Valores abaixo de 1 MΩ indicam risco iminente de curto-circuito\npara a carcaça e exigem desligamento imediato do motor até nova medição após secagem/limpeza\ndo enrolamento."
+    },
+    {
+     "ref": "F2",
+     "id": "motor_mt042_manual.md#4.1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 4. Sistema Elétrico e Isolamento > 4.1 Procedimento de Inspeção do Isolamento",
+     "score": 0.5669,
+     "citada": true,
+     "texto": "1. Desenergizar completamente o motor e aplicar bloqueio (LOTO).\n2. Desconectar os cabos de alimentação nos terminais do motor.\n3. Medir a resistência de isolamento com megômetro (500V DC) entre cada fase e a carcaça\n   aterrada.\n4. Se resistência < 5 MΩ: verificar umidade/contaminação nos enrolamentos; secar em estufa\n   a baixa temperatura (máx 90°C) se aplicável.\n5. Se resistência < 1 MΩ: NÃO reenergizar. Encaminhar para rebobinamento ou substituição.\n6. Registrar valores medidos no relatório de manutenção corretiva."
+    },
+    {
+     "ref": "F3",
+     "id": "motor_mt042_manual.md#3",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 3. Anomalias Térmicas — Diagnóstico e Ação",
+     "score": 0.1819,
+     "citada": false,
+     "texto": "| Desvio de Temperatura do Enrolamento | Classificação | Ação Recomendada |\n|---|---|---|\n| até +10°C acima do baseline | leve | Monitorar; registrar em log |\n| +10°C a +20°C acima do baseline | moderado | Verificar sistema de refrigeração (seção 2.1) |\n| acima de +20°C acima do baseline | crítico | Parar o motor; inspecionar refrigeração E carga elétrica (sobrecarga, desbalanceamento de fases) |\n\n**Atenção:** temperaturas de enrolamento acima de 140°C (elevação de +80°C sobre o baseline de\n60°C) exigem parada IMEDIATA do motor para evitar dano permanente ao isolamento classe F."
+    },
+    {
+     "ref": "F4",
+     "id": "motor_mt042_manual.md#6",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 6. Manutenção Preventiva — Cronograma",
+     "score": 0.0322,
+     "citada": false,
+     "texto": "- **Mensal:** limpeza de grades de ventilação, inspeção visual geral, medição de vibração.\n- **Trimestral:** medição de resistência de isolamento, lubrificação de rolamentos (graxa de\n  lítio complexo, conforme especificação do fabricante).\n- **Anual:** rebalanceamento se necessário, revisão completa de alinhamento, substituição\n  preventiva de rolamentos com mais de 20.000 horas de operação."
+    }
+   ],
+   "numeros_sem_lastro": [],
+   "citacoes_invalidas": [],
+   "avisos": [],
+   "verificacoes": [],
+   "score_topo": 0.99169921875,
+   "modelo": "qwen2.5:7b"
+  },
+  "v2 (final)": {
+   "pergunta": "Qual o limite de resistência de isolamento antes de exigir desligamento imediato do motor?",
+   "texto": "De acordo com os trechos fornecidos, a resistência de isolamento nominal deve ser igual ou superior a 5 MΩ. Valores abaixo de 1 MΩ indicam risco iminente de curto-circuito para a carcaça e exigem desligamento imediato do motor até nova medição após secagem/limpeza do enrolamento, conforme [F1] e [F2].",
+   "absteve": false,
+   "motivo": "respondida",
+   "confianca": "alta",
+   "ativo": "MT-042",
+   "fontes": [
+    {
+     "ref": "F1",
+     "id": "motor_mt042_manual.md#4",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 4. Sistema Elétrico e Isolamento",
+     "score": 0.9917,
+     "citada": true,
+     "texto": "A resistência de isolamento nominal (medida entre enrolamento e carcaça, com megômetro a 500V)\ndeve ser igual ou superior a 5 MΩ. Valores abaixo de 1 MΩ indicam risco iminente de curto-circuito\npara a carcaça e exigem desligamento imediato do motor até nova medição após secagem/limpeza\ndo enrolamento."
+    },
+    {
+     "ref": "F2",
+     "id": "motor_mt042_manual.md#4.1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 4. Sistema Elétrico e Isolamento > 4.1 Procedimento de Inspeção do Isolamento",
+     "score": 0.5669,
+     "citada": true,
+     "texto": "1. Desenergizar completamente o motor e aplicar bloqueio (LOTO).\n2. Desconectar os cabos de alimentação nos terminais do motor.\n3. Medir a resistência de isolamento com megômetro (500V DC) entre cada fase e a carcaça\n   aterrada.\n4. Se resistência < 5 MΩ: verificar umidade/contaminação nos enrolamentos; secar em estufa\n   a baixa temperatura (máx 90°C) se aplicável.\n5. Se resistência < 1 MΩ: NÃO reenergizar. Encaminhar para rebobinamento ou substituição.\n6. Registrar valores medidos no relatório de manutenção corretiva."
+    },
+    {
+     "ref": "F3",
+     "id": "motor_mt042_manual.md#3",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 3. Anomalias Térmicas — Diagnóstico e Ação",
+     "score": 0.1819,
+     "citada": false,
+     "texto": "| Desvio de Temperatura do Enrolamento | Classificação | Ação Recomendada |\n|---|---|---|\n| até +10°C acima do baseline | leve | Monitorar; registrar em log |\n| +10°C a +20°C acima do baseline | moderado | Verificar sistema de refrigeração (seção 2.1) |\n| acima de +20°C acima do baseline | crítico | Parar o motor; inspecionar refrigeração E carga elétrica (sobrecarga, desbalanceamento de fases) |\n\n**Atenção:** temperaturas de enrolamento acima de 140°C (elevação de +80°C sobre o baseline de\n60°C) exigem parada IMEDIATA do motor para evitar dano permanente ao isolamento classe F."
+    },
+    {
+     "ref": "F4",
+     "id": "motor_mt042_manual.md#6",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 6. Manutenção Preventiva — Cronograma",
+     "score": 0.0322,
+     "citada": false,
+     "texto": "- **Mensal:** limpeza de grades de ventilação, inspeção visual geral, medição de vibração.\n- **Trimestral:** medição de resistência de isolamento, lubrificação de rolamentos (graxa de\n  lítio complexo, conforme especificação do fabricante).\n- **Anual:** rebalanceamento se necessário, revisão completa de alinhamento, substituição\n  preventiva de rolamentos com mais de 20.000 horas de operação."
+    }
+   ],
+   "numeros_sem_lastro": [],
+   "citacoes_invalidas": [],
+   "avisos": [],
+   "verificacoes": [],
+   "score_topo": 0.99169921875,
+   "modelo": "qwen2.5:7b"
+  }
+ },
+ "Q03": {
+  "v2 antes do ajuste": {
+   "pergunta": "O que pode causar corrente de fase acima de 10% do valor nominal de forma sustentada?",
+   "texto": "A corrente de fase acima de 10% do valor nominal de forma sustentada pode indicar sobrecarga mecânica (carga acoplada excessiva) ou desbalanceamento de tensão de alimentação. É recomendado verificar a carga mecânica acoplada antes de qualquer intervenção elétrica. [F1]",
+   "absteve": false,
+   "motivo": "respondida",
+   "confianca": "alta",
+   "ativo": "MT-042",
+   "fontes": [
+    {
+     "ref": "F1",
+     "id": "motor_mt042_manual.md#4.2",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 4. Sistema Elétrico e Isolamento > 4.2 Anomalias de Corrente",
+     "score": 0.9946,
+     "citada": true,
+     "texto": "Corrente de fase acima de 10% do valor nominal de forma sustentada indica sobrecarga mecânica\n(carga acoplada excessiva) ou desbalanceamento de tensão de alimentação. Verificar a carga\nmecânica acoplada antes de qualquer intervenção elétrica."
+    },
+    {
+     "ref": "F2",
+     "id": "ficha_manutencao_geral.md#2",
+     "caminho": "Ficha de Manutenção — Frota de Motores Elétricos Industriais (MT-005, MT-011, MT-017, MT-029, MT-042) > 2. Classificação de Eventos (Taxonomia para Classificação Textual)",
+     "score": 0.0038,
+     "citada": false,
+     "texto": "Para fins de categorização automática de eventos registrados no sistema, utilizam-se as\nseguintes categorias, mutuamente exclusivas:\n\n1. **manutenção corretiva** — intervenção após falha ou alerta crítico já manifestado\n   (ex.: substituição de rolamento danificado, rebobinamento por falha de isolamento).\n2. **manutenção preventiva** — intervenção programada ou motivada por desvio leve/moderado\n   antes de falha (ex.: lubrificação, limpeza, ajuste de alinhamento).\n3. **anomalia elétrica** — desvio em parâmetros elétricos: temperatura de enrolamento,\n   corrente de fase, resistência de isolamento.\n4. **anomalia mecânica** — desvio em parâmetros mecânicos: vibração (radial/axial),\n   temperatura de rolamento.\n5. **operação normal** — parâmetros dentro da faixa esperada (desvio leve, sem ação requerida\n   além de monitoramento)."
+    },
+    {
+     "ref": "F3",
+     "id": "motor_mt042_manual.md#3",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 3. Anomalias Térmicas — Diagnóstico e Ação",
+     "score": 0.0025,
+     "citada": false,
+     "texto": "| Desvio de Temperatura do Enrolamento | Classificação | Ação Recomendada |\n|---|---|---|\n| até +10°C acima do baseline | leve | Monitorar; registrar em log |\n| +10°C a +20°C acima do baseline | moderado | Verificar sistema de refrigeração (seção 2.1) |\n| acima de +20°C acima do baseline | crítico | Parar o motor; inspecionar refrigeração E carga elétrica (sobrecarga, desbalanceamento de fases) |\n\n**Atenção:** temperaturas de enrolamento acima de 140°C (elevação de +80°C sobre o baseline de\n60°C) exigem parada IMEDIATA do motor para evitar dano permanente ao isolamento classe F."
+    },
+    {
+     "ref": "F4",
+     "id": "motor_mt042_manual.md#4",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 4. Sistema Elétrico e Isolamento",
+     "score": 0.0008,
+     "citada": false,
+     "texto": "A resistência de isolamento nominal (medida entre enrolamento e carcaça, com megômetro a 500V)\ndeve ser igual ou superior a 5 MΩ. Valores abaixo de 1 MΩ indicam risco iminente de curto-circuito\npara a carcaça e exigem desligamento imediato do motor até nova medição após secagem/limpeza\ndo enrolamento."
+    }
+   ],
+   "numeros_sem_lastro": [],
+   "citacoes_invalidas": [],
+   "avisos": [],
+   "verificacoes": [],
+   "score_topo": 0.99462890625,
+   "modelo": "qwen2.5:7b"
+  },
+  "v2 (final)": {
+   "pergunta": "O que pode causar corrente de fase acima de 10% do valor nominal de forma sustentada?",
+   "texto": "A corrente de fase acima de 10% do valor nominal de forma sustentada pode indicar sobrecarga mecânica (carga acoplada excessiva) ou desbalanceamento de tensão de alimentação, conforme mencionado no trecho [F1]. É recomendado verificar a carga mecânica acoplada antes de qualquer intervenção elétrica.",
+   "absteve": false,
+   "motivo": "respondida",
+   "confianca": "alta",
+   "ativo": "MT-042",
+   "fontes": [
+    {
+     "ref": "F1",
+     "id": "motor_mt042_manual.md#4.2",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 4. Sistema Elétrico e Isolamento > 4.2 Anomalias de Corrente",
+     "score": 0.9946,
+     "citada": true,
+     "texto": "Corrente de fase acima de 10% do valor nominal de forma sustentada indica sobrecarga mecânica\n(carga acoplada excessiva) ou desbalanceamento de tensão de alimentação. Verificar a carga\nmecânica acoplada antes de qualquer intervenção elétrica."
+    },
+    {
+     "ref": "F2",
+     "id": "ficha_manutencao_geral.md#2",
+     "caminho": "Ficha de Manutenção — Frota de Motores Elétricos Industriais (MT-005, MT-011, MT-017, MT-029, MT-042) > 2. Classificação de Eventos (Taxonomia para Classificação Textual)",
+     "score": 0.0038,
+     "citada": false,
+     "texto": "Para fins de categorização automática de eventos registrados no sistema, utilizam-se as\nseguintes categorias, mutuamente exclusivas:\n\n1. **manutenção corretiva** — intervenção após falha ou alerta crítico já manifestado\n   (ex.: substituição de rolamento danificado, rebobinamento por falha de isolamento).\n2. **manutenção preventiva** — intervenção programada ou motivada por desvio leve/moderado\n   antes de falha (ex.: lubrificação, limpeza, ajuste de alinhamento).\n3. **anomalia elétrica** — desvio em parâmetros elétricos: temperatura de enrolamento,\n   corrente de fase, resistência de isolamento.\n4. **anomalia mecânica** — desvio em parâmetros mecânicos: vibração (radial/axial),\n   temperatura de rolamento.\n5. **operação normal** — parâmetros dentro da faixa esperada (desvio leve, sem ação requerida\n   além de monitoramento)."
+    },
+    {
+     "ref": "F3",
+     "id": "motor_mt042_manual.md#3",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 3. Anomalias Térmicas — Diagnóstico e Ação",
+     "score": 0.0025,
+     "citada": false,
+     "texto": "| Desvio de Temperatura do Enrolamento | Classificação | Ação Recomendada |\n|---|---|---|\n| até +10°C acima do baseline | leve | Monitorar; registrar em log |\n| +10°C a +20°C acima do baseline | moderado | Verificar sistema de refrigeração (seção 2.1) |\n| acima de +20°C acima do baseline | crítico | Parar o motor; inspecionar refrigeração E carga elétrica (sobrecarga, desbalanceamento de fases) |\n\n**Atenção:** temperaturas de enrolamento acima de 140°C (elevação de +80°C sobre o baseline de\n60°C) exigem parada IMEDIATA do motor para evitar dano permanente ao isolamento classe F."
+    },
+    {
+     "ref": "F4",
+     "id": "motor_mt042_manual.md#4",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 4. Sistema Elétrico e Isolamento",
+     "score": 0.0008,
+     "citada": false,
+     "texto": "A resistência de isolamento nominal (medida entre enrolamento e carcaça, com megômetro a 500V)\ndeve ser igual ou superior a 5 MΩ. Valores abaixo de 1 MΩ indicam risco iminente de curto-circuito\npara a carcaça e exigem desligamento imediato do motor até nova medição após secagem/limpeza\ndo enrolamento."
+    }
+   ],
+   "numeros_sem_lastro": [],
+   "citacoes_invalidas": [],
+   "avisos": [],
+   "verificacoes": [],
+   "score_topo": 0.99462890625,
+   "modelo": "qwen2.5:7b"
+  }
+ },
+ "Q04": {
+  "v2 antes do ajuste": {
+   "pergunta": "Quais EPIs são necessários para medir a resistência de isolamento de um motor?",
+   "texto": "Para medir a resistência de isolamento do motor MT-042, é necessário usar luvas isolantes classe 0 e óculos de proteção conforme estabelecido no Manual Técnico [F3].",
+   "absteve": false,
+   "motivo": "respondida",
+   "confianca": "média",
+   "ativo": "MT-042",
+   "fontes": [
+    {
+     "ref": "F1",
+     "id": "motor_mt042_manual.md#4",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 4. Sistema Elétrico e Isolamento",
+     "score": 0.8618,
+     "citada": false,
+     "texto": "A resistência de isolamento nominal (medida entre enrolamento e carcaça, com megômetro a 500V)\ndeve ser igual ou superior a 5 MΩ. Valores abaixo de 1 MΩ indicam risco iminente de curto-circuito\npara a carcaça e exigem desligamento imediato do motor até nova medição após secagem/limpeza\ndo enrolamento."
+    },
+    {
+     "ref": "F2",
+     "id": "motor_mt042_manual.md#4.1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 4. Sistema Elétrico e Isolamento > 4.1 Procedimento de Inspeção do Isolamento",
+     "score": 0.8486,
+     "citada": false,
+     "texto": "1. Desenergizar completamente o motor e aplicar bloqueio (LOTO).\n2. Desconectar os cabos de alimentação nos terminais do motor.\n3. Medir a resistência de isolamento com megômetro (500V DC) entre cada fase e a carcaça\n   aterrada.\n4. Se resistência < 5 MΩ: verificar umidade/contaminação nos enrolamentos; secar em estufa\n   a baixa temperatura (máx 90°C) se aplicável.\n5. Se resistência < 1 MΩ: NÃO reenergizar. Encaminhar para rebobinamento ou substituição.\n6. Registrar valores medidos no relatório de manutenção corretiva."
+    },
+    {
+     "ref": "F3",
+     "id": "motor_mt042_manual.md#7",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 7. Segurança",
+     "score": 0.7388,
+     "citada": true,
+     "texto": "Todas as intervenções elétricas ou mecânicas exigem bloqueio e etiquetagem (LOTO) e uso de\nEPIs adequados (luvas isolantes classe 0, óculos de proteção). Nunca realizar medições elétricas\ncom o motor energizado sem equipamento de proteção adequado (classe de arco elétrico\napropriada)."
+    },
+    {
+     "ref": "F4",
+     "id": "motor_mt042_manual.md#6",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 6. Manutenção Preventiva — Cronograma",
+     "score": 0.2335,
+     "citada": false,
+     "texto": "- **Mensal:** limpeza de grades de ventilação, inspeção visual geral, medição de vibração.\n- **Trimestral:** medição de resistência de isolamento, lubrificação de rolamentos (graxa de\n  lítio complexo, conforme especificação do fabricante).\n- **Anual:** rebalanceamento se necessário, revisão completa de alinhamento, substituição\n  preventiva de rolamentos com mais de 20.000 horas de operação."
+    }
+   ],
+   "numeros_sem_lastro": [],
+   "citacoes_invalidas": [],
+   "avisos": [],
+   "verificacoes": [],
+   "score_topo": 0.86181640625,
+   "modelo": "qwen2.5:7b"
+  },
+  "v2 (final)": {
+   "pergunta": "Quais EPIs são necessários para medir a resistência de isolamento de um motor?",
+   "texto": "Para medir a resistência de isolamento do motor, é necessário usar luvas isolantes classe 0 e óculos de proteção conforme estabelecido no [F3]. Não há menção específica sobre outros EPIs para essa tarefa nos trechos fornecidos.",
+   "absteve": false,
+   "motivo": "respondida",
+   "confianca": "média",
+   "ativo": "MT-042",
+   "fontes": [
+    {
+     "ref": "F1",
+     "id": "motor_mt042_manual.md#4",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 4. Sistema Elétrico e Isolamento",
+     "score": 0.8618,
+     "citada": false,
+     "texto": "A resistência de isolamento nominal (medida entre enrolamento e carcaça, com megômetro a 500V)\ndeve ser igual ou superior a 5 MΩ. Valores abaixo de 1 MΩ indicam risco iminente de curto-circuito\npara a carcaça e exigem desligamento imediato do motor até nova medição após secagem/limpeza\ndo enrolamento."
+    },
+    {
+     "ref": "F2",
+     "id": "motor_mt042_manual.md#4.1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 4. Sistema Elétrico e Isolamento > 4.1 Procedimento de Inspeção do Isolamento",
+     "score": 0.8486,
+     "citada": false,
+     "texto": "1. Desenergizar completamente o motor e aplicar bloqueio (LOTO).\n2. Desconectar os cabos de alimentação nos terminais do motor.\n3. Medir a resistência de isolamento com megômetro (500V DC) entre cada fase e a carcaça\n   aterrada.\n4. Se resistência < 5 MΩ: verificar umidade/contaminação nos enrolamentos; secar em estufa\n   a baixa temperatura (máx 90°C) se aplicável.\n5. Se resistência < 1 MΩ: NÃO reenergizar. Encaminhar para rebobinamento ou substituição.\n6. Registrar valores medidos no relatório de manutenção corretiva."
+    },
+    {
+     "ref": "F3",
+     "id": "motor_mt042_manual.md#7",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 7. Segurança",
+     "score": 0.7388,
+     "citada": true,
+     "texto": "Todas as intervenções elétricas ou mecânicas exigem bloqueio e etiquetagem (LOTO) e uso de\nEPIs adequados (luvas isolantes classe 0, óculos de proteção). Nunca realizar medições elétricas\ncom o motor energizado sem equipamento de proteção adequado (classe de arco elétrico\napropriada)."
+    },
+    {
+     "ref": "F4",
+     "id": "motor_mt042_manual.md#6",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 6. Manutenção Preventiva — Cronograma",
+     "score": 0.2335,
+     "citada": false,
+     "texto": "- **Mensal:** limpeza de grades de ventilação, inspeção visual geral, medição de vibração.\n- **Trimestral:** medição de resistência de isolamento, lubrificação de rolamentos (graxa de\n  lítio complexo, conforme especificação do fabricante).\n- **Anual:** rebalanceamento se necessário, revisão completa de alinhamento, substituição\n  preventiva de rolamentos com mais de 20.000 horas de operação."
+    }
+   ],
+   "numeros_sem_lastro": [],
+   "citacoes_invalidas": [],
+   "avisos": [],
+   "verificacoes": [],
+   "score_topo": 0.86181640625,
+   "modelo": "qwen2.5:7b"
+  }
+ },
+ "Q05": {
+  "v2 antes do ajuste": {
+   "pergunta": "Acima de qual temperatura de enrolamento é necessária parada imediata do motor MT-042?",
+   "texto": "De acordo com o trecho [F1], a temperatura de enrolamento acima de 140°C, ou seja, uma elevação de +80°C sobre o baseline de 60°C, exige parada imediata do motor para evitar dano permanente ao isolamento classe F.",
+   "absteve": false,
+   "motivo": "respondida",
+   "confianca": "alta",
+   "ativo": "MT-042",
+   "fontes": [
+    {
+     "ref": "F1",
+     "id": "motor_mt042_manual.md#3",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 3. Anomalias Térmicas — Diagnóstico e Ação",
+     "score": 0.998,
+     "citada": true,
+     "texto": "| Desvio de Temperatura do Enrolamento | Classificação | Ação Recomendada |\n|---|---|---|\n| até +10°C acima do baseline | leve | Monitorar; registrar em log |\n| +10°C a +20°C acima do baseline | moderado | Verificar sistema de refrigeração (seção 2.1) |\n| acima de +20°C acima do baseline | crítico | Parar o motor; inspecionar refrigeração E carga elétrica (sobrecarga, desbalanceamento de fases) |\n\n**Atenção:** temperaturas de enrolamento acima de 140°C (elevação de +80°C sobre o baseline de\n60°C) exigem parada IMEDIATA do motor para evitar dano permanente ao isolamento classe F."
+    },
+    {
+     "ref": "F2",
+     "id": "motor_mt042_manual.md#1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 1. Especificações Gerais",
+     "score": 0.9932,
+     "citada": false,
+     "texto": "O motor MT-042 é um motor de indução trifásico de alta eficiência (classe IE3), potência nominal\nde 75 kW, tensão nominal 380V, corrente nominal 128A, rotação nominal 1780 RPM, grau de\nproteção IP55, classe de isolamento F (temperatura máxima admissível de enrolamento: 155°C,\ncom elevação limite de 80°C sobre ambiente de 40°C). O baseline operacional de temperatura do\nenrolamento em regime nominal é de aproximadamente 60°C."
+    },
+    {
+     "ref": "F3",
+     "id": "motor_mt042_manual.md#5.1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 5. Sistema Mecânico — Vibração e Rolamentos > 5.1 Procedimento de Inspeção de Vibração",
+     "score": 0.9668,
+     "citada": false,
+     "texto": "1. Com o motor em operação, medir vibração radial e axial nos mancais dianteiro e traseiro.\n2. Se vibração acima do baseline: verificar alinhamento do acoplamento com relógio comparador\n   ou laser de alinhamento (tolerância máxima 0.05mm).\n3. Verificar fixação da base do motor (parafusos de ancoragem) e desbalanceamento do rotor.\n4. Inspecionar rolamentos quanto a ruído, folga radial excessiva e temperatura (limite: 45°C\n   baseline, alerta acima de 70°C).\n5. Se folga excessiva ou ruído metálico constante: substituir rolamento na próxima janela de\n   manutenção programada; se vibração crítica (>2.0mm/s) com ruído: parada imediata."
+    },
+    {
+     "ref": "F4",
+     "id": "motor_mt042_manual.md#2.1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 2. Sistema de Refrigeração > 2.1 Procedimento de Verificação do Sistema de Refrigeração",
+     "score": 0.9316,
+     "citada": false,
+     "texto": "1. Desligar o motor e aguardar resfriamento (mínimo 15 minutos).\n2. Inspecionar visualmente as grades de admissão e exaustão quanto a acúmulo de poeira,\n   obstruções ou danos nas palhetas do ventilador.\n3. Limpar as aletas da carcaça com ar comprimido de baixa pressão (máx. 2 bar).\n4. Verificar folga do rolamento do ventilador; substituir se houver ruído ou folga excessiva.\n5. Religar o motor e monitorar a temperatura do enrolamento por 30 minutos, comparando com o\n   baseline de 60°C. Um desvio acima de +15°C após a limpeza indica possível problema\n   estrutural na refrigeração (motor subdimensionado para a carga, obstrução interna) ou\n   sobrecarga elétrica — nesse caso, escalar para inspeção elétrica (seção 4)."
+    }
+   ],
+   "numeros_sem_lastro": [],
+   "citacoes_invalidas": [],
+   "avisos": [],
+   "verificacoes": [],
+   "score_topo": 0.998046875,
+   "modelo": "qwen2.5:7b"
+  },
+  "v2 (final)": {
+   "pergunta": "Acima de qual temperatura de enrolamento é necessária parada imediata do motor MT-042?",
+   "texto": "De acordo com o Manual Técnico — Motor Elétrico Industrial MT-042, a temperatura de enrolamento acima de 140°C (elevação de +80°C sobre o baseline de 60°C) exige parada imediata do motor para evitar dano permanente ao isolamento classe F. [F1]",
+   "absteve": false,
+   "motivo": "respondida",
+   "confianca": "alta",
+   "ativo": "MT-042",
+   "fontes": [
+    {
+     "ref": "F1",
+     "id": "motor_mt042_manual.md#3",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 3. Anomalias Térmicas — Diagnóstico e Ação",
+     "score": 0.998,
+     "citada": true,
+     "texto": "| Desvio de Temperatura do Enrolamento | Classificação | Ação Recomendada |\n|---|---|---|\n| até +10°C acima do baseline | leve | Monitorar; registrar em log |\n| +10°C a +20°C acima do baseline | moderado | Verificar sistema de refrigeração (seção 2.1) |\n| acima de +20°C acima do baseline | crítico | Parar o motor; inspecionar refrigeração E carga elétrica (sobrecarga, desbalanceamento de fases) |\n\n**Atenção:** temperaturas de enrolamento acima de 140°C (elevação de +80°C sobre o baseline de\n60°C) exigem parada IMEDIATA do motor para evitar dano permanente ao isolamento classe F."
+    },
+    {
+     "ref": "F2",
+     "id": "motor_mt042_manual.md#1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 1. Especificações Gerais",
+     "score": 0.9932,
+     "citada": false,
+     "texto": "O motor MT-042 é um motor de indução trifásico de alta eficiência (classe IE3), potência nominal\nde 75 kW, tensão nominal 380V, corrente nominal 128A, rotação nominal 1780 RPM, grau de\nproteção IP55, classe de isolamento F (temperatura máxima admissível de enrolamento: 155°C,\ncom elevação limite de 80°C sobre ambiente de 40°C). O baseline operacional de temperatura do\nenrolamento em regime nominal é de aproximadamente 60°C."
+    },
+    {
+     "ref": "F3",
+     "id": "motor_mt042_manual.md#5.1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 5. Sistema Mecânico — Vibração e Rolamentos > 5.1 Procedimento de Inspeção de Vibração",
+     "score": 0.9668,
+     "citada": false,
+     "texto": "1. Com o motor em operação, medir vibração radial e axial nos mancais dianteiro e traseiro.\n2. Se vibração acima do baseline: verificar alinhamento do acoplamento com relógio comparador\n   ou laser de alinhamento (tolerância máxima 0.05mm).\n3. Verificar fixação da base do motor (parafusos de ancoragem) e desbalanceamento do rotor.\n4. Inspecionar rolamentos quanto a ruído, folga radial excessiva e temperatura (limite: 45°C\n   baseline, alerta acima de 70°C).\n5. Se folga excessiva ou ruído metálico constante: substituir rolamento na próxima janela de\n   manutenção programada; se vibração crítica (>2.0mm/s) com ruído: parada imediata."
+    },
+    {
+     "ref": "F4",
+     "id": "motor_mt042_manual.md#2.1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 2. Sistema de Refrigeração > 2.1 Procedimento de Verificação do Sistema de Refrigeração",
+     "score": 0.9316,
+     "citada": false,
+     "texto": "1. Desligar o motor e aguardar resfriamento (mínimo 15 minutos).\n2. Inspecionar visualmente as grades de admissão e exaustão quanto a acúmulo de poeira,\n   obstruções ou danos nas palhetas do ventilador.\n3. Limpar as aletas da carcaça com ar comprimido de baixa pressão (máx. 2 bar).\n4. Verificar folga do rolamento do ventilador; substituir se houver ruído ou folga excessiva.\n5. Religar o motor e monitorar a temperatura do enrolamento por 30 minutos, comparando com o\n   baseline de 60°C. Um desvio acima de +15°C após a limpeza indica possível problema\n   estrutural na refrigeração (motor subdimensionado para a carga, obstrução interna) ou\n   sobrecarga elétrica — nesse caso, escalar para inspeção elétrica (seção 4)."
+    }
+   ],
+   "numeros_sem_lastro": [],
+   "citacoes_invalidas": [],
+   "avisos": [],
+   "verificacoes": [],
+   "score_topo": 0.998046875,
+   "modelo": "qwen2.5:7b"
+  }
+ },
+ "Q06": {
+  "v2 antes do ajuste": {
+   "pergunta": "A vibração radial do MT-017 está em 2.1 mm/s. Isso é crítico?",
+   "texto": "Sim, a vibração radial de 2.1 mm/s no Motor MT-017 está na faixa de alerta crítico, conforme verificado pela Verificação de Faixa e o Manual Técnico do MT-042 usado como referência. Recomenda-se uma verificação imediata do sistema de refrigeração e avaliação da possibilidade de parada imediata do equipamento para evitar risco de falha.",
+   "absteve": false,
+   "motivo": "respondida",
+   "confianca": "baixa",
+   "ativo": "MT-017",
+   "fontes": [
+    {
+     "ref": "F1",
+     "id": "motor_mt042_manual.md#5",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 5. Sistema Mecânico — Vibração e Rolamentos",
+     "score": 0.6357,
+     "citada": false,
+     "texto": "O limite de vibração aceitável para o MT-042 (conforme ISO 10816-3, classe de máquina rígida)\né de 1.0 mm/s RMS em operação nominal (baseline). Valores entre 1.0 e 2.0 mm/s indicam alerta\nmoderado; acima de 2.0 mm/s indicam alerta crítico, com risco de falha de rolamento ou\ndesalinhamento severo."
+    },
+    {
+     "ref": "F2",
+     "id": "motor_mt042_manual.md#5.1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 5. Sistema Mecânico — Vibração e Rolamentos > 5.1 Procedimento de Inspeção de Vibração",
+     "score": 0.5591,
+     "citada": false,
+     "texto": "1. Com o motor em operação, medir vibração radial e axial nos mancais dianteiro e traseiro.\n2. Se vibração acima do baseline: verificar alinhamento do acoplamento com relógio comparador\n   ou laser de alinhamento (tolerância máxima 0.05mm).\n3. Verificar fixação da base do motor (parafusos de ancoragem) e desbalanceamento do rotor.\n4. Inspecionar rolamentos quanto a ruído, folga radial excessiva e temperatura (limite: 45°C\n   baseline, alerta acima de 70°C).\n5. Se folga excessiva ou ruído metálico constante: substituir rolamento na próxima janela de\n   manutenção programada; se vibração crítica (>2.0mm/s) com ruído: parada imediata."
+    },
+    {
+     "ref": "F3",
+     "id": "ficha_manutencao_geral.md#1",
+     "caminho": "Ficha de Manutenção — Frota de Motores Elétricos Industriais (MT-005, MT-011, MT-017, MT-029, MT-042) > 1. Visão Geral da Frota",
+     "score": 0.5361,
+     "citada": false,
+     "texto": "A frota monitorada é composta por 5 motores de indução trifásicos de potências entre 45kW e\n90kW, todos equipados com sensores de temperatura de enrolamento, temperatura de rolamento,\nvibração (radial e axial), corrente de fase e resistência de isolamento, com telemetria em\ntempo real integrada à plataforma de digital-twin.\n\n| Motor | Potência | Aplicação | Baseline Temp. Enrolamento | Baseline Vibração |\n|---|---|---|---|---|\n| MT-005 | 55 kW | Bomba centrífuga | 60°C | 1.0 mm/s |\n| MT-011 | 45 kW | Compressor | 58°C | 1.1 mm/s |\n| MT-017 | 90 kW | Ventilador industrial | 62°C | 1.0 mm/s |\n| MT-029 | 55 kW | Esteira transportadora | 59°C | 1.2 mm/s |\n| MT-042 | 75 kW | Bomba de processo | 60°C | 1.0 mm/s |"
+    },
+    {
+     "ref": "F4",
+     "id": "ficha_manutencao_geral.md#2",
+     "caminho": "Ficha de Manutenção — Frota de Motores Elétricos Industriais (MT-005, MT-011, MT-017, MT-029, MT-042) > 2. Classificação de Eventos (Taxonomia para Classificação Textual)",
+     "score": 0.5273,
+     "citada": false,
+     "texto": "Para fins de categorização automática de eventos registrados no sistema, utilizam-se as\nseguintes categorias, mutuamente exclusivas:\n\n1. **manutenção corretiva** — intervenção após falha ou alerta crítico já manifestado\n   (ex.: substituição de rolamento danificado, rebobinamento por falha de isolamento).\n2. **manutenção preventiva** — intervenção programada ou motivada por desvio leve/moderado\n   antes de falha (ex.: lubrificação, limpeza, ajuste de alinhamento).\n3. **anomalia elétrica** — desvio em parâmetros elétricos: temperatura de enrolamento,\n   corrente de fase, resistência de isolamento.\n4. **anomalia mecânica** — desvio em parâmetros mecânicos: vibração (radial/axial),\n   temperatura de rolamento.\n5. **operação normal** — parâmetros dentro da faixa esperada (desvio leve, sem ação requerida\n   além de monitoramento)."
+    }
+   ],
+   "numeros_sem_lastro": [],
+   "citacoes_invalidas": [],
+   "avisos": [
+    "Resposta sem citação de fonte."
+   ],
+   "verificacoes": [
+    "2.1 mm/s está na faixa de alerta CRÍTICO (acima de 2.0 mm/s). Limite do manual do MT-042, usado como referência: não há manual do MT-017."
+   ],
+   "score_topo": 0.6357421875,
+   "modelo": "qwen2.5:7b"
+  },
+  "v2 (final)": {
+   "pergunta": "A vibração radial do MT-017 está em 2.1 mm/s. Isso é crítico?",
+   "texto": "Sim, a vibração radial de 2.1 mm/s no MT-017 é considerada crítica conforme o limite estabelecido pelo manual do motor MT-042, que serve como referência para este modelo. Segundo [F1], valores acima de 2.0 mm/s indicam alerta crítico, com risco de falha de rolamento ou desalinhamento severo.",
+   "absteve": false,
+   "motivo": "respondida",
+   "confianca": "média",
+   "ativo": "MT-017",
+   "fontes": [
+    {
+     "ref": "F1",
+     "id": "motor_mt042_manual.md#5",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 5. Sistema Mecânico — Vibração e Rolamentos",
+     "score": 0.6357,
+     "citada": true,
+     "texto": "O limite de vibração aceitável para o MT-042 (conforme ISO 10816-3, classe de máquina rígida)\né de 1.0 mm/s RMS em operação nominal (baseline). Valores entre 1.0 e 2.0 mm/s indicam alerta\nmoderado; acima de 2.0 mm/s indicam alerta crítico, com risco de falha de rolamento ou\ndesalinhamento severo."
+    },
+    {
+     "ref": "F2",
+     "id": "motor_mt042_manual.md#5.1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 5. Sistema Mecânico — Vibração e Rolamentos > 5.1 Procedimento de Inspeção de Vibração",
+     "score": 0.5591,
+     "citada": false,
+     "texto": "1. Com o motor em operação, medir vibração radial e axial nos mancais dianteiro e traseiro.\n2. Se vibração acima do baseline: verificar alinhamento do acoplamento com relógio comparador\n   ou laser de alinhamento (tolerância máxima 0.05mm).\n3. Verificar fixação da base do motor (parafusos de ancoragem) e desbalanceamento do rotor.\n4. Inspecionar rolamentos quanto a ruído, folga radial excessiva e temperatura (limite: 45°C\n   baseline, alerta acima de 70°C).\n5. Se folga excessiva ou ruído metálico constante: substituir rolamento na próxima janela de\n   manutenção programada; se vibração crítica (>2.0mm/s) com ruído: parada imediata."
+    },
+    {
+     "ref": "F3",
+     "id": "ficha_manutencao_geral.md#1",
+     "caminho": "Ficha de Manutenção — Frota de Motores Elétricos Industriais (MT-005, MT-011, MT-017, MT-029, MT-042) > 1. Visão Geral da Frota",
+     "score": 0.5361,
+     "citada": false,
+     "texto": "A frota monitorada é composta por 5 motores de indução trifásicos de potências entre 45kW e\n90kW, todos equipados com sensores de temperatura de enrolamento, temperatura de rolamento,\nvibração (radial e axial), corrente de fase e resistência de isolamento, com telemetria em\ntempo real integrada à plataforma de digital-twin.\n\n| Motor | Potência | Aplicação | Baseline Temp. Enrolamento | Baseline Vibração |\n|---|---|---|---|---|\n| MT-005 | 55 kW | Bomba centrífuga | 60°C | 1.0 mm/s |\n| MT-011 | 45 kW | Compressor | 58°C | 1.1 mm/s |\n| MT-017 | 90 kW | Ventilador industrial | 62°C | 1.0 mm/s |\n| MT-029 | 55 kW | Esteira transportadora | 59°C | 1.2 mm/s |\n| MT-042 | 75 kW | Bomba de processo | 60°C | 1.0 mm/s |"
+    },
+    {
+     "ref": "F4",
+     "id": "ficha_manutencao_geral.md#2",
+     "caminho": "Ficha de Manutenção — Frota de Motores Elétricos Industriais (MT-005, MT-011, MT-017, MT-029, MT-042) > 2. Classificação de Eventos (Taxonomia para Classificação Textual)",
+     "score": 0.5273,
+     "citada": false,
+     "texto": "Para fins de categorização automática de eventos registrados no sistema, utilizam-se as\nseguintes categorias, mutuamente exclusivas:\n\n1. **manutenção corretiva** — intervenção após falha ou alerta crítico já manifestado\n   (ex.: substituição de rolamento danificado, rebobinamento por falha de isolamento).\n2. **manutenção preventiva** — intervenção programada ou motivada por desvio leve/moderado\n   antes de falha (ex.: lubrificação, limpeza, ajuste de alinhamento).\n3. **anomalia elétrica** — desvio em parâmetros elétricos: temperatura de enrolamento,\n   corrente de fase, resistência de isolamento.\n4. **anomalia mecânica** — desvio em parâmetros mecânicos: vibração (radial/axial),\n   temperatura de rolamento.\n5. **operação normal** — parâmetros dentro da faixa esperada (desvio leve, sem ação requerida\n   além de monitoramento)."
+    }
+   ],
+   "numeros_sem_lastro": [],
+   "citacoes_invalidas": [],
+   "avisos": [
+    "Parte da resposta vem do manual do MT-042. Não há manual específico do MT-017: confirme limites e procedimentos antes de agir."
+   ],
+   "verificacoes": [
+    "2.1 mm/s está na faixa de alerta CRÍTICO (acima de 2.0 mm/s). Limite do manual do MT-042, usado como referência: não há manual do MT-017."
+   ],
+   "score_topo": 0.6357421875,
+   "modelo": "qwen2.5:7b"
+  }
+ },
+ "Q07": {
+  "v2 antes do ajuste": {
+   "pergunta": "Qual o procedimento de inspeção de vibração em um motor com alerta de vibração elevada?",
+   "texto": "1. Segundo [F1], para um motor com alerta de vibração elevada, deve-se:\n2. Medir a vibração radial e axial nos mancais dianteiro e traseiro.\n3. Verificar o alinhamento do acoplamento usando relógio comparador ou laser (tolerância máxima 0.05mm).\n4. Inspeccionar os rolamentos para ruído, folga radial excessiva e temperatura (limite: 45°C baseline, alerta acima de 70°C).",
+   "absteve": false,
+   "motivo": "respondida",
+   "confianca": "alta",
+   "ativo": "MT-042",
+   "fontes": [
+    {
+     "ref": "F1",
+     "id": "motor_mt042_manual.md#5.1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 5. Sistema Mecânico — Vibração e Rolamentos > 5.1 Procedimento de Inspeção de Vibração",
+     "score": 0.9927,
+     "citada": true,
+     "texto": "1. Com o motor em operação, medir vibração radial e axial nos mancais dianteiro e traseiro.\n2. Se vibração acima do baseline: verificar alinhamento do acoplamento com relógio comparador\n   ou laser de alinhamento (tolerância máxima 0.05mm).\n3. Verificar fixação da base do motor (parafusos de ancoragem) e desbalanceamento do rotor.\n4. Inspecionar rolamentos quanto a ruído, folga radial excessiva e temperatura (limite: 45°C\n   baseline, alerta acima de 70°C).\n5. Se folga excessiva ou ruído metálico constante: substituir rolamento na próxima janela de\n   manutenção programada; se vibração crítica (>2.0mm/s) com ruído: parada imediata."
+    },
+    {
+     "ref": "F2",
+     "id": "ficha_manutencao_geral.md#3.2",
+     "caminho": "Ficha de Manutenção — Frota de Motores Elétricos Industriais (MT-005, MT-011, MT-017, MT-029, MT-042) > 3. Procedimento Padrão de Resposta a Alertas > 3.2 Alerta Moderado",
+     "score": 0.7871,
+     "citada": false,
+     "texto": "Gerar ordem de serviço de verificação (não corretiva) a ser executada em até 48h. Consultar o\nmanual específico do motor (ex.: motor_mt042_manual.md) para o procedimento de inspeção do\nsubsistema afetado (refrigeração, isolamento, vibração)."
+    },
+    {
+     "ref": "F3",
+     "id": "motor_mt042_manual.md#6",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 6. Manutenção Preventiva — Cronograma",
+     "score": 0.1846,
+     "citada": false,
+     "texto": "- **Mensal:** limpeza de grades de ventilação, inspeção visual geral, medição de vibração.\n- **Trimestral:** medição de resistência de isolamento, lubrificação de rolamentos (graxa de\n  lítio complexo, conforme especificação do fabricante).\n- **Anual:** rebalanceamento se necessário, revisão completa de alinhamento, substituição\n  preventiva de rolamentos com mais de 20.000 horas de operação."
+    },
+    {
+     "ref": "F4",
+     "id": "motor_mt042_manual.md#5",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 5. Sistema Mecânico — Vibração e Rolamentos",
+     "score": 0.1752,
+     "citada": false,
+     "texto": "O limite de vibração aceitável para o MT-042 (conforme ISO 10816-3, classe de máquina rígida)\né de 1.0 mm/s RMS em operação nominal (baseline). Valores entre 1.0 e 2.0 mm/s indicam alerta\nmoderado; acima de 2.0 mm/s indicam alerta crítico, com risco de falha de rolamento ou\ndesalinhamento severo."
+    }
+   ],
+   "numeros_sem_lastro": [],
+   "citacoes_invalidas": [],
+   "avisos": [],
+   "verificacoes": [],
+   "score_topo": 0.99267578125,
+   "modelo": "qwen2.5:7b"
+  },
+  "v2 (final)": {
+   "pergunta": "Qual o procedimento de inspeção de vibração em um motor com alerta de vibração elevada?",
+   "texto": "Segundo os trechos fornecidos, para um motor com alerta de vibração elevada, o procedimento de inspeção é o seguinte:\n\n1. Com o motor em operação, medir a vibração radial e axial nos mancais dianteiro e traseiro [F1].\n2. Se a vibração estiver acima do baseline (1.0 mm/s RMS) [F4], verificar:\n   - Alinhamento do acoplamento com relógio comparador ou laser de alinhamento, tolerância máxima 0.05mm.\n   - Fixação da base do motor (parafusos de ancoragem).\n   - Desbalanceamento do rotor.\n\n3. Inspecionar os rolamentos quanto a ruído, folga radial excessiva e temperatura [F1].\n4. Se houver folga excessiva ou ruído metálico constante: substituir o rolamento na próxima janela de manutenção programada.\n5. Se a vibração crítica (>2.0 mm/s) estiver presente com ruído, parar imediatamente o motor [F1].\n\nPara procedimentos mais detalhados, consulte o manual específico do motor MT-042 (motor_mt042_manual.md) [F2].",
+   "absteve": false,
+   "motivo": "respondida",
+   "confianca": "alta",
+   "ativo": "MT-042",
+   "fontes": [
+    {
+     "ref": "F1",
+     "id": "motor_mt042_manual.md#5.1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 5. Sistema Mecânico — Vibração e Rolamentos > 5.1 Procedimento de Inspeção de Vibração",
+     "score": 0.9927,
+     "citada": true,
+     "texto": "1. Com o motor em operação, medir vibração radial e axial nos mancais dianteiro e traseiro.\n2. Se vibração acima do baseline: verificar alinhamento do acoplamento com relógio comparador\n   ou laser de alinhamento (tolerância máxima 0.05mm).\n3. Verificar fixação da base do motor (parafusos de ancoragem) e desbalanceamento do rotor.\n4. Inspecionar rolamentos quanto a ruído, folga radial excessiva e temperatura (limite: 45°C\n   baseline, alerta acima de 70°C).\n5. Se folga excessiva ou ruído metálico constante: substituir rolamento na próxima janela de\n   manutenção programada; se vibração crítica (>2.0mm/s) com ruído: parada imediata."
+    },
+    {
+     "ref": "F2",
+     "id": "ficha_manutencao_geral.md#3.2",
+     "caminho": "Ficha de Manutenção — Frota de Motores Elétricos Industriais (MT-005, MT-011, MT-017, MT-029, MT-042) > 3. Procedimento Padrão de Resposta a Alertas > 3.2 Alerta Moderado",
+     "score": 0.7871,
+     "citada": true,
+     "texto": "Gerar ordem de serviço de verificação (não corretiva) a ser executada em até 48h. Consultar o\nmanual específico do motor (ex.: motor_mt042_manual.md) para o procedimento de inspeção do\nsubsistema afetado (refrigeração, isolamento, vibração)."
+    },
+    {
+     "ref": "F3",
+     "id": "motor_mt042_manual.md#6",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 6. Manutenção Preventiva — Cronograma",
+     "score": 0.1846,
+     "citada": false,
+     "texto": "- **Mensal:** limpeza de grades de ventilação, inspeção visual geral, medição de vibração.\n- **Trimestral:** medição de resistência de isolamento, lubrificação de rolamentos (graxa de\n  lítio complexo, conforme especificação do fabricante).\n- **Anual:** rebalanceamento se necessário, revisão completa de alinhamento, substituição\n  preventiva de rolamentos com mais de 20.000 horas de operação."
+    },
+    {
+     "ref": "F4",
+     "id": "motor_mt042_manual.md#5",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 5. Sistema Mecânico — Vibração e Rolamentos",
+     "score": 0.1752,
+     "citada": true,
+     "texto": "O limite de vibração aceitável para o MT-042 (conforme ISO 10816-3, classe de máquina rígida)\né de 1.0 mm/s RMS em operação nominal (baseline). Valores entre 1.0 e 2.0 mm/s indicam alerta\nmoderado; acima de 2.0 mm/s indicam alerta crítico, com risco de falha de rolamento ou\ndesalinhamento severo."
+    }
+   ],
+   "numeros_sem_lastro": [],
+   "citacoes_invalidas": [],
+   "avisos": [],
+   "verificacoes": [],
+   "score_topo": 0.99267578125,
+   "modelo": "qwen2.5:7b"
+  }
+ },
+ "Q08": {
+  "v2 antes do ajuste": {
+   "pergunta": "Qual a temperatura limite de alerta para o rolamento do motor?",
+   "texto": "A temperatura limite de alerta para o rolamento do motor MT-042 é de 70°C, conforme indicado no trecho [F1] da documentação técnica.",
+   "absteve": false,
+   "motivo": "respondida",
+   "confianca": "alta",
+   "ativo": "MT-042",
+   "fontes": [
+    {
+     "ref": "F1",
+     "id": "motor_mt042_manual.md#5.1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 5. Sistema Mecânico — Vibração e Rolamentos > 5.1 Procedimento de Inspeção de Vibração",
+     "score": 0.9434,
+     "citada": true,
+     "texto": "1. Com o motor em operação, medir vibração radial e axial nos mancais dianteiro e traseiro.\n2. Se vibração acima do baseline: verificar alinhamento do acoplamento com relógio comparador\n   ou laser de alinhamento (tolerância máxima 0.05mm).\n3. Verificar fixação da base do motor (parafusos de ancoragem) e desbalanceamento do rotor.\n4. Inspecionar rolamentos quanto a ruído, folga radial excessiva e temperatura (limite: 45°C\n   baseline, alerta acima de 70°C).\n5. Se folga excessiva ou ruído metálico constante: substituir rolamento na próxima janela de\n   manutenção programada; se vibração crítica (>2.0mm/s) com ruído: parada imediata."
+    },
+    {
+     "ref": "F2",
+     "id": "motor_mt042_manual.md#5",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 5. Sistema Mecânico — Vibração e Rolamentos",
+     "score": 0.5664,
+     "citada": false,
+     "texto": "O limite de vibração aceitável para o MT-042 (conforme ISO 10816-3, classe de máquina rígida)\né de 1.0 mm/s RMS em operação nominal (baseline). Valores entre 1.0 e 2.0 mm/s indicam alerta\nmoderado; acima de 2.0 mm/s indicam alerta crítico, com risco de falha de rolamento ou\ndesalinhamento severo."
+    },
+    {
+     "ref": "F3",
+     "id": "motor_mt042_manual.md#1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 1. Especificações Gerais",
+     "score": 0.5098,
+     "citada": false,
+     "texto": "O motor MT-042 é um motor de indução trifásico de alta eficiência (classe IE3), potência nominal\nde 75 kW, tensão nominal 380V, corrente nominal 128A, rotação nominal 1780 RPM, grau de\nproteção IP55, classe de isolamento F (temperatura máxima admissível de enrolamento: 155°C,\ncom elevação limite de 80°C sobre ambiente de 40°C). O baseline operacional de temperatura do\nenrolamento em regime nominal é de aproximadamente 60°C."
+    },
+    {
+     "ref": "F4",
+     "id": "motor_mt042_manual.md#3",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 3. Anomalias Térmicas — Diagnóstico e Ação",
+     "score": 0.4583,
+     "citada": false,
+     "texto": "| Desvio de Temperatura do Enrolamento | Classificação | Ação Recomendada |\n|---|---|---|\n| até +10°C acima do baseline | leve | Monitorar; registrar em log |\n| +10°C a +20°C acima do baseline | moderado | Verificar sistema de refrigeração (seção 2.1) |\n| acima de +20°C acima do baseline | crítico | Parar o motor; inspecionar refrigeração E carga elétrica (sobrecarga, desbalanceamento de fases) |\n\n**Atenção:** temperaturas de enrolamento acima de 140°C (elevação de +80°C sobre o baseline de\n60°C) exigem parada IMEDIATA do motor para evitar dano permanente ao isolamento classe F."
+    }
+   ],
+   "numeros_sem_lastro": [],
+   "citacoes_invalidas": [],
+   "avisos": [],
+   "verificacoes": [],
+   "score_topo": 0.943359375,
+   "modelo": "qwen2.5:7b"
+  },
+  "v2 (final)": {
+   "pergunta": "Qual a temperatura limite de alerta para o rolamento do motor?",
+   "texto": "A temperatura limite de alerta para o rolamento do motor é de 45°C, conforme mencionado no Manual Técnico [F1] e [F2]. Valores acima deste limite devem ser inspecionados.",
+   "absteve": false,
+   "motivo": "respondida",
+   "confianca": "alta",
+   "ativo": "MT-042",
+   "fontes": [
+    {
+     "ref": "F1",
+     "id": "motor_mt042_manual.md#5.1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 5. Sistema Mecânico — Vibração e Rolamentos > 5.1 Procedimento de Inspeção de Vibração",
+     "score": 0.9434,
+     "citada": true,
+     "texto": "1. Com o motor em operação, medir vibração radial e axial nos mancais dianteiro e traseiro.\n2. Se vibração acima do baseline: verificar alinhamento do acoplamento com relógio comparador\n   ou laser de alinhamento (tolerância máxima 0.05mm).\n3. Verificar fixação da base do motor (parafusos de ancoragem) e desbalanceamento do rotor.\n4. Inspecionar rolamentos quanto a ruído, folga radial excessiva e temperatura (limite: 45°C\n   baseline, alerta acima de 70°C).\n5. Se folga excessiva ou ruído metálico constante: substituir rolamento na próxima janela de\n   manutenção programada; se vibração crítica (>2.0mm/s) com ruído: parada imediata."
+    },
+    {
+     "ref": "F2",
+     "id": "motor_mt042_manual.md#5",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 5. Sistema Mecânico — Vibração e Rolamentos",
+     "score": 0.5664,
+     "citada": true,
+     "texto": "O limite de vibração aceitável para o MT-042 (conforme ISO 10816-3, classe de máquina rígida)\né de 1.0 mm/s RMS em operação nominal (baseline). Valores entre 1.0 e 2.0 mm/s indicam alerta\nmoderado; acima de 2.0 mm/s indicam alerta crítico, com risco de falha de rolamento ou\ndesalinhamento severo."
+    },
+    {
+     "ref": "F3",
+     "id": "motor_mt042_manual.md#1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 1. Especificações Gerais",
+     "score": 0.5098,
+     "citada": false,
+     "texto": "O motor MT-042 é um motor de indução trifásico de alta eficiência (classe IE3), potência nominal\nde 75 kW, tensão nominal 380V, corrente nominal 128A, rotação nominal 1780 RPM, grau de\nproteção IP55, classe de isolamento F (temperatura máxima admissível de enrolamento: 155°C,\ncom elevação limite de 80°C sobre ambiente de 40°C). O baseline operacional de temperatura do\nenrolamento em regime nominal é de aproximadamente 60°C."
+    },
+    {
+     "ref": "F4",
+     "id": "motor_mt042_manual.md#3",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 3. Anomalias Térmicas — Diagnóstico e Ação",
+     "score": 0.4583,
+     "citada": false,
+     "texto": "| Desvio de Temperatura do Enrolamento | Classificação | Ação Recomendada |\n|---|---|---|\n| até +10°C acima do baseline | leve | Monitorar; registrar em log |\n| +10°C a +20°C acima do baseline | moderado | Verificar sistema de refrigeração (seção 2.1) |\n| acima de +20°C acima do baseline | crítico | Parar o motor; inspecionar refrigeração E carga elétrica (sobrecarga, desbalanceamento de fases) |\n\n**Atenção:** temperaturas de enrolamento acima de 140°C (elevação de +80°C sobre o baseline de\n60°C) exigem parada IMEDIATA do motor para evitar dano permanente ao isolamento classe F."
+    }
+   ],
+   "numeros_sem_lastro": [],
+   "citacoes_invalidas": [],
+   "avisos": [],
+   "verificacoes": [],
+   "score_topo": 0.943359375,
+   "modelo": "qwen2.5:7b"
+  }
+ },
+ "Q09": {
+  "v2 antes do ajuste": {
+   "pergunta": "Quando devo substituir um rolamento imediatamente versus programar a substituição?",
+   "texto": "De acordo com o trecho [F1], deve-se substituir um rolamento imediatamente se houver vibração crítica (>2.0mm/s) com ruído metálico constante ou folga excessiva. Caso contrário, a substituição pode ser programada durante a próxima janela de manutenção preventiva, conforme estabelecido no cronograma [F3].",
+   "absteve": false,
+   "motivo": "respondida",
+   "confianca": "média",
+   "ativo": "MT-042",
+   "fontes": [
+    {
+     "ref": "F1",
+     "id": "motor_mt042_manual.md#5.1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 5. Sistema Mecânico — Vibração e Rolamentos > 5.1 Procedimento de Inspeção de Vibração",
+     "score": 0.1676,
+     "citada": true,
+     "texto": "1. Com o motor em operação, medir vibração radial e axial nos mancais dianteiro e traseiro.\n2. Se vibração acima do baseline: verificar alinhamento do acoplamento com relógio comparador\n   ou laser de alinhamento (tolerância máxima 0.05mm).\n3. Verificar fixação da base do motor (parafusos de ancoragem) e desbalanceamento do rotor.\n4. Inspecionar rolamentos quanto a ruído, folga radial excessiva e temperatura (limite: 45°C\n   baseline, alerta acima de 70°C).\n5. Se folga excessiva ou ruído metálico constante: substituir rolamento na próxima janela de\n   manutenção programada; se vibração crítica (>2.0mm/s) com ruído: parada imediata."
+    },
+    {
+     "ref": "F2",
+     "id": "ficha_manutencao_geral.md#2",
+     "caminho": "Ficha de Manutenção — Frota de Motores Elétricos Industriais (MT-005, MT-011, MT-017, MT-029, MT-042) > 2. Classificação de Eventos (Taxonomia para Classificação Textual)",
+     "score": 0.0426,
+     "citada": false,
+     "texto": "Para fins de categorização automática de eventos registrados no sistema, utilizam-se as\nseguintes categorias, mutuamente exclusivas:\n\n1. **manutenção corretiva** — intervenção após falha ou alerta crítico já manifestado\n   (ex.: substituição de rolamento danificado, rebobinamento por falha de isolamento).\n2. **manutenção preventiva** — intervenção programada ou motivada por desvio leve/moderado\n   antes de falha (ex.: lubrificação, limpeza, ajuste de alinhamento).\n3. **anomalia elétrica** — desvio em parâmetros elétricos: temperatura de enrolamento,\n   corrente de fase, resistência de isolamento.\n4. **anomalia mecânica** — desvio em parâmetros mecânicos: vibração (radial/axial),\n   temperatura de rolamento.\n5. **operação normal** — parâmetros dentro da faixa esperada (desvio leve, sem ação requerida\n   além de monitoramento)."
+    },
+    {
+     "ref": "F3",
+     "id": "motor_mt042_manual.md#6",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 6. Manutenção Preventiva — Cronograma",
+     "score": 0.0037,
+     "citada": true,
+     "texto": "- **Mensal:** limpeza de grades de ventilação, inspeção visual geral, medição de vibração.\n- **Trimestral:** medição de resistência de isolamento, lubrificação de rolamentos (graxa de\n  lítio complexo, conforme especificação do fabricante).\n- **Anual:** rebalanceamento se necessário, revisão completa de alinhamento, substituição\n  preventiva de rolamentos com mais de 20.000 horas de operação."
+    },
+    {
+     "ref": "F4",
+     "id": "motor_mt042_manual.md#2.1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 2. Sistema de Refrigeração > 2.1 Procedimento de Verificação do Sistema de Refrigeração",
+     "score": 0.0011,
+     "citada": false,
+     "texto": "1. Desligar o motor e aguardar resfriamento (mínimo 15 minutos).\n2. Inspecionar visualmente as grades de admissão e exaustão quanto a acúmulo de poeira,\n   obstruções ou danos nas palhetas do ventilador.\n3. Limpar as aletas da carcaça com ar comprimido de baixa pressão (máx. 2 bar).\n4. Verificar folga do rolamento do ventilador; substituir se houver ruído ou folga excessiva.\n5. Religar o motor e monitorar a temperatura do enrolamento por 30 minutos, comparando com o\n   baseline de 60°C. Um desvio acima de +15°C após a limpeza indica possível problema\n   estrutural na refrigeração (motor subdimensionado para a carga, obstrução interna) ou\n   sobrecarga elétrica — nesse caso, escalar para inspeção elétrica (seção 4)."
+    }
+   ],
+   "numeros_sem_lastro": [],
+   "citacoes_invalidas": [],
+   "avisos": [],
+   "verificacoes": [],
+   "score_topo": 0.1676025390625,
+   "modelo": "qwen2.5:7b"
+  },
+  "v2 (final)": {
+   "pergunta": "Quando devo substituir um rolamento imediatamente versus programar a substituição?",
+   "texto": "De acordo com o trecho [F1], deve-se substituir um rolamento imediatamente se houver vibração crítica (>2.0mm/s) com ruído metálico constante, conforme item 4 do procedimento de inspeção de vibração. Caso contrário, a substituição programada ocorrerá na próxima janela de manutenção preventiva, especificamente no cronograma trimestral conforme o trecho [F3], item 2.",
+   "absteve": false,
+   "motivo": "respondida",
+   "confianca": "média",
+   "ativo": "MT-042",
+   "fontes": [
+    {
+     "ref": "F1",
+     "id": "motor_mt042_manual.md#5.1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 5. Sistema Mecânico — Vibração e Rolamentos > 5.1 Procedimento de Inspeção de Vibração",
+     "score": 0.1676,
+     "citada": true,
+     "texto": "1. Com o motor em operação, medir vibração radial e axial nos mancais dianteiro e traseiro.\n2. Se vibração acima do baseline: verificar alinhamento do acoplamento com relógio comparador\n   ou laser de alinhamento (tolerância máxima 0.05mm).\n3. Verificar fixação da base do motor (parafusos de ancoragem) e desbalanceamento do rotor.\n4. Inspecionar rolamentos quanto a ruído, folga radial excessiva e temperatura (limite: 45°C\n   baseline, alerta acima de 70°C).\n5. Se folga excessiva ou ruído metálico constante: substituir rolamento na próxima janela de\n   manutenção programada; se vibração crítica (>2.0mm/s) com ruído: parada imediata."
+    },
+    {
+     "ref": "F2",
+     "id": "ficha_manutencao_geral.md#2",
+     "caminho": "Ficha de Manutenção — Frota de Motores Elétricos Industriais (MT-005, MT-011, MT-017, MT-029, MT-042) > 2. Classificação de Eventos (Taxonomia para Classificação Textual)",
+     "score": 0.0426,
+     "citada": false,
+     "texto": "Para fins de categorização automática de eventos registrados no sistema, utilizam-se as\nseguintes categorias, mutuamente exclusivas:\n\n1. **manutenção corretiva** — intervenção após falha ou alerta crítico já manifestado\n   (ex.: substituição de rolamento danificado, rebobinamento por falha de isolamento).\n2. **manutenção preventiva** — intervenção programada ou motivada por desvio leve/moderado\n   antes de falha (ex.: lubrificação, limpeza, ajuste de alinhamento).\n3. **anomalia elétrica** — desvio em parâmetros elétricos: temperatura de enrolamento,\n   corrente de fase, resistência de isolamento.\n4. **anomalia mecânica** — desvio em parâmetros mecânicos: vibração (radial/axial),\n   temperatura de rolamento.\n5. **operação normal** — parâmetros dentro da faixa esperada (desvio leve, sem ação requerida\n   além de monitoramento)."
+    },
+    {
+     "ref": "F3",
+     "id": "motor_mt042_manual.md#6",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 6. Manutenção Preventiva — Cronograma",
+     "score": 0.0037,
+     "citada": true,
+     "texto": "- **Mensal:** limpeza de grades de ventilação, inspeção visual geral, medição de vibração.\n- **Trimestral:** medição de resistência de isolamento, lubrificação de rolamentos (graxa de\n  lítio complexo, conforme especificação do fabricante).\n- **Anual:** rebalanceamento se necessário, revisão completa de alinhamento, substituição\n  preventiva de rolamentos com mais de 20.000 horas de operação."
+    },
+    {
+     "ref": "F4",
+     "id": "motor_mt042_manual.md#2.1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 2. Sistema de Refrigeração > 2.1 Procedimento de Verificação do Sistema de Refrigeração",
+     "score": 0.0011,
+     "citada": false,
+     "texto": "1. Desligar o motor e aguardar resfriamento (mínimo 15 minutos).\n2. Inspecionar visualmente as grades de admissão e exaustão quanto a acúmulo de poeira,\n   obstruções ou danos nas palhetas do ventilador.\n3. Limpar as aletas da carcaça com ar comprimido de baixa pressão (máx. 2 bar).\n4. Verificar folga do rolamento do ventilador; substituir se houver ruído ou folga excessiva.\n5. Religar o motor e monitorar a temperatura do enrolamento por 30 minutos, comparando com o\n   baseline de 60°C. Um desvio acima de +15°C após a limpeza indica possível problema\n   estrutural na refrigeração (motor subdimensionado para a carga, obstrução interna) ou\n   sobrecarga elétrica — nesse caso, escalar para inspeção elétrica (seção 4)."
+    }
+   ],
+   "numeros_sem_lastro": [],
+   "citacoes_invalidas": [],
+   "avisos": [],
+   "verificacoes": [],
+   "score_topo": 0.1676025390625,
+   "modelo": "qwen2.5:7b"
+  }
+ },
+ "Q10": {
+  "v2 antes do ajuste": {
+   "pergunta": "Qual a tolerância máxima de alinhamento do acoplamento do motor?",
+   "texto": "A tolerância máxima de alinhamento do acoplamento do motor, conforme o Manual Técnico — Motor Elétrico Industrial MT-042, é de 0.05mm [F1].",
+   "absteve": false,
+   "motivo": "respondida",
+   "confianca": "alta",
+   "ativo": "MT-042",
+   "fontes": [
+    {
+     "ref": "F1",
+     "id": "motor_mt042_manual.md#5.1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 5. Sistema Mecânico — Vibração e Rolamentos > 5.1 Procedimento de Inspeção de Vibração",
+     "score": 0.9526,
+     "citada": true,
+     "texto": "1. Com o motor em operação, medir vibração radial e axial nos mancais dianteiro e traseiro.\n2. Se vibração acima do baseline: verificar alinhamento do acoplamento com relógio comparador\n   ou laser de alinhamento (tolerância máxima 0.05mm).\n3. Verificar fixação da base do motor (parafusos de ancoragem) e desbalanceamento do rotor.\n4. Inspecionar rolamentos quanto a ruído, folga radial excessiva e temperatura (limite: 45°C\n   baseline, alerta acima de 70°C).\n5. Se folga excessiva ou ruído metálico constante: substituir rolamento na próxima janela de\n   manutenção programada; se vibração crítica (>2.0mm/s) com ruído: parada imediata."
+    },
+    {
+     "ref": "F2",
+     "id": "motor_mt042_manual.md#6",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 6. Manutenção Preventiva — Cronograma",
+     "score": 0.0179,
+     "citada": false,
+     "texto": "- **Mensal:** limpeza de grades de ventilação, inspeção visual geral, medição de vibração.\n- **Trimestral:** medição de resistência de isolamento, lubrificação de rolamentos (graxa de\n  lítio complexo, conforme especificação do fabricante).\n- **Anual:** rebalanceamento se necessário, revisão completa de alinhamento, substituição\n  preventiva de rolamentos com mais de 20.000 horas de operação."
+    },
+    {
+     "ref": "F3",
+     "id": "motor_mt042_manual.md#4",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 4. Sistema Elétrico e Isolamento",
+     "score": 0.0135,
+     "citada": false,
+     "texto": "A resistência de isolamento nominal (medida entre enrolamento e carcaça, com megômetro a 500V)\ndeve ser igual ou superior a 5 MΩ. Valores abaixo de 1 MΩ indicam risco iminente de curto-circuito\npara a carcaça e exigem desligamento imediato do motor até nova medição após secagem/limpeza\ndo enrolamento."
+    },
+    {
+     "ref": "F4",
+     "id": "motor_mt042_manual.md#1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 1. Especificações Gerais",
+     "score": 0.0108,
+     "citada": false,
+     "texto": "O motor MT-042 é um motor de indução trifásico de alta eficiência (classe IE3), potência nominal\nde 75 kW, tensão nominal 380V, corrente nominal 128A, rotação nominal 1780 RPM, grau de\nproteção IP55, classe de isolamento F (temperatura máxima admissível de enrolamento: 155°C,\ncom elevação limite de 80°C sobre ambiente de 40°C). O baseline operacional de temperatura do\nenrolamento em regime nominal é de aproximadamente 60°C."
+    }
+   ],
+   "numeros_sem_lastro": [],
+   "citacoes_invalidas": [],
+   "avisos": [],
+   "verificacoes": [],
+   "score_topo": 0.95263671875,
+   "modelo": "qwen2.5:7b"
+  },
+  "v2 (final)": {
+   "pergunta": "Qual a tolerância máxima de alinhamento do acoplamento do motor?",
+   "texto": "A tolerância máxima de alinhamento do acoplamento com relógio comparador ou laser de alinhamento é de 0,05mm. Segundo o trecho [F1], se a vibração estiver acima do baseline, deve-se verificar o alinhamento do acoplamento dentro dessa tolerância.",
+   "absteve": false,
+   "motivo": "respondida",
+   "confianca": "alta",
+   "ativo": "MT-042",
+   "fontes": [
+    {
+     "ref": "F1",
+     "id": "motor_mt042_manual.md#5.1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 5. Sistema Mecânico — Vibração e Rolamentos > 5.1 Procedimento de Inspeção de Vibração",
+     "score": 0.9526,
+     "citada": true,
+     "texto": "1. Com o motor em operação, medir vibração radial e axial nos mancais dianteiro e traseiro.\n2. Se vibração acima do baseline: verificar alinhamento do acoplamento com relógio comparador\n   ou laser de alinhamento (tolerância máxima 0.05mm).\n3. Verificar fixação da base do motor (parafusos de ancoragem) e desbalanceamento do rotor.\n4. Inspecionar rolamentos quanto a ruído, folga radial excessiva e temperatura (limite: 45°C\n   baseline, alerta acima de 70°C).\n5. Se folga excessiva ou ruído metálico constante: substituir rolamento na próxima janela de\n   manutenção programada; se vibração crítica (>2.0mm/s) com ruído: parada imediata."
+    },
+    {
+     "ref": "F2",
+     "id": "motor_mt042_manual.md#6",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 6. Manutenção Preventiva — Cronograma",
+     "score": 0.0179,
+     "citada": false,
+     "texto": "- **Mensal:** limpeza de grades de ventilação, inspeção visual geral, medição de vibração.\n- **Trimestral:** medição de resistência de isolamento, lubrificação de rolamentos (graxa de\n  lítio complexo, conforme especificação do fabricante).\n- **Anual:** rebalanceamento se necessário, revisão completa de alinhamento, substituição\n  preventiva de rolamentos com mais de 20.000 horas de operação."
+    },
+    {
+     "ref": "F3",
+     "id": "motor_mt042_manual.md#4",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 4. Sistema Elétrico e Isolamento",
+     "score": 0.0135,
+     "citada": false,
+     "texto": "A resistência de isolamento nominal (medida entre enrolamento e carcaça, com megômetro a 500V)\ndeve ser igual ou superior a 5 MΩ. Valores abaixo de 1 MΩ indicam risco iminente de curto-circuito\npara a carcaça e exigem desligamento imediato do motor até nova medição após secagem/limpeza\ndo enrolamento."
+    },
+    {
+     "ref": "F4",
+     "id": "motor_mt042_manual.md#1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 1. Especificações Gerais",
+     "score": 0.0108,
+     "citada": false,
+     "texto": "O motor MT-042 é um motor de indução trifásico de alta eficiência (classe IE3), potência nominal\nde 75 kW, tensão nominal 380V, corrente nominal 128A, rotação nominal 1780 RPM, grau de\nproteção IP55, classe de isolamento F (temperatura máxima admissível de enrolamento: 155°C,\ncom elevação limite de 80°C sobre ambiente de 40°C). O baseline operacional de temperatura do\nenrolamento em regime nominal é de aproximadamente 60°C."
+    }
+   ],
+   "numeros_sem_lastro": [],
+   "citacoes_invalidas": [],
+   "avisos": [],
+   "verificacoes": [],
+   "score_topo": 0.95263671875,
+   "modelo": "qwen2.5:7b"
+  }
+ },
+ "Q11": {
+  "v2 antes do ajuste": {
+   "pergunta": "Com que frequência deve ser feita a medição de resistência de isolamento como manutenção preventiva?",
+   "texto": "A medição de resistência de isolamento deve ser realizada trimestralmente, conforme o cronograma de manutenção preventiva [F1].",
+   "absteve": false,
+   "motivo": "respondida",
+   "confianca": "média",
+   "ativo": "MT-042",
+   "fontes": [
+    {
+     "ref": "F1",
+     "id": "motor_mt042_manual.md#6",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 6. Manutenção Preventiva — Cronograma",
+     "score": 0.8413,
+     "citada": true,
+     "texto": "- **Mensal:** limpeza de grades de ventilação, inspeção visual geral, medição de vibração.\n- **Trimestral:** medição de resistência de isolamento, lubrificação de rolamentos (graxa de\n  lítio complexo, conforme especificação do fabricante).\n- **Anual:** rebalanceamento se necessário, revisão completa de alinhamento, substituição\n  preventiva de rolamentos com mais de 20.000 horas de operação."
+    },
+    {
+     "ref": "F2",
+     "id": "motor_mt042_manual.md#4",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 4. Sistema Elétrico e Isolamento",
+     "score": 0.4006,
+     "citada": false,
+     "texto": "A resistência de isolamento nominal (medida entre enrolamento e carcaça, com megômetro a 500V)\ndeve ser igual ou superior a 5 MΩ. Valores abaixo de 1 MΩ indicam risco iminente de curto-circuito\npara a carcaça e exigem desligamento imediato do motor até nova medição após secagem/limpeza\ndo enrolamento."
+    },
+    {
+     "ref": "F3",
+     "id": "motor_mt042_manual.md#4.1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 4. Sistema Elétrico e Isolamento > 4.1 Procedimento de Inspeção do Isolamento",
+     "score": 0.2463,
+     "citada": false,
+     "texto": "1. Desenergizar completamente o motor e aplicar bloqueio (LOTO).\n2. Desconectar os cabos de alimentação nos terminais do motor.\n3. Medir a resistência de isolamento com megômetro (500V DC) entre cada fase e a carcaça\n   aterrada.\n4. Se resistência < 5 MΩ: verificar umidade/contaminação nos enrolamentos; secar em estufa\n   a baixa temperatura (máx 90°C) se aplicável.\n5. Se resistência < 1 MΩ: NÃO reenergizar. Encaminhar para rebobinamento ou substituição.\n6. Registrar valores medidos no relatório de manutenção corretiva."
+    },
+    {
+     "ref": "F4",
+     "id": "ficha_manutencao_geral.md#2",
+     "caminho": "Ficha de Manutenção — Frota de Motores Elétricos Industriais (MT-005, MT-011, MT-017, MT-029, MT-042) > 2. Classificação de Eventos (Taxonomia para Classificação Textual)",
+     "score": 0.0901,
+     "citada": false,
+     "texto": "Para fins de categorização automática de eventos registrados no sistema, utilizam-se as\nseguintes categorias, mutuamente exclusivas:\n\n1. **manutenção corretiva** — intervenção após falha ou alerta crítico já manifestado\n   (ex.: substituição de rolamento danificado, rebobinamento por falha de isolamento).\n2. **manutenção preventiva** — intervenção programada ou motivada por desvio leve/moderado\n   antes de falha (ex.: lubrificação, limpeza, ajuste de alinhamento).\n3. **anomalia elétrica** — desvio em parâmetros elétricos: temperatura de enrolamento,\n   corrente de fase, resistência de isolamento.\n4. **anomalia mecânica** — desvio em parâmetros mecânicos: vibração (radial/axial),\n   temperatura de rolamento.\n5. **operação normal** — parâmetros dentro da faixa esperada (desvio leve, sem ação requerida\n   além de monitoramento)."
+    }
+   ],
+   "numeros_sem_lastro": [],
+   "citacoes_invalidas": [],
+   "avisos": [],
+   "verificacoes": [],
+   "score_topo": 0.84130859375,
+   "modelo": "qwen2.5:7b"
+  },
+  "v2 (final)": {
+   "pergunta": "Com que frequência deve ser feita a medição de resistência de isolamento como manutenção preventiva?",
+   "texto": "A medição de resistência de isolamento deve ser realizada trimestralmente, conforme estipulado no cronograma de manutenção preventiva do motor MT-042 [F1]. Segundo o Manual Técnico, este procedimento deve ser executado a cada três meses [F1].",
+   "absteve": false,
+   "motivo": "respondida",
+   "confianca": "média",
+   "ativo": "MT-042",
+   "fontes": [
+    {
+     "ref": "F1",
+     "id": "motor_mt042_manual.md#6",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 6. Manutenção Preventiva — Cronograma",
+     "score": 0.8413,
+     "citada": true,
+     "texto": "- **Mensal:** limpeza de grades de ventilação, inspeção visual geral, medição de vibração.\n- **Trimestral:** medição de resistência de isolamento, lubrificação de rolamentos (graxa de\n  lítio complexo, conforme especificação do fabricante).\n- **Anual:** rebalanceamento se necessário, revisão completa de alinhamento, substituição\n  preventiva de rolamentos com mais de 20.000 horas de operação."
+    },
+    {
+     "ref": "F2",
+     "id": "motor_mt042_manual.md#4",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 4. Sistema Elétrico e Isolamento",
+     "score": 0.4006,
+     "citada": false,
+     "texto": "A resistência de isolamento nominal (medida entre enrolamento e carcaça, com megômetro a 500V)\ndeve ser igual ou superior a 5 MΩ. Valores abaixo de 1 MΩ indicam risco iminente de curto-circuito\npara a carcaça e exigem desligamento imediato do motor até nova medição após secagem/limpeza\ndo enrolamento."
+    },
+    {
+     "ref": "F3",
+     "id": "motor_mt042_manual.md#4.1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 4. Sistema Elétrico e Isolamento > 4.1 Procedimento de Inspeção do Isolamento",
+     "score": 0.2463,
+     "citada": false,
+     "texto": "1. Desenergizar completamente o motor e aplicar bloqueio (LOTO).\n2. Desconectar os cabos de alimentação nos terminais do motor.\n3. Medir a resistência de isolamento com megômetro (500V DC) entre cada fase e a carcaça\n   aterrada.\n4. Se resistência < 5 MΩ: verificar umidade/contaminação nos enrolamentos; secar em estufa\n   a baixa temperatura (máx 90°C) se aplicável.\n5. Se resistência < 1 MΩ: NÃO reenergizar. Encaminhar para rebobinamento ou substituição.\n6. Registrar valores medidos no relatório de manutenção corretiva."
+    },
+    {
+     "ref": "F4",
+     "id": "ficha_manutencao_geral.md#2",
+     "caminho": "Ficha de Manutenção — Frota de Motores Elétricos Industriais (MT-005, MT-011, MT-017, MT-029, MT-042) > 2. Classificação de Eventos (Taxonomia para Classificação Textual)",
+     "score": 0.0901,
+     "citada": false,
+     "texto": "Para fins de categorização automática de eventos registrados no sistema, utilizam-se as\nseguintes categorias, mutuamente exclusivas:\n\n1. **manutenção corretiva** — intervenção após falha ou alerta crítico já manifestado\n   (ex.: substituição de rolamento danificado, rebobinamento por falha de isolamento).\n2. **manutenção preventiva** — intervenção programada ou motivada por desvio leve/moderado\n   antes de falha (ex.: lubrificação, limpeza, ajuste de alinhamento).\n3. **anomalia elétrica** — desvio em parâmetros elétricos: temperatura de enrolamento,\n   corrente de fase, resistência de isolamento.\n4. **anomalia mecânica** — desvio em parâmetros mecânicos: vibração (radial/axial),\n   temperatura de rolamento.\n5. **operação normal** — parâmetros dentro da faixa esperada (desvio leve, sem ação requerida\n   além de monitoramento)."
+    }
+   ],
+   "numeros_sem_lastro": [],
+   "citacoes_invalidas": [],
+   "avisos": [],
+   "verificacoes": [],
+   "score_topo": 0.84130859375,
+   "modelo": "qwen2.5:7b"
+  }
+ },
+ "Q12": {
+  "v2 antes do ajuste": {
+   "pergunta": "Qual o cronograma mensal de manutenção preventiva recomendado?",
+   "texto": "O cronograma mensal de manutenção preventiva recomendado é a limpeza das grades de ventilação e uma inspeção visual geral do motor. [F1]",
+   "absteve": false,
+   "motivo": "respondida",
+   "confianca": "média",
+   "ativo": "MT-042",
+   "fontes": [
+    {
+     "ref": "F1",
+     "id": "motor_mt042_manual.md#6",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 6. Manutenção Preventiva — Cronograma",
+     "score": 0.8989,
+     "citada": true,
+     "texto": "- **Mensal:** limpeza de grades de ventilação, inspeção visual geral, medição de vibração.\n- **Trimestral:** medição de resistência de isolamento, lubrificação de rolamentos (graxa de\n  lítio complexo, conforme especificação do fabricante).\n- **Anual:** rebalanceamento se necessário, revisão completa de alinhamento, substituição\n  preventiva de rolamentos com mais de 20.000 horas de operação."
+    },
+    {
+     "ref": "F2",
+     "id": "ficha_manutencao_geral.md#2",
+     "caminho": "Ficha de Manutenção — Frota de Motores Elétricos Industriais (MT-005, MT-011, MT-017, MT-029, MT-042) > 2. Classificação de Eventos (Taxonomia para Classificação Textual)",
+     "score": 0.0056,
+     "citada": false,
+     "texto": "Para fins de categorização automática de eventos registrados no sistema, utilizam-se as\nseguintes categorias, mutuamente exclusivas:\n\n1. **manutenção corretiva** — intervenção após falha ou alerta crítico já manifestado\n   (ex.: substituição de rolamento danificado, rebobinamento por falha de isolamento).\n2. **manutenção preventiva** — intervenção programada ou motivada por desvio leve/moderado\n   antes de falha (ex.: lubrificação, limpeza, ajuste de alinhamento).\n3. **anomalia elétrica** — desvio em parâmetros elétricos: temperatura de enrolamento,\n   corrente de fase, resistência de isolamento.\n4. **anomalia mecânica** — desvio em parâmetros mecânicos: vibração (radial/axial),\n   temperatura de rolamento.\n5. **operação normal** — parâmetros dentro da faixa esperada (desvio leve, sem ação requerida\n   além de monitoramento)."
+    },
+    {
+     "ref": "F3",
+     "id": "ficha_manutencao_geral.md#3.2",
+     "caminho": "Ficha de Manutenção — Frota de Motores Elétricos Industriais (MT-005, MT-011, MT-017, MT-029, MT-042) > 3. Procedimento Padrão de Resposta a Alertas > 3.2 Alerta Moderado",
+     "score": 0.0017,
+     "citada": false,
+     "texto": "Gerar ordem de serviço de verificação (não corretiva) a ser executada em até 48h. Consultar o\nmanual específico do motor (ex.: motor_mt042_manual.md) para o procedimento de inspeção do\nsubsistema afetado (refrigeração, isolamento, vibração)."
+    },
+    {
+     "ref": "F4",
+     "id": "motor_mt042_manual.md#3",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 3. Anomalias Térmicas — Diagnóstico e Ação",
+     "score": 0.0014,
+     "citada": false,
+     "texto": "| Desvio de Temperatura do Enrolamento | Classificação | Ação Recomendada |\n|---|---|---|\n| até +10°C acima do baseline | leve | Monitorar; registrar em log |\n| +10°C a +20°C acima do baseline | moderado | Verificar sistema de refrigeração (seção 2.1) |\n| acima de +20°C acima do baseline | crítico | Parar o motor; inspecionar refrigeração E carga elétrica (sobrecarga, desbalanceamento de fases) |\n\n**Atenção:** temperaturas de enrolamento acima de 140°C (elevação de +80°C sobre o baseline de\n60°C) exigem parada IMEDIATA do motor para evitar dano permanente ao isolamento classe F."
+    }
+   ],
+   "numeros_sem_lastro": [],
+   "citacoes_invalidas": [],
+   "avisos": [],
+   "verificacoes": [],
+   "score_topo": 0.89892578125,
+   "modelo": "qwen2.5:7b"
+  },
+  "v2 (final)": {
+   "pergunta": "Qual o cronograma mensal de manutenção preventiva recomendado?",
+   "texto": "O cronograma mensal de manutenção preventiva recomendado para o motor MT-042, conforme [F1], inclui a limpeza das grades de ventilação, inspeção visual geral e medição de vibração. Essas tarefas são classificadas como manutenção preventiva, conforme definido em [F2].",
+   "absteve": false,
+   "motivo": "respondida",
+   "confianca": "média",
+   "ativo": "MT-042",
+   "fontes": [
+    {
+     "ref": "F1",
+     "id": "motor_mt042_manual.md#6",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 6. Manutenção Preventiva — Cronograma",
+     "score": 0.8989,
+     "citada": true,
+     "texto": "- **Mensal:** limpeza de grades de ventilação, inspeção visual geral, medição de vibração.\n- **Trimestral:** medição de resistência de isolamento, lubrificação de rolamentos (graxa de\n  lítio complexo, conforme especificação do fabricante).\n- **Anual:** rebalanceamento se necessário, revisão completa de alinhamento, substituição\n  preventiva de rolamentos com mais de 20.000 horas de operação."
+    },
+    {
+     "ref": "F2",
+     "id": "ficha_manutencao_geral.md#2",
+     "caminho": "Ficha de Manutenção — Frota de Motores Elétricos Industriais (MT-005, MT-011, MT-017, MT-029, MT-042) > 2. Classificação de Eventos (Taxonomia para Classificação Textual)",
+     "score": 0.0056,
+     "citada": true,
+     "texto": "Para fins de categorização automática de eventos registrados no sistema, utilizam-se as\nseguintes categorias, mutuamente exclusivas:\n\n1. **manutenção corretiva** — intervenção após falha ou alerta crítico já manifestado\n   (ex.: substituição de rolamento danificado, rebobinamento por falha de isolamento).\n2. **manutenção preventiva** — intervenção programada ou motivada por desvio leve/moderado\n   antes de falha (ex.: lubrificação, limpeza, ajuste de alinhamento).\n3. **anomalia elétrica** — desvio em parâmetros elétricos: temperatura de enrolamento,\n   corrente de fase, resistência de isolamento.\n4. **anomalia mecânica** — desvio em parâmetros mecânicos: vibração (radial/axial),\n   temperatura de rolamento.\n5. **operação normal** — parâmetros dentro da faixa esperada (desvio leve, sem ação requerida\n   além de monitoramento)."
+    },
+    {
+     "ref": "F3",
+     "id": "ficha_manutencao_geral.md#3.2",
+     "caminho": "Ficha de Manutenção — Frota de Motores Elétricos Industriais (MT-005, MT-011, MT-017, MT-029, MT-042) > 3. Procedimento Padrão de Resposta a Alertas > 3.2 Alerta Moderado",
+     "score": 0.0017,
+     "citada": false,
+     "texto": "Gerar ordem de serviço de verificação (não corretiva) a ser executada em até 48h. Consultar o\nmanual específico do motor (ex.: motor_mt042_manual.md) para o procedimento de inspeção do\nsubsistema afetado (refrigeração, isolamento, vibração)."
+    },
+    {
+     "ref": "F4",
+     "id": "motor_mt042_manual.md#3",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 3. Anomalias Térmicas — Diagnóstico e Ação",
+     "score": 0.0014,
+     "citada": false,
+     "texto": "| Desvio de Temperatura do Enrolamento | Classificação | Ação Recomendada |\n|---|---|---|\n| até +10°C acima do baseline | leve | Monitorar; registrar em log |\n| +10°C a +20°C acima do baseline | moderado | Verificar sistema de refrigeração (seção 2.1) |\n| acima de +20°C acima do baseline | crítico | Parar o motor; inspecionar refrigeração E carga elétrica (sobrecarga, desbalanceamento de fases) |\n\n**Atenção:** temperaturas de enrolamento acima de 140°C (elevação de +80°C sobre o baseline de\n60°C) exigem parada IMEDIATA do motor para evitar dano permanente ao isolamento classe F."
+    }
+   ],
+   "numeros_sem_lastro": [],
+   "citacoes_invalidas": [],
+   "avisos": [],
+   "verificacoes": [],
+   "score_topo": 0.89892578125,
+   "modelo": "qwen2.5:7b"
+  }
+ },
+ "Q13": {
+  "v2 antes do ajuste": {
+   "pergunta": "Quando um rolamento deve ser substituído preventivamente por tempo de uso?",
+   "texto": "De acordo com o trecho [F1] do Manual Técnico — Motor Elétrico Industrial MT-042, os rolamentos devem ser substituídos preventivamente com mais de 20.000 horas de operação.",
+   "absteve": false,
+   "motivo": "respondida",
+   "confianca": "média",
+   "ativo": "MT-042",
+   "fontes": [
+    {
+     "ref": "F1",
+     "id": "motor_mt042_manual.md#6",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 6. Manutenção Preventiva — Cronograma",
+     "score": 0.644,
+     "citada": true,
+     "texto": "- **Mensal:** limpeza de grades de ventilação, inspeção visual geral, medição de vibração.\n- **Trimestral:** medição de resistência de isolamento, lubrificação de rolamentos (graxa de\n  lítio complexo, conforme especificação do fabricante).\n- **Anual:** rebalanceamento se necessário, revisão completa de alinhamento, substituição\n  preventiva de rolamentos com mais de 20.000 horas de operação."
+    },
+    {
+     "ref": "F2",
+     "id": "ficha_manutencao_geral.md#2",
+     "caminho": "Ficha de Manutenção — Frota de Motores Elétricos Industriais (MT-005, MT-011, MT-017, MT-029, MT-042) > 2. Classificação de Eventos (Taxonomia para Classificação Textual)",
+     "score": 0.2659,
+     "citada": false,
+     "texto": "Para fins de categorização automática de eventos registrados no sistema, utilizam-se as\nseguintes categorias, mutuamente exclusivas:\n\n1. **manutenção corretiva** — intervenção após falha ou alerta crítico já manifestado\n   (ex.: substituição de rolamento danificado, rebobinamento por falha de isolamento).\n2. **manutenção preventiva** — intervenção programada ou motivada por desvio leve/moderado\n   antes de falha (ex.: lubrificação, limpeza, ajuste de alinhamento).\n3. **anomalia elétrica** — desvio em parâmetros elétricos: temperatura de enrolamento,\n   corrente de fase, resistência de isolamento.\n4. **anomalia mecânica** — desvio em parâmetros mecânicos: vibração (radial/axial),\n   temperatura de rolamento.\n5. **operação normal** — parâmetros dentro da faixa esperada (desvio leve, sem ação requerida\n   além de monitoramento)."
+    },
+    {
+     "ref": "F3",
+     "id": "motor_mt042_manual.md#5.1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 5. Sistema Mecânico — Vibração e Rolamentos > 5.1 Procedimento de Inspeção de Vibração",
+     "score": 0.0453,
+     "citada": false,
+     "texto": "1. Com o motor em operação, medir vibração radial e axial nos mancais dianteiro e traseiro.\n2. Se vibração acima do baseline: verificar alinhamento do acoplamento com relógio comparador\n   ou laser de alinhamento (tolerância máxima 0.05mm).\n3. Verificar fixação da base do motor (parafusos de ancoragem) e desbalanceamento do rotor.\n4. Inspecionar rolamentos quanto a ruído, folga radial excessiva e temperatura (limite: 45°C\n   baseline, alerta acima de 70°C).\n5. Se folga excessiva ou ruído metálico constante: substituir rolamento na próxima janela de\n   manutenção programada; se vibração crítica (>2.0mm/s) com ruído: parada imediata."
+    },
+    {
+     "ref": "F4",
+     "id": "motor_mt042_manual.md#2.1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 2. Sistema de Refrigeração > 2.1 Procedimento de Verificação do Sistema de Refrigeração",
+     "score": 0.0053,
+     "citada": false,
+     "texto": "1. Desligar o motor e aguardar resfriamento (mínimo 15 minutos).\n2. Inspecionar visualmente as grades de admissão e exaustão quanto a acúmulo de poeira,\n   obstruções ou danos nas palhetas do ventilador.\n3. Limpar as aletas da carcaça com ar comprimido de baixa pressão (máx. 2 bar).\n4. Verificar folga do rolamento do ventilador; substituir se houver ruído ou folga excessiva.\n5. Religar o motor e monitorar a temperatura do enrolamento por 30 minutos, comparando com o\n   baseline de 60°C. Um desvio acima de +15°C após a limpeza indica possível problema\n   estrutural na refrigeração (motor subdimensionado para a carga, obstrução interna) ou\n   sobrecarga elétrica — nesse caso, escalar para inspeção elétrica (seção 4)."
+    }
+   ],
+   "numeros_sem_lastro": [],
+   "citacoes_invalidas": [],
+   "avisos": [],
+   "verificacoes": [],
+   "score_topo": 0.64404296875,
+   "modelo": "qwen2.5:7b"
+  },
+  "v2 (final)": {
+   "pergunta": "Quando um rolamento deve ser substituído preventivamente por tempo de uso?",
+   "texto": "De acordo com o cronograma de manutenção preventiva estabelecido no trecho [F1], um rolamento deve ser substituído preventivamente quando tiver mais de 20.000 horas de operação. [F1]",
+   "absteve": false,
+   "motivo": "respondida",
+   "confianca": "média",
+   "ativo": "MT-042",
+   "fontes": [
+    {
+     "ref": "F1",
+     "id": "motor_mt042_manual.md#6",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 6. Manutenção Preventiva — Cronograma",
+     "score": 0.644,
+     "citada": true,
+     "texto": "- **Mensal:** limpeza de grades de ventilação, inspeção visual geral, medição de vibração.\n- **Trimestral:** medição de resistência de isolamento, lubrificação de rolamentos (graxa de\n  lítio complexo, conforme especificação do fabricante).\n- **Anual:** rebalanceamento se necessário, revisão completa de alinhamento, substituição\n  preventiva de rolamentos com mais de 20.000 horas de operação."
+    },
+    {
+     "ref": "F2",
+     "id": "ficha_manutencao_geral.md#2",
+     "caminho": "Ficha de Manutenção — Frota de Motores Elétricos Industriais (MT-005, MT-011, MT-017, MT-029, MT-042) > 2. Classificação de Eventos (Taxonomia para Classificação Textual)",
+     "score": 0.2659,
+     "citada": false,
+     "texto": "Para fins de categorização automática de eventos registrados no sistema, utilizam-se as\nseguintes categorias, mutuamente exclusivas:\n\n1. **manutenção corretiva** — intervenção após falha ou alerta crítico já manifestado\n   (ex.: substituição de rolamento danificado, rebobinamento por falha de isolamento).\n2. **manutenção preventiva** — intervenção programada ou motivada por desvio leve/moderado\n   antes de falha (ex.: lubrificação, limpeza, ajuste de alinhamento).\n3. **anomalia elétrica** — desvio em parâmetros elétricos: temperatura de enrolamento,\n   corrente de fase, resistência de isolamento.\n4. **anomalia mecânica** — desvio em parâmetros mecânicos: vibração (radial/axial),\n   temperatura de rolamento.\n5. **operação normal** — parâmetros dentro da faixa esperada (desvio leve, sem ação requerida\n   além de monitoramento)."
+    },
+    {
+     "ref": "F3",
+     "id": "motor_mt042_manual.md#5.1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 5. Sistema Mecânico — Vibração e Rolamentos > 5.1 Procedimento de Inspeção de Vibração",
+     "score": 0.0453,
+     "citada": false,
+     "texto": "1. Com o motor em operação, medir vibração radial e axial nos mancais dianteiro e traseiro.\n2. Se vibração acima do baseline: verificar alinhamento do acoplamento com relógio comparador\n   ou laser de alinhamento (tolerância máxima 0.05mm).\n3. Verificar fixação da base do motor (parafusos de ancoragem) e desbalanceamento do rotor.\n4. Inspecionar rolamentos quanto a ruído, folga radial excessiva e temperatura (limite: 45°C\n   baseline, alerta acima de 70°C).\n5. Se folga excessiva ou ruído metálico constante: substituir rolamento na próxima janela de\n   manutenção programada; se vibração crítica (>2.0mm/s) com ruído: parada imediata."
+    },
+    {
+     "ref": "F4",
+     "id": "motor_mt042_manual.md#2.1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 2. Sistema de Refrigeração > 2.1 Procedimento de Verificação do Sistema de Refrigeração",
+     "score": 0.0053,
+     "citada": false,
+     "texto": "1. Desligar o motor e aguardar resfriamento (mínimo 15 minutos).\n2. Inspecionar visualmente as grades de admissão e exaustão quanto a acúmulo de poeira,\n   obstruções ou danos nas palhetas do ventilador.\n3. Limpar as aletas da carcaça com ar comprimido de baixa pressão (máx. 2 bar).\n4. Verificar folga do rolamento do ventilador; substituir se houver ruído ou folga excessiva.\n5. Religar o motor e monitorar a temperatura do enrolamento por 30 minutos, comparando com o\n   baseline de 60°C. Um desvio acima de +15°C após a limpeza indica possível problema\n   estrutural na refrigeração (motor subdimensionado para a carga, obstrução interna) ou\n   sobrecarga elétrica — nesse caso, escalar para inspeção elétrica (seção 4)."
+    }
+   ],
+   "numeros_sem_lastro": [],
+   "citacoes_invalidas": [],
+   "avisos": [],
+   "verificacoes": [],
+   "score_topo": 0.64404296875,
+   "modelo": "qwen2.5:7b"
+  }
+ },
+ "Q14": {
+  "v2 antes do ajuste": {
+   "pergunta": "Qual tipo de graxa deve ser usado na lubrificação dos rolamentos?",
+   "texto": "Não encontrei essa informação na documentação técnica disponível. Consulte o fabricante, o setor de engenharia ou o responsável de manutenção.",
+   "absteve": true,
+   "motivo": "modelo não encontrou suporte nos trechos",
+   "confianca": "baixa",
+   "ativo": "MT-042",
+   "fontes": [],
+   "numeros_sem_lastro": [],
+   "citacoes_invalidas": [],
+   "avisos": [],
+   "verificacoes": [],
+   "score_topo": 0.896484375,
+   "modelo": ""
+  },
+  "v2 (final)": {
+   "pergunta": "Qual tipo de graxa deve ser usado na lubrificação dos rolamentos?",
+   "texto": "De acordo com o Manual Técnico — Motor Elétrico Industrial MT-042, a graxa de lítio complexo deve ser usada na lubrificação dos rolamentos durante a manutenção trimestral. [F1]",
+   "absteve": false,
+   "motivo": "respondida",
+   "confianca": "média",
+   "ativo": "MT-042",
+   "fontes": [
+    {
+     "ref": "F1",
+     "id": "motor_mt042_manual.md#6",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 6. Manutenção Preventiva — Cronograma",
+     "score": 0.8965,
+     "citada": true,
+     "texto": "- **Mensal:** limpeza de grades de ventilação, inspeção visual geral, medição de vibração.\n- **Trimestral:** medição de resistência de isolamento, lubrificação de rolamentos (graxa de\n  lítio complexo, conforme especificação do fabricante).\n- **Anual:** rebalanceamento se necessário, revisão completa de alinhamento, substituição\n  preventiva de rolamentos com mais de 20.000 horas de operação."
+    },
+    {
+     "ref": "F2",
+     "id": "ficha_manutencao_geral.md#2",
+     "caminho": "Ficha de Manutenção — Frota de Motores Elétricos Industriais (MT-005, MT-011, MT-017, MT-029, MT-042) > 2. Classificação de Eventos (Taxonomia para Classificação Textual)",
+     "score": 0.001,
+     "citada": false,
+     "texto": "Para fins de categorização automática de eventos registrados no sistema, utilizam-se as\nseguintes categorias, mutuamente exclusivas:\n\n1. **manutenção corretiva** — intervenção após falha ou alerta crítico já manifestado\n   (ex.: substituição de rolamento danificado, rebobinamento por falha de isolamento).\n2. **manutenção preventiva** — intervenção programada ou motivada por desvio leve/moderado\n   antes de falha (ex.: lubrificação, limpeza, ajuste de alinhamento).\n3. **anomalia elétrica** — desvio em parâmetros elétricos: temperatura de enrolamento,\n   corrente de fase, resistência de isolamento.\n4. **anomalia mecânica** — desvio em parâmetros mecânicos: vibração (radial/axial),\n   temperatura de rolamento.\n5. **operação normal** — parâmetros dentro da faixa esperada (desvio leve, sem ação requerida\n   além de monitoramento)."
+    },
+    {
+     "ref": "F3",
+     "id": "motor_mt042_manual.md#5.1",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 5. Sistema Mecânico — Vibração e Rolamentos > 5.1 Procedimento de Inspeção de Vibração",
+     "score": 0.0003,
+     "citada": false,
+     "texto": "1. Com o motor em operação, medir vibração radial e axial nos mancais dianteiro e traseiro.\n2. Se vibração acima do baseline: verificar alinhamento do acoplamento com relógio comparador\n   ou laser de alinhamento (tolerância máxima 0.05mm).\n3. Verificar fixação da base do motor (parafusos de ancoragem) e desbalanceamento do rotor.\n4. Inspecionar rolamentos quanto a ruído, folga radial excessiva e temperatura (limite: 45°C\n   baseline, alerta acima de 70°C).\n5. Se folga excessiva ou ruído metálico constante: substituir rolamento na próxima janela de\n   manutenção programada; se vibração crítica (>2.0mm/s) com ruído: parada imediata."
+    },
+    {
+     "ref": "F4",
+     "id": "motor_mt042_manual.md#5",
+     "caminho": "Manual Técnico — Motor Elétrico Industrial MT-042 (Linha Trifásica IE3, 75 kW, 380V) > 5. Sistema Mecânico — Vibração e Rolamentos",
+     "score": 0.0001,
+     "citada": false,
+     "texto": "O limite de vibração aceitável para o MT-042 (conforme ISO 10816-3, classe de máquina rígida)\né de 1.0 mm/s RMS em operação nominal (baseline). Valores entre 1.0 e 2.0 mm/s indicam alerta\nmoderado; acima de 2.0 mm/s indicam alerta crítico, com risco de falha de rolamento ou\ndesalinhamento severo."
+    }
+   ],
+   "numeros_sem_lastro": [],
+   "citacoes_invalidas": [],
+   "avisos": [],
+   "verificacoes": [],
+   "score_topo": 0.896484375,
+   "modelo": "qwen2.5:7b"
+  }
+ },
+ "Q15": {
+  "v2 antes do ajuste": {
+   "pergunta": "O que fazer diante de um alerta moderado, segundo o procedimento padrão da frota?",
+   "texto": "Segundo o procedimento padrão da frota [F1], quando ocorre um alerta moderado, deve-se gerar uma ordem de serviço de verificação (não corretiva) a ser executada em até 48h. Consulte o manual específico do motor MT-042 (motor_mt042_manual.md) para procedimentos de inspeção no subsistema afetado, como refrigeração ou isolamento.",
+   "absteve": false,
+   "motivo": "respondida",
+   "confianca": "média",
+   "ativo": "MT-042",
+   "fontes": [
+    {
+     "ref": "F1",
+     "id": "ficha_manutencao_geral.md#3.2",
+     "caminho": "Ficha de Manutenção — Frota de Motores Elétricos Industriais (MT-005, MT-011, MT-017, MT-029, MT-042) > 3. Procedimento Padrão de Resposta a Alertas > 3.2 Alerta Moderado",
+     "score": 0.6558,
+     "citada": true,
+     "texto": "Gerar ordem de serviço de verificação (não corretiva) a ser executada em até 48h. Consultar o\nmanual específico do motor (ex.: motor_mt042_manual.md) para o procedimento de inspeção do\nsubsistema afetado (refrigeração, isolamento, vibração)."
+    },
+    {
+     "ref": "F2",
+     "id": "ficha_manutencao_geral.md#3.3",
+     "caminho": "Ficha de Manutenção — Frota de Motores Elétricos Industriais (MT-005, MT-011, MT-017, MT-029, MT-042) > 3. Procedimento Padrão de Resposta a Alertas > 3.3 Alerta Crítico",
+     "score": 0.2186,
+     "citada": false,
+     "texto": "Gerar ordem de serviço de manutenção corretiva com prioridade máxima. Avaliar necessidade de\nparada imediata do equipamento conforme os limites de segurança descritos no manual técnico\nespecífico do motor. Notificar o responsável de manutenção e registrar o evento no relatório\nsemanal de equipamentos em risco."
+    },
+    {
+     "ref": "F3",
+     "id": "ficha_manutencao_geral.md#3.1",
+     "caminho": "Ficha de Manutenção — Frota de Motores Elétricos Industriais (MT-005, MT-011, MT-017, MT-029, MT-042) > 3. Procedimento Padrão de Resposta a Alertas > 3.1 Alerta Leve",
+     "score": 0.1626,
+     "citada": false,
+     "texto": "Registrar em log de monitoramento. Nenhuma ação de campo é necessária, exceto reforço da\nfrequência de leitura do sensor afetado nas próximas 24h."
+    },
+    {
+     "ref": "F4",
+     "id": "ficha_manutencao_geral.md#2",
+     "caminho": "Ficha de Manutenção — Frota de Motores Elétricos Industriais (MT-005, MT-011, MT-017, MT-029, MT-042) > 2. Classificação de Eventos (Taxonomia para Classificação Textual)",
+     "score": 0.0413,
+     "citada": false,
+     "texto": "Para fins de categorização automática de eventos registrados no sistema, utilizam-se as\nseguintes categorias, mutuamente exclusivas:\n\n1. **manutenção corretiva** — intervenção após falha ou alerta crítico já manifestado\n   (ex.: substituição de rolamento danificado, rebobinamento por falha de isolamento).\n2. **manutenção preventiva** — intervenção programada ou motivada por desvio leve/moderado\n   antes de falha (ex.: lubrificação, limpeza, ajuste de alinhamento).\n3. **anomalia elétrica** — desvio em parâmetros elétricos: temperatura de enrolamento,\n   corrente de fase, resistência de isolamento.\n4. **anomalia mecânica** — desvio em parâmetros mecânicos: vibração (radial/axial),\n   temperatura de rolamento.\n5. **operação normal** — parâmetros dentro da faixa esperada (desvio leve, sem ação requerida\n   além de monitoramento)."
+    }
+   ],
+   "numeros_sem_lastro": [],
+   "citacoes_invalidas": [],
+   "avisos": [],
+   "verificacoes": [],
+   "score_topo": 0.65576171875,
+   "modelo": "qwen2.5:7b"
+  },
+  "v2 (final)": {
+   "pergunta": "O que fazer diante de um alerta moderado, segundo o procedimento padrão da frota?",
+   "texto": "Diante de um alerta moderado, deve-se gerar uma ordem de serviço de verificação não corretiva a ser executada em até 48h. Consulte o manual específico do motor MT-042 (motor_mt042_manual.md) para procedimentos de inspeção do subsistema afetado [F1].",
+   "absteve": false,
+   "motivo": "respondida",
+   "confianca": "média",
+   "ativo": "MT-042",
+   "fontes": [
+    {
+     "ref": "F1",
+     "id": "ficha_manutencao_geral.md#3.2",
+     "caminho": "Ficha de Manutenção — Frota de Motores Elétricos Industriais (MT-005, MT-011, MT-017, MT-029, MT-042) > 3. Procedimento Padrão de Resposta a Alertas > 3.2 Alerta Moderado",
+     "score": 0.6558,
+     "citada": true,
+     "texto": "Gerar ordem de serviço de verificação (não corretiva) a ser executada em até 48h. Consultar o\nmanual específico do motor (ex.: motor_mt042_manual.md) para o procedimento de inspeção do\nsubsistema afetado (refrigeração, isolamento, vibração)."
+    },
+    {
+     "ref": "F2",
+     "id": "ficha_manutencao_geral.md#3.3",
+     "caminho": "Ficha de Manutenção — Frota de Motores Elétricos Industriais (MT-005, MT-011, MT-017, MT-029, MT-042) > 3. Procedimento Padrão de Resposta a Alertas > 3.3 Alerta Crítico",
+     "score": 0.2186,
+     "citada": false,
+     "texto": "Gerar ordem de serviço de manutenção corretiva com prioridade máxima. Avaliar necessidade de\nparada imediata do equipamento conforme os limites de segurança descritos no manual técnico\nespecífico do motor. Notificar o responsável de manutenção e registrar o evento no relatório\nsemanal de equipamentos em risco."
+    },
+    {
+     "ref": "F3",
+     "id": "ficha_manutencao_geral.md#3.1",
+     "caminho": "Ficha de Manutenção — Frota de Motores Elétricos Industriais (MT-005, MT-011, MT-017, MT-029, MT-042) > 3. Procedimento Padrão de Resposta a Alertas > 3.1 Alerta Leve",
+     "score": 0.1626,
+     "citada": false,
+     "texto": "Registrar em log de monitoramento. Nenhuma ação de campo é necessária, exceto reforço da\nfrequência de leitura do sensor afetado nas próximas 24h."
+    },
+    {
+     "ref": "F4",
+     "id": "ficha_manutencao_geral.md#2",
+     "caminho": "Ficha de Manutenção — Frota de Motores Elétricos Industriais (MT-005, MT-011, MT-017, MT-029, MT-042) > 2. Classificação de Eventos (Taxonomia para Classificação Textual)",
+     "score": 0.0413,
+     "citada": false,
+     "texto": "Para fins de categorização automática de eventos registrados no sistema, utilizam-se as\nseguintes categorias, mutuamente exclusivas:\n\n1. **manutenção corretiva** — intervenção após falha ou alerta crítico já manifestado\n   (ex.: substituição de rolamento danificado, rebobinamento por falha de isolamento).\n2. **manutenção preventiva** — intervenção programada ou motivada por desvio leve/moderado\n   antes de falha (ex.: lubrificação, limpeza, ajuste de alinhamento).\n3. **anomalia elétrica** — desvio em parâmetros elétricos: temperatura de enrolamento,\n   corrente de fase, resistência de isolamento.\n4. **anomalia mecânica** — desvio em parâmetros mecânicos: vibração (radial/axial),\n   temperatura de rolamento.\n5. **operação normal** — parâmetros dentro da faixa esperada (desvio leve, sem ação requerida\n   além de monitoramento)."
+    }
+   ],
+   "numeros_sem_lastro": [],
+   "citacoes_invalidas": [],
+   "avisos": [],
+   "verificacoes": [],
+   "score_topo": 0.65576171875,
+   "modelo": "qwen2.5:7b"
+  }
+ }
+}

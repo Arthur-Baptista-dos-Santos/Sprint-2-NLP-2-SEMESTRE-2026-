@@ -1,0 +1,6 @@
+{
+  "limiar_abstencao": 0.08380126953125,
+  "limiar_confianca_alta": 0.943359375,
+  "regra": "metade do menor score legítimo do desenvolvimento",
+  "sem_suporte_barradas_na_calibracao": "6/9"
+}
